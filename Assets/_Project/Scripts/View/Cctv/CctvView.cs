@@ -1,55 +1,46 @@
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
+using System;
 using DollShop.Core;
+using UnityEngine;
 
 namespace DollShop.View
 {
-    /// <summary>CCTV 화면. 방 탭, 상태 스프라이트, 노이즈 셰이더.</summary>
-    public class CctvView : MonoBehaviour
+    /// <summary>Owns observation lifetime. Closing, disabling and destroying all clear the Core watch state.</summary>
+    public sealed class CctvView : MonoBehaviour
     {
-        [SerializeField] private Image    _displayImage;
-        [SerializeField] private TMP_Text _timestampText;
-        [SerializeField] private Material _noiseMaterial;        // 노이즈 셰이더
-        [SerializeField] private Image    _showroomTabWarning;
-        [SerializeField] private Image    _frontTabWarning;
-
-        private RoomId _currentRoom = RoomId.SHOWROOM;
-        private bool   _isOpen      = false;
-
-        private void OnEnable()
+        private ShiftSession session;
+        private Action render;
+        public RoomId CurrentRoom { get; private set; } = RoomId.SHOWROOM;
+        public bool IsOpen { get; private set; }
+        public void Bind(ShiftSession value,Action redraw)
         {
-            DollRuleSystem.OnClueEmitted += ShowWarning;
+            if(session!=null) session.OnChanged-=Refresh;
+            session=value; render=redraw;
+            if(session!=null) session.OnChanged+=Refresh;
         }
-
-        private void OnDisable()
-        {
-            DollRuleSystem.OnClueEmitted -= ShowWarning;
-        }
-
         public void Open()
         {
-            _isOpen = true;
-            gameObject.SetActive(true);
-            TimeService.BeginCctv(_currentRoom);
-            // TODO: W3 — 노이즈 셰이더 시작, 스프라이트 갱신
+            if(session==null || !session.CanAct) return;
+            IsOpen=true; gameObject.SetActive(true); session.Watch(CurrentRoom); Refresh();
         }
-
         public void Close()
         {
-            _isOpen = false;
+            IsOpen=false;
+            if(session?.WatchedRoom!=null) session.Watch(null);
             gameObject.SetActive(false);
-            TimeService.EndCctv();
         }
-
         public void SwitchTab(string roomId)
+        { if(Enum.TryParse(roomId,out RoomId room)) SwitchTab(room); }
+        public void SwitchTab(RoomId room)
         {
-            // TODO: W3 — 0.15초 노이즈 전환, 방 스프라이트 교체
+            if(!Enum.IsDefined(typeof(RoomId),room)) return;
+            CurrentRoom=room; if(IsOpen) session.Watch(room); Refresh();
         }
-
-        private void ShowWarning(ClueInfo info)
+        private void Refresh() { if(IsOpen) render?.Invoke(); }
+        private void OnDisable() { if(IsOpen) Close(); }
+        private void OnDestroy()
         {
-            // TODO: W3 — 해당 인형의 방 탭에 붉은 점 + 소리
+            if(session!=null) { session.OnChanged-=Refresh; if(IsOpen) session.Watch(null); }
+            session=null; render=null;
         }
     }
 }

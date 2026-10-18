@@ -32,6 +32,9 @@ namespace DollShop.Core
             OnTransitionRequested?.Invoke(screen);
         }
 
+        /// <summary>View acknowledges completed presentation without requesting another transition.</summary>
+        public static void NotifyScreenLoaded(Screen screen) { CurrentScreen = screen; }
+
         public static void GoToGame()       => GoTo(Screen.Game);
         public static void GoToTitle()      => GoTo(Screen.Title);
         public static void GoToTutorial()   => GoTo(Screen.Tutorial);

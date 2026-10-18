@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="17" result="Passed" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-09-29 06:30:08Z" end-time="2026-09-29 06:30:48Z" duration="40.3163839">
+  <test-suite type="TestSuite" id="1027" name="DollRepair_Setup" fullname="DollRepair_Setup" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-09-29 06:30:08Z" end-time="2026-09-29 06:30:48Z" duration="40.316384" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1021" name="DollShop.PlayTests.dll" fullname="D:/UnityProjects/doll-repair-shop/Logs/W5Validation-20260929-151622/Library/ScriptAssemblies/DollShop.PlayTests.dll" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-09-29 06:30:08Z" end-time="2026-09-29 06:30:48Z" duration="40.303627" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="28808" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1022" name="DollShop" fullname="DollShop" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-09-29 06:30:08Z" end-time="2026-09-29 06:30:48Z" duration="40.302521" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="SetUpFixture" id="1001" name="PlayTests" fullname="DollShop.PlayTests.IsolatedSaveStorage" classname="DollShop.PlayTests.IsolatedSaveStorage" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-09-29 06:30:08Z" end-time="2026-09-29 06:30:48Z" duration="40.301119" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1002" name="NightShiftPlayTests" fullname="DollShop.PlayTests.NightShiftPlayTests" classname="DollShop.PlayTests.NightShiftPlayTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-09-29 06:30:08Z" end-time="2026-09-29 06:30:27Z" duration="19.206222" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1006" name="ButtonCanPauseResumeSwitchToolsAndPayOnlyAfterPlacement" fullname="DollShop.PlayTests.NightShiftPlayTests.ButtonCanPauseResumeSwitchToolsAndPayOnlyAfterPlacement" methodname="ButtonCanPauseResumeSwitchToolsAndPayOnlyAfterPlacement" classname="DollShop.PlayTests.NightShiftPlayTests" runstate="Runnable" seed="1725810017" result="Passed" start-time="2026-09-29 06:30:08Z" end-time="2026-09-29 06:30:20Z" duration="12.488013" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="CapturePlayableScreens" fullname="DollShop.PlayTests.NightShiftPlayTests.CapturePlayableScreens" methodname="CapturePlayableScreens" classname="DollShop.PlayTests.NightShiftPlayTests" runstate="Runnable" seed="1177705533" result="Passed" start-time="2026-09-29 06:30:20Z" end-time="2026-09-29 06:30:23Z" duration="2.572363" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="CutUsesPointerSpeedAndTransitionsIntoSeam" fullname="DollShop.PlayTests.NightShiftPlayTests.CutUsesPointerSpeedAndTransitionsIntoSeam" methodname="CutUsesPointerSpeedAndTransitionsIntoSeam" classname="DollShop.PlayTests.NightShiftPlayTests" runstate="Runnable" seed="217768839" result="Passed" start-time="2026-09-29 06:30:23Z" end-time="2026-09-29 06:30:24Z" duration="1.374764" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="IllustratedDollAndRepairPathHaveVisibleMeshAndReceiveInput" fullname="DollShop.PlayTests.NightShiftPlayTests.IllustratedDollAndRepairPathHaveVisibleMeshAndReceiveInput" methodname="IllustratedDollAndRepairPathHaveVisibleMeshAndReceiveInput" classname="DollShop.PlayTests.NightShiftPlayTests" runstate="Runnable" seed="663699970" result="Passed" start-time="2026-09-29 06:30:24Z" end-time="2026-09-29 06:30:25Z" duration="0.514588" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="ShopDisplaysAndOrderReachesSettlement" fullname="DollShop.PlayTests.NightShiftPlayTests.ShopDisplaysAndOrderReachesSettlement" methodname="ShopDisplaysAndOrderReachesSettlement" classname="DollShop.PlayTests.NightShiftPlayTests" runstate="Runnable" seed="1011246078" result="Passed" start-time="2026-09-29 06:30:25Z" end-time="2026-09-29 06:30:26Z" duration="1.425599" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="StorybookAndFourCamerasPreserveInteractiveState" fullname="DollShop.PlayTests.NightShiftPlayTests.StorybookAndFourCamerasPreserveInteractiveState" methodname="StorybookAndFourCamerasPreserveInteractiveState" classname="DollShop.PlayTests.NightShiftPlayTests" runstate="Runnable" seed="712286697" result="Passed" start-time="2026-09-29 06:30:26Z" end-time="2026-09-29 06:30:27Z" duration="0.815427" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1009" name="W5FlowPlayTests" fullname="DollShop.PlayTests.W5FlowPlayTests" classname="DollShop.PlayTests.W5FlowPlayTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-09-29 06:30:27Z" end-time="2026-09-29 06:30:48Z" duration="21.087207" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1018" name="ChecklistShowsCompletedStepsAfterContinue" fullname="DollShop.PlayTests.W5FlowPlayTests.ChecklistShowsCompletedStepsAfterContinue" methodname="ChecklistShowsCompletedStepsAfterContinue" classname="DollShop.PlayTests.W5FlowPlayTests" runstate="Runnable" seed="918116065" result="Passed" start-time="2026-09-29 06:30:27Z" end-time="2026-09-29 06:30:29Z" duration="1.936236" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="EndingAndNewGameConfirmationPreserveSettings" fullname="DollShop.PlayTests.W5FlowPlayTests.EndingAndNewGameConfirmationPreserveSettings" methodname="EndingAndNewGameConfirmationPreserveSettings" classname="DollShop.PlayTests.W5FlowPlayTests" runstate="Runnable" seed="1190923875" result="Passed" start-time="2026-09-29 06:30:29Z" end-time="2026-09-29 06:30:32Z" duration="3.134325" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="InspectionPanelsReplaceEachOtherAndPauseReturnsToNotebook" fullname="DollShop.PlayTests.W5FlowPlayTests.InspectionPanelsReplaceEachOtherAndPauseReturnsToNotebook" methodname="InspectionPanelsReplaceEachOtherAndPauseReturnsToNotebook" classname="DollShop.PlayTests.W5FlowPlayTests" runstate="Runnable" seed="1097786213" result="Passed" start-time="2026-09-29 06:30:32Z" end-time="2026-09-29 06:30:33Z" duration="1.000352" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="LoadingFrameBlocksDuplicateStart" fullname="DollShop.PlayTests.W5FlowPlayTests.LoadingFrameBlocksDuplicateStart" methodname="LoadingFrameBlocksDuplicateStart" classname="DollShop.PlayTests.W5FlowPlayTests" runstate="Runnable" seed="109908696" result="Passed" start-time="2026-09-29 06:30:33Z" end-time="2026-09-29 06:30:34Z" duration="0.991218" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="MissingCutsceneCompletesOnceAndRestartKeepsKnowledge" fullname="DollShop.PlayTests.W5FlowPlayTests.MissingCutsceneCompletesOnceAndRestartKeepsKnowledge" methodname="MissingCutsceneCompletesOnceAndRestartKeepsKnowledge" classname="DollShop.PlayTests.W5FlowPlayTests" runstate="Runnable" seed="970401167" result="Passed" start-time="2026-09-29 06:30:34Z" end-time="2026-09-29 06:30:37Z" duration="2.647629" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="NotebookAndCctvReleaseHeldRepairWithoutStoppingTheClock" fullname="DollShop.PlayTests.W5FlowPlayTests.NotebookAndCctvReleaseHeldRepairWithoutStoppingTheClock" methodname="NotebookAndCctvReleaseHeldRepairWithoutStoppingTheClock" classname="DollShop.PlayTests.W5FlowPlayTests" runstate="Runnable" seed="1467520011" result="Passed" start-time="2026-09-29 06:30:37Z" end-time="2026-09-29 06:30:40Z" duration="3.501378" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="NotebookShowsOnlyDiscoveredCluesAndKeepsTimeRunning" fullname="DollShop.PlayTests.W5FlowPlayTests.NotebookShowsOnlyDiscoveredCluesAndKeepsTimeRunning" methodname="NotebookShowsOnlyDiscoveredCluesAndKeepsTimeRunning" classname="DollShop.PlayTests.W5FlowPlayTests" runstate="Runnable" seed="406309011" result="Passed" start-time="2026-09-29 06:30:40Z" end-time="2026-09-29 06:30:41Z" duration="1.172538" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="PausedInspectorStopsInertiaAndIgnoresStalePointers" fullname="DollShop.PlayTests.W5FlowPlayTests.PausedInspectorStopsInertiaAndIgnoresStalePointers" methodname="PausedInspectorStopsInertiaAndIgnoresStalePointers" classname="DollShop.PlayTests.W5FlowPlayTests" runstate="Runnable" seed="583379703" result="Passed" start-time="2026-09-29 06:30:41Z" end-time="2026-09-29 06:30:43Z" duration="1.217163" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="ResolvedAndDamagedDollsShowCollectionActionAndReturnOnce" fullname="DollShop.PlayTests.W5FlowPlayTests.ResolvedAndDamagedDollsShowCollectionActionAndReturnOnce" methodname="ResolvedAndDamagedDollsShowCollectionActionAndReturnOnce" classname="DollShop.PlayTests.W5FlowPlayTests" runstate="Runnable" seed="121943826" result="Passed" start-time="2026-09-29 06:30:43Z" end-time="2026-09-29 06:30:44Z" duration="1.025297" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="RoomFadeReleasesRepairBeforeTheRoomChanges" fullname="DollShop.PlayTests.W5FlowPlayTests.RoomFadeReleasesRepairBeforeTheRoomChanges" methodname="RoomFadeReleasesRepairBeforeTheRoomChanges" classname="DollShop.PlayTests.W5FlowPlayTests" runstate="Runnable" seed="641222847" result="Passed" start-time="2026-09-29 06:30:44Z" end-time="2026-09-29 06:30:46Z" duration="1.992004" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="TitleSettingsPauseAndContinueRestoreShift" fullname="DollShop.PlayTests.W5FlowPlayTests.TitleSettingsPauseAndContinueRestoreShift" methodname="TitleSettingsPauseAndContinueRestoreShift" classname="DollShop.PlayTests.W5FlowPlayTests" runstate="Runnable" seed="2013068149" result="Passed" start-time="2026-09-29 06:30:46Z" end-time="2026-09-29 06:30:48Z" duration="2.452984" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/user/AppData/LocalLow/DefaultCompany/DollRepair_Setup\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -28,8 +28,8 @@ namespace DollShop.View
             DayTimer.OnTick             += UpdateTime;
             SanitySystem.OnChanged      += UpdateSanity;
             EconomySystem.OnGoldChanged += UpdateGold;
-            OrderSystem.OnOrderIssued   += _ => UpdateOrders();
-            OrderSystem.OnOrderJudged   += _ => UpdateOrders();
+            OrderSystem.OnOrderIssued   += HandleOrderIssued;
+            OrderSystem.OnOrderJudged   += HandleOrderJudged;
         }
 
         private void OnDisable()
@@ -37,9 +37,12 @@ namespace DollShop.View
             DayTimer.OnTick             -= UpdateTime;
             SanitySystem.OnChanged      -= UpdateSanity;
             EconomySystem.OnGoldChanged -= UpdateGold;
-            OrderSystem.OnOrderIssued   -= _ => UpdateOrders();
-            OrderSystem.OnOrderJudged   -= _ => UpdateOrders();
+            OrderSystem.OnOrderIssued   -= HandleOrderIssued;
+            OrderSystem.OnOrderJudged   -= HandleOrderJudged;
         }
+
+        private void HandleOrderIssued(Order order) => UpdateOrders();
+        private void HandleOrderJudged(OrderResult result) => UpdateOrders();
 
         private void UpdateTime(int tick)
         {

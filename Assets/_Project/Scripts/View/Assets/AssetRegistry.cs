@@ -53,31 +53,31 @@ namespace DollShop.View
             public Sprite noteIllustration;
         }
 
-        public DollVariantEntry[] dollVariants;
-        public RoomEntry[]        rooms;
-        public AnomalyEntry[]     anomalies;
-        public ItemEntry[]        shopItems;
-        public CutsceneEntry[]    cutscenes;
-        public ClueEntry[]        clues;
+        public DollVariantEntry[] dollVariants = Array.Empty<DollVariantEntry>();
+        public RoomEntry[] rooms = Array.Empty<RoomEntry>();
+        public AnomalyEntry[] anomalies = Array.Empty<AnomalyEntry>();
+        public ItemEntry[] shopItems = Array.Empty<ItemEntry>();
+        public CutsceneEntry[] cutscenes = Array.Empty<CutsceneEntry>();
+        public ClueEntry[] clues = Array.Empty<ClueEntry>();
 
         public DollVariantEntry GetDollVariant(string key)
         {
-            foreach (var e in dollVariants)
-                if (e.key == key) return e;
+            foreach (var e in dollVariants ?? Array.Empty<DollVariantEntry>())
+                if (e != null && e.key == key) return e;
             return null;
         }
 
         public RoomEntry GetRoom(string roomId)
         {
-            foreach (var e in rooms)
-                if (e.roomId == roomId) return e;
+            foreach (var e in rooms ?? Array.Empty<RoomEntry>())
+                if (e != null && e.roomId == roomId) return e;
             return null;
         }
 
         public AnomalyEntry GetAnomaly(string anomalyId)
         {
-            foreach (var e in anomalies)
-                if (e.anomalyId == anomalyId) return e;
+            foreach (var e in anomalies ?? Array.Empty<AnomalyEntry>())
+                if (e != null && e.anomalyId == anomalyId) return e;
             return null;
         }
     }

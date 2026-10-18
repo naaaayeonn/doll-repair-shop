@@ -1,54 +1,52 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 
 namespace DollShop.Core
 {
-    /// <summary>단서 9개, 중복 방지, 완성도 계산. 루프를 넘어 유지된다.</summary>
     public static class NoteSystem
     {
-        public static float                 Completion { get; private set; } = 0f;
-        public static IReadOnlyList<ClueId> Unlocked   => _unlocked.AsReadOnly();
-
+        public static float Completion { get; private set; }
+        public static IReadOnlyList<ClueId> Unlocked => unlocked.AsReadOnly();
+        public static IReadOnlyList<ClueTableSO.Entry> Entries => Array.AsReadOnly(table?.entries ?? Array.Empty<ClueTableSO.Entry>());
         public static event Action<ClueId> OnClueAdded;
-        public static event Action         OnNoteCompleted;
-
-        private static readonly List<ClueId> _unlocked = new List<ClueId>();
-        private static ClueTableSO _tableSO;
-        private const int TOTAL_CLUES = 9; // 인형 3종 × 채널 3종
-
-        public static void Initialize(ClueTableSO tableSO)
+        public static event Action OnNoteCompleted;
+        private static readonly List<ClueId> unlocked = new List<ClueId>();
+        private static ClueTableSO table;
+        public static void Initialize(ClueTableSO value)
         {
-            _tableSO = tableSO;
+            table = value;
+            DollRuleSystem.OnClueEmitted -= OnRuleClue;
+            DollRuleSystem.OnClueEmitted += OnRuleClue;
+            LoadFrom(new List<string>(GameState.Persistent.UnlockedClues));
         }
-
-        public static void LoadFrom(List<string> savedClueIds)
+        private static void OnRuleClue(ClueInfo clue) => Discover(clue.Doll, clue.Channel);
+        public static bool IsUnlocked(string id) => unlocked.Contains(new ClueId(id));
+        public static bool Discover(DollId doll, ClueChannel channel)
         {
-            _unlocked.Clear();
-            foreach (var id in savedClueIds)
-                _unlocked.Add(new ClueId(id));
-            RecalcCompletion();
+            foreach (var entry in Entries)
+                if (entry.dollId == doll.ToString() && entry.channel == channel.ToString()) return TryAddClue(new ClueId(entry.clueId));
+            return false;
         }
-
+        public static void LoadFrom(List<string> saved)
+        {
+            var copy = saved == null ? new List<string>() : new List<string>(saved);
+            unlocked.Clear(); GameState.Persistent.UnlockedClues.Clear();
+            foreach (string id in copy) {
+                if (string.IsNullOrEmpty(id) || IsUnlocked(id)) continue;
+                if (table != null && table.GetEntry(id) == null) continue;
+                unlocked.Add(new ClueId(id)); GameState.Persistent.UnlockedClues.Add(id);
+            }
+            Recalculate();
+        }
         public static bool TryAddClue(ClueId id)
         {
-            if (id.IsEmpty) return false;
-            foreach (var existing in _unlocked)
-                if (existing == id) return false; // 중복 방지
-
-            _unlocked.Add(id);
-            RecalcCompletion();
-            OnClueAdded?.Invoke(id);
-
-            if (Completion >= 1f)
-                OnNoteCompleted?.Invoke();
-
+            if (id.IsEmpty || table == null || table.GetEntry(id.ToString()) == null || IsUnlocked(id.ToString())) return false;
+            bool wasComplete = Completion >= 1;
+            unlocked.Add(id); GameState.Persistent.UnlockedClues.Add(id.ToString());
+            Recalculate(); OnClueAdded?.Invoke(id);
+            if (!wasComplete && Completion >= 1) OnNoteCompleted?.Invoke();
             return true;
         }
-
-        private static void RecalcCompletion()
-        {
-            Completion = (float)_unlocked.Count / TOTAL_CLUES;
-        }
+        private static void Recalculate() => Completion = Entries.Count == 0 ? 0 : Math.Min(1f, (float)unlocked.Count / Entries.Count);
     }
 }

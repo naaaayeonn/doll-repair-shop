@@ -1,7 +1,7 @@
 {
     "name": "DollShop.Tests",
     "rootNamespace": "DollShop.Tests",
-    "references": ["DollShop.Core", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "references": ["DollShop.Core", "DollShop.View", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

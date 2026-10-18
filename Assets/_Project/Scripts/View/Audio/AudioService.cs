@@ -1,79 +1,97 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
 namespace DollShop.View
 {
-    /// <summary>
-    /// 오디오 싱글톤 서비스.
-    /// BGM·SFX·AMB 3그룹, SFX 풀 8개, 피치 랜덤 ±5%.
-    /// </summary>
-    public class AudioService : MonoBehaviour
+    public sealed class AudioService : MonoBehaviour
     {
+        [System.Serializable] public struct ClipEntry { public string key; public AudioClip clip; }
         public static AudioService Instance { get; private set; }
-
-        [Header("Mixer")]
-        [SerializeField] private AudioMixer _mixer;
-        [SerializeField] private string     _bgmParam = "BGM";
-        [SerializeField] private string     _sfxParam = "SFX";
-        [SerializeField] private string     _ambParam = "AMB";
-
-        [Header("Sources")]
-        [SerializeField] private AudioSource   _bgmSource;
-        [SerializeField] private AudioSource   _ambSource;
-        [SerializeField] private AudioSource[] _sfxPool = new AudioSource[8];
-
-        [Header("Clips — 추후 AssetRegistry로 이관")]
-        // TODO: W6 — AssetRegistry에서 키 기반으로 로드
-        private readonly Dictionary<string, AudioClip> _clips = new Dictionary<string, AudioClip>();
-
-        private int _poolIndex = 0;
-
+        [SerializeField] private AudioMixer mixer;
+        [SerializeField] private ClipEntry[] library = System.Array.Empty<ClipEntry>();
+        private readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
+        private readonly List<AudioClip> generated = new List<AudioClip>();
+        private AudioSource bgm, ambience, tension;
+        private AudioSource[] pool;
+        private int cursor;
+        private float targetTension, sfxVolume = .25f, bgmVolume = .15f, ambVolume = .1f;
+        private Coroutine fade;
         private void Awake()
         {
-            if (Instance != null) { Destroy(gameObject); return; }
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
+            if (Instance != null && Instance != this) { Destroy(this); return; }
+            Instance=this;
+            mixer = mixer != null ? mixer : Resources.Load<AudioMixer>("NightAudio");
+            bgm=Source("BGM",true); ambience=Source("AMB",true); tension=Source("BGM",true);
+            pool=new AudioSource[8]; for(int i=0;i<pool.Length;i++) pool[i]=Source("SFX",false);
+            foreach(var entry in library) if(!string.IsNullOrEmpty(entry.key) && entry.clip!=null) clips[entry.key]=entry.clip;
+            RegisterTone("tap",540,.055f); RegisterTone("stitch",760,.035f);
+            RegisterTone("snap",920,.07f); RegisterTone("cut",310,.065f);
+            RegisterTone("warning",170,.35f); RegisterTone("success",620,.2f); RegisterTone("error",110,.15f);
+            RegisterTone("room",260,.12f); RegisterTone("ambience",53,4,true); RegisterTone("tension",79,4,true);
+            RegisterTone("night",132,8,true);
+            SetAmbience("ambience"); PlayBgm("night");
+            tension.clip=clips["tension"]; tension.volume=0; tension.Play();
         }
-
-        // ── BGM ──────────────────────────────────────────────
-        public void PlayBgm(string key, float fadeDuration = 0.5f)
+        private AudioSource Source(string group, bool loop)
         {
-            // TODO: W3 — 크로스페이드 구현
-            if (_clips.TryGetValue(key, out var clip) && _bgmSource != null)
-            {
-                _bgmSource.clip = clip;
-                _bgmSource.Play();
-            }
+            var source=gameObject.AddComponent<AudioSource>(); source.playOnAwake=false; source.loop=loop; source.spatialBlend=0;
+            if(mixer!=null) { var groups=mixer.FindMatchingGroups(group); if(groups.Length>0) source.outputAudioMixerGroup=groups[0]; }
+            return source;
         }
-
-        // ── SFX ──────────────────────────────────────────────
+        private void RegisterTone(string key,float frequency,float seconds,bool loop=false)
+        {
+            if(clips.ContainsKey(key)) return;
+            const int rate=22050; int count=Mathf.CeilToInt(rate*seconds); var samples=new float[count];
+            for(int i=0;i<count;i++)
+            {
+                float t=(float)i/rate;
+                float envelope=loop ? 1 : Mathf.Sin(Mathf.PI*i/count)*Mathf.Exp(-4f*i/count);
+                samples[i]=(Mathf.Sin(2*Mathf.PI*frequency*t)+.2f*Mathf.Sin(2*Mathf.PI*frequency*2*t))*envelope*.18f;
+            }
+            var clip=AudioClip.Create(key,count,1,rate,false); clip.SetData(samples,0); clips[key]=clip; generated.Add(clip);
+        }
         public void PlaySfx(string key)
         {
-            if (!_clips.TryGetValue(key, out var clip)) return;
-            var src = _sfxPool[_poolIndex % _sfxPool.Length];
-            _poolIndex++;
-            src.pitch = 1f + Random.Range(-0.05f, 0.05f); // ±5% 피치 랜덤
-            src.PlayOneShot(clip);
+            if(pool==null || !clips.TryGetValue(key,out var clip)) return;
+            var source=pool[cursor++%pool.Length]; source.Stop(); source.pitch=Random.Range(.95f,1.05f);
+            source.volume=sfxVolume; source.PlayOneShot(clip);
         }
-
-        // ── AMB ──────────────────────────────────────────────
+        public void PlayBgm(string key,float fadeDuration=.5f)
+        {
+            if(!clips.TryGetValue(key,out var clip) || bgm.clip==clip) return;
+            if(fade!=null) StopCoroutine(fade);
+            fade=StartCoroutine(FadeBgm(clip,Mathf.Max(.01f,fadeDuration)));
+        }
+        private IEnumerator FadeBgm(AudioClip clip,float duration)
+        {
+            float start=bgm.volume;
+            for(float t=0;t<duration;t+=Time.unscaledDeltaTime) { bgm.volume=Mathf.Lerp(start,0,t/duration); yield return null; }
+            bgm.clip=clip; bgm.Play();
+            for(float t=0;t<duration;t+=Time.unscaledDeltaTime) { bgm.volume=bgmVolume*t/duration; yield return null; }
+            bgm.volume=bgmVolume; fade=null;
+        }
         public void SetAmbience(string key)
+        { if(clips.TryGetValue(key,out var clip)) { ambience.clip=clip; ambience.volume=ambVolume; ambience.Play(); } }
+        public void SetTension(float value) => targetTension=Mathf.Clamp01(value);
+        private void Update()
+        { if(tension!=null) tension.volume=Mathf.MoveTowards(tension.volume,targetTension*bgmVolume,Time.unscaledDeltaTime*.15f); }
+        public void ApplySettings(float music, float effects)
         {
-            // TODO: W3
+            SetVolume("BGM",music*.1875f); SetVolume("SFX",effects*.25f); SetVolume("AMB",effects*.1f);
         }
-
-        public void SetTension(float t)
+        public void SetVolume(string group,float value)
         {
-            // TODO: W3 — BGM 긴장 레이어 볼륨 크로스페이드 (0~1)
+            value=Mathf.Clamp01(value);
+            if(group=="SFX") { sfxVolume=value; if(pool!=null) foreach(var source in pool) source.volume=value; }
+            if(group=="BGM") { bgmVolume=value; if(bgm!=null) bgm.volume=value; if(tension!=null) tension.volume=targetTension*value; }
+            if(group=="AMB") { ambVolume=value; if(ambience!=null) ambience.volume=value; }
         }
-
-        // ── 볼륨 설정 ────────────────────────────────────────
-        public void SetVolume(string paramName, float vol)
+        private void OnDestroy()
         {
-            if (_mixer == null) return;
-            float db = vol > 0.001f ? Mathf.Log10(vol) * 20f : -80f;
-            _mixer.SetFloat(paramName, db);
+            if(Instance!=this) return;
+            Instance=null; foreach(var clip in generated) Destroy(clip);
         }
     }
 }

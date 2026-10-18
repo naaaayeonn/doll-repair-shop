@@ -1,0 +1,234 @@
+{
+  "sourceFile": "봉제 인형 게임 UI - 분리 에셋.fig",
+  "sourceSha256": "55c5cdccb4c95cec1551bce67ec22efdb65f3a6c210abc1a202b384036f00783",
+  "exportedAt": "2026-10-13T03:15:06.849Z",
+  "importedOn": "2026-10-13",
+  "archive": "Source/DesignUI.fig",
+  "assets": [
+    {
+      "nodeId": "1:2",
+      "nodeName": "01_background_empty",
+      "slot": 1,
+      "archiveEntry": "images/519584e82d1d033739273ad56b30270fce091038",
+      "sha256": "53f25b8c993a5ca9aef3993d6e2aaa5ebd19bf8cbc99b1ad836caf79aae46633",
+      "width": 1672,
+      "height": 941,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/01_background_empty.png"
+    },
+    {
+      "nodeId": "2:2",
+      "nodeName": "02_rabbit_doll",
+      "slot": 2,
+      "archiveEntry": "images/c078c2f58406fa92af64292e5e93d454c16a4702",
+      "sha256": "919a2e75bf35496fcc986f0f6d2fd2db658a2eccb64e55fa5df561e472dc0764",
+      "width": 1312,
+      "height": 1199,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/02_rabbit_doll.png"
+    },
+    {
+      "nodeId": "2:3",
+      "nodeName": "03_inspection_board",
+      "slot": 3,
+      "archiveEntry": "images/8bf20ac74034898bbb29f409b5abd93627690d52",
+      "sha256": "24f082fc64445a82a68b55c7e2a9479dd28e70241c73ce98f5a3fcedc649c647",
+      "width": 1672,
+      "height": 941,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/03_inspection_board.png"
+    },
+    {
+      "nodeId": "2:4",
+      "nodeName": "04_cctv_monitor",
+      "slot": 4,
+      "archiveEntry": "images/1487b7a8e5d4e02e81224118179a6a804bacdb1e",
+      "sha256": "43ad1c7fd96afdf3c2f2fb46c4ffe72ebc780d9d0634caa34b261c232a5c1134",
+      "width": 1536,
+      "height": 1024,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/04_cctv_monitor.png"
+    },
+    {
+      "nodeId": "2:5",
+      "nodeName": "05_desk_lamp",
+      "slot": 5,
+      "archiveEntry": "images/056fcea7637edd4cb1e6e0ae59654b7e89f88188",
+      "sha256": "4a19bcfcbb0a15abfef4ac5b2d27a4f016c504e25fd19567d4b0be58b0758183",
+      "width": 1536,
+      "height": 1024,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/05_desk_lamp.png"
+    },
+    {
+      "nodeId": "2:6",
+      "nodeName": "06_scissors",
+      "slot": 6,
+      "archiveEntry": "images/c5cb29edcf411f656d2921b3704b00eb2233909f",
+      "sha256": "228699c46a33095f8217bffddc4b814aa5ff81d6b87cbf86fe891fab5fc831bf",
+      "width": 1536,
+      "height": 1024,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/06_scissors.png"
+    },
+    {
+      "nodeId": "2:7",
+      "nodeName": "07_thread_pincushion",
+      "slot": 7,
+      "archiveEntry": "images/da03dee40885428ab65cfeb20a94cc5e2e83e741",
+      "sha256": "e7585815908a86533dcbbbf4a521beb9cb6b654b9a8f0a824dd38f8abad8017f",
+      "width": 1536,
+      "height": 1024,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/07_thread_pincushion.png"
+    },
+    {
+      "nodeId": "2:8",
+      "nodeName": "08_cotton_tray",
+      "slot": 8,
+      "archiveEntry": "images/01db8031b2cb7e9c58bd6d4acaa9c4f2efa807a0",
+      "sha256": "13d7f9540d4f03087880bc02269454adf526a6c483630902d1060ca1a2b047b6",
+      "width": 1619,
+      "height": 971,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/08_cotton_tray.png"
+    },
+    {
+      "nodeId": "2:9",
+      "nodeName": "09_button_tray",
+      "slot": 9,
+      "archiveEntry": "images/de5fbd5f409c001ef7eb25a07023ef91440d8eb8",
+      "sha256": "8239f73a33b4fbe9b00e4a42060551f431648a0a9b617b7a484388f0a92833b3",
+      "width": 1774,
+      "height": 887,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/09_button_tray.png"
+    },
+    {
+      "nodeId": "2:10",
+      "nodeName": "10_hud_day_time",
+      "slot": 10,
+      "archiveEntry": "images/1bc76bde952c98ef92cbac238902931e136d9887",
+      "sha256": "0324a8d42c76715f3fa526b7899edf158163a53da986ae841c821d3a43f79457",
+      "width": 1947,
+      "height": 808,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/10_hud_day_time.png"
+    },
+    {
+      "nodeId": "2:11",
+      "nodeName": "11_hud_mood_health",
+      "slot": 11,
+      "archiveEntry": "images/0b6d407a487039230e3b107d2852ca1ba9c5f1b3",
+      "sha256": "5c9e99dd52d1a3b194282dfa0955b9977f7eec7c73e99502349245a912519877",
+      "width": 1448,
+      "height": 1086,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/11_hud_mood_health.png"
+    },
+    {
+      "nodeId": "2:12",
+      "nodeName": "12_hud_money",
+      "slot": 12,
+      "archiveEntry": "images/4844fd1e63addd7946cffede9782e8c48ff88388",
+      "sha256": "efa0fdc7a7dc79ed4fbd361ab03b94c248938403019dea05499e6fe38f7528de",
+      "width": 2048,
+      "height": 768,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/12_hud_money.png"
+    },
+    {
+      "nodeId": "2:13",
+      "nodeName": "13_hud_diamond",
+      "slot": 13,
+      "archiveEntry": "images/1a813f1d04ea2abc1523d2f9bcd32d5731550d3d",
+      "sha256": "62f86aa56d599fe6428ab32f4343cf806c23a6fe22b71ce2a1d8e008d18eb818",
+      "width": 2048,
+      "height": 768,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/13_hud_diamond.png"
+    },
+    {
+      "nodeId": "2:14",
+      "nodeName": "14_nav_home",
+      "slot": 14,
+      "archiveEntry": "images/a3f79ad0ccacb92ddc35084e02712ce35cffa5e2",
+      "sha256": "310ee8faf118886e2e4d91a1e5f6dee0ffc0aa73cece7275254f12a7eab24415",
+      "width": 1278,
+      "height": 1230,
+      "runtimePath": null
+    },
+    {
+      "nodeId": "2:15",
+      "nodeName": "15_nav_shop",
+      "slot": 15,
+      "archiveEntry": "images/ab57994ddc8c6461b8c75b1463c6ecbb8449f98e",
+      "sha256": "d30c91e0073a4f1d9cfa7c0b94442352ab68f9d7fb06958f7dfbb7b9f5214fcc",
+      "width": 1289,
+      "height": 1221,
+      "runtimePath": null
+    },
+    {
+      "nodeId": "2:16",
+      "nodeName": "16_nav_wardrobe",
+      "slot": 16,
+      "archiveEntry": "images/4862ab372b49856e6d6f8a9407c6d1b3cb7ed30b",
+      "sha256": "b32dd1e794422869cf988265cd4171175b17b0173b9523154c6653e4f1ebddb9",
+      "width": 1330,
+      "height": 1182,
+      "runtimePath": null
+    },
+    {
+      "nodeId": "2:17",
+      "nodeName": "17_nav_settings",
+      "slot": 17,
+      "archiveEntry": "images/2a65966890bcad26f20b4e633b715d2aef9700e3",
+      "sha256": "1dfa445c3dc2d45a043106dc614aa4f95db47d2575f8196ec732011635169940",
+      "width": 1316,
+      "height": 1195,
+      "runtimePath": null
+    },
+    {
+      "nodeId": "2:18",
+      "nodeName": "18_gingham_mat",
+      "slot": 18,
+      "archiveEntry": "images/f310b9a2054a6cca44aef99466c69c79f0e83828",
+      "sha256": "2ee93cfbd0f6f2bd378b216b072807ee0fc27019b5f2d63693b4c25a48ac3fc3",
+      "width": 2048,
+      "height": 768,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/18_gingham_mat.png"
+    },
+    {
+      "nodeId": "2:19",
+      "nodeName": "19_needle",
+      "slot": 19,
+      "archiveEntry": "images/55735c11074e68e0612e0655cdb216288ccfa5e2",
+      "sha256": "74b9b17502166304fc4b8f71e7fbb6171b508f09ec535e0c2fb3e511dd82e93d",
+      "width": 1774,
+      "height": 887,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/19_needle.png"
+    },
+    {
+      "nodeId": "2:20",
+      "nodeName": "20_rotation_arrows",
+      "slot": 20,
+      "archiveEntry": "images/6c5f1faa34d490e27ea0b25df4a4182a0dacedea",
+      "sha256": "4c654fccbd4b246c392c1c9a174c7bb91ae93601979155409643847e6334c243",
+      "width": 1983,
+      "height": 793,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/20_rotation_arrows.png"
+    },
+    {
+      "nodeId": "2:21",
+      "nodeName": "21_fabric_scraps",
+      "slot": 21,
+      "archiveEntry": "images/0d3ca486cf2e79ff1c237ec47798489bc4746e50",
+      "sha256": "d30938b25260649defd6846bbfd6c3b03e6d750bb2fa9e183b27ff4cee74ebd3",
+      "width": 1536,
+      "height": 1024,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/21_fabric_scraps.png"
+    },
+    {
+      "nodeId": "56:21",
+      "nodeName": "display_shelf_png",
+      "slot": 22,
+      "archiveEntry": "images/d36be674b33cd468a3919f372b75a445817b0c81",
+      "sha256": "770de92b195780a85f41ecfb52a50ba2e9c978a3666927f229abe0a76037423e",
+      "width": 1672,
+      "height": 941,
+      "runtimePath": "Assets/_Project/Resources/DesignUI/22_display_shelf.png"
+    }
+  ],
+  "notes": [
+    "14-17 navigation images retained in source archive, preserving existing navigation policy.",
+    "02 rabbit illustration remains a fallback behind Drive 3D model portraits.",
+    "Figma interaction layer names are reference data, not new gameplay requirements."
+  ]
+}

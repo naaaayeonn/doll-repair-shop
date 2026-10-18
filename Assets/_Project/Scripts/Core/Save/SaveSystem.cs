@@ -1,125 +1,149 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
 namespace DollShop.Core
 {
-    /// <summary>
-    /// JSON 저장/로드. 저장 시점: Day 시작·종료·앱 포커스 아웃.
-    /// 손상 파일 감지 시 save.bak 폴백.
-    /// </summary>
+    /// <summary>Versioned JSON saves. Title settings never replace the saved run.</summary>
     public static class SaveSystem
     {
-        private static readonly string SAVE_PATH =
-            Path.Combine(Application.persistentDataPath, "save.json");
-        private static readonly string BACKUP_PATH =
-            Path.Combine(Application.persistentDataPath, "save.bak");
+        private const int CurrentVersion = 2;
+        private static string directory;
+        private static ShiftCheckpoint checkpoint;
+        private static SettingsSave settings = new SettingsSave();
+        public static SettingsSave Settings => CopySettings(settings);
+        public static SavedScreen Screen { get; private set; }
+        public static string DeathCutscene { get; private set; }
+        public static string LastError { get; private set; }
+        public static string DirectoryPath => directory ?? Application.persistentDataPath;
+        public static bool HasSave => ReadSave() != null;
 
-        private const int CURRENT_SCHEMA_VERSION = 1;
-
-        public static void Save()
+        // Tests never access a player's files.
+        internal static void UseDirectory(string path)
         {
-            try
-            {
-                var data = BuildSaveData();
-                string json = JsonUtility.ToJson(data, prettyPrint: false);
-                File.WriteAllText(SAVE_PATH, json);
-                // 쓰기 성공 → 백업 복사
-                File.Copy(SAVE_PATH, BACKUP_PATH, overwrite: true);
-            }
-            catch (Exception e)
-            {
-                Debug.LogError($"[SaveSystem] Save 실패: {e.Message}");
-            }
+            directory = path; checkpoint = null; settings = new SettingsSave();
+            Screen = SavedScreen.Playing; DeathCutscene = null; LastError = null;
         }
-
+        public static void LoadSettings()
+        {
+            settings = ReadSettings(PathFor("settings.json")) ?? ReadSettings(PathFor("settings.bak")) ?? ReadSave()?.settings ?? new SettingsSave();
+            settings = CopySettings(settings);
+        }
+        public static bool UpdateSettings(float bgm, float sfx, bool haptic)
+        {
+            settings = CopySettings(new SettingsSave { bgm = bgm, sfx = sfx, haptic = haptic });
+            return WriteAtomic("settings", JsonUtility.ToJson(settings));
+        }
+        public static void Save() => TrySave();
+        public static bool TrySave(ShiftSession session = null)
+        {
+            if (session != null) checkpoint = session.Capture();
+            return WriteAtomic("save", JsonUtility.ToJson(BuildSaveData()));
+        }
         public static bool Load()
         {
-            SaveData data = TryLoad(SAVE_PATH) ?? TryLoad(BACKUP_PATH);
-            if (data == null)
-            {
-                Debug.LogWarning("[SaveSystem] 저장 파일 없음. NewGame 처리.");
-                NewGame();
-                return false;
-            }
-
-            data = Migrate(data);
-            ApplySaveData(data);
-            return true;
+            var data = ReadSave();
+            if (data == null) { LastError = "사용할 수 있는 저장 파일이 없습니다."; return false; }
+            ApplySaveData(data); LastError = null; return true;
         }
-
+        public static bool TryRestoreShift(ShiftConfig config, out ShiftSession session)
+        {
+            session = null;
+            if (checkpoint == null) { LastError = "이전 버전의 저장입니다. 노트는 유지되며 영업을 처음부터 시작합니다."; return false; }
+            try { session = ShiftSession.Restore(config, checkpoint); return true; }
+            catch (ArgumentException e) { LastError = e.Message; return false; }
+        }
         public static void NewGame()
         {
-            GameState.StartNewRun();
-            GameState.SetPersistent(new LoopPersistentData());
-            NoteSystem.LoadFrom(new System.Collections.Generic.List<string>());
+            GameState.StartNewRun(); GameState.SetPersistent(new LoopPersistentData());
+            NoteSystem.LoadFrom(new List<string>()); BeginShift(); EndingSystem.Reset();
         }
-
-        // ── 내부 ────────────────────────────────────────────
-        private static SaveData TryLoad(string path)
+        public static void BeginShift()
         {
-            if (!File.Exists(path)) return null;
-            try
-            {
+            checkpoint = null; Screen = SavedScreen.Playing; DeathCutscene = null;
+        }
+        public static void MarkDeath(string cutsceneId) { Screen = SavedScreen.Death; DeathCutscene = cutsceneId; }
+        public static void MarkEnding() { Screen = SavedScreen.Ending; }
+        public static bool HasSeenCutscene(string id) => GameState.Persistent.SeenCutscenes.Contains(id);
+        public static void MarkCutsceneSeen(string id)
+        {
+            if (!string.IsNullOrEmpty(id) && !HasSeenCutscene(id)) GameState.Persistent.SeenCutscenes.Add(id);
+        }
+        private static string PathFor(string name) => Path.Combine(DirectoryPath, name);
+        private static SaveData ReadSave() => ReadSaveFile(PathFor("save.json")) ?? ReadSaveFile(PathFor("save.bak"));
+        private static SaveData ReadSaveFile(string path)
+        {
+            try {
+                if (!File.Exists(path)) return null;
                 string json = File.ReadAllText(path);
-                return JsonUtility.FromJson<SaveData>(json);
-            }
-            catch
-            {
-                return null;
-            }
+                if (!json.Contains("\"schemaVersion\"") || !json.Contains("\"run\"") || !json.Contains("\"loop\"")) return null;
+                var data = JsonUtility.FromJson<SaveData>(json);
+                if (data == null || data.schemaVersion < 1 || data.schemaVersion > CurrentVersion || data.run == null || data.loop == null ||
+                    data.run.day < 1 || data.run.day > 6 || !Enum.IsDefined(typeof(SavedScreen), data.screen) ||
+                    float.IsNaN(data.run.sanity) || float.IsInfinity(data.run.sanity)) return null;
+                data.loop.unlockedClues ??= new List<string>(); data.loop.seenCutscenes ??= new List<string>();
+                data.loop.unlockedCounters ??= new List<string>(); data.settings = CopySettings(data.settings ?? new SettingsSave());
+                if (data.schemaVersion == 1) { data.shift = null; data.screen = SavedScreen.Playing; }
+                if (!data.hasShift) data.shift = null;
+                if (data.hasShift && data.shift == null) return null;
+                if (data.shift != null) ShiftSession.Restore(JsonUtility.FromJson<ShiftConfig>(data.shift.config), data.shift);
+                return data;
+            } catch { return null; }
         }
-
-        private static SaveData Migrate(SaveData data)
+        private static SettingsSave ReadSettings(string path)
         {
-            // TODO: W5 — 버전별 마이그레이션 (v1 → v2 등)
-            return data;
+            try {
+                if (!File.Exists(path)) return null;
+                string json = File.ReadAllText(path);
+                if (!json.Contains("\"bgm\"") || !json.Contains("\"sfx\"") || !json.Contains("\"haptic\"")) return null;
+                return CopySettings(JsonUtility.FromJson<SettingsSave>(json));
+            } catch { return null; }
         }
-
+        private static SettingsSave CopySettings(SettingsSave source) => new SettingsSave {
+            bgm = FiniteVolume(source.bgm), sfx = FiniteVolume(source.sfx), haptic = source.haptic
+        };
+        private static float FiniteVolume(float value) => float.IsNaN(value) || float.IsInfinity(value) ? 0 : Mathf.Clamp01(value);
+        private static bool WriteAtomic(string name, string json)
+        {
+            string target = PathFor(name + ".json"), backup = PathFor(name + ".bak"), temp = PathFor(name + ".tmp");
+            try {
+                Directory.CreateDirectory(DirectoryPath);
+                using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None)) {
+                    byte[] bytes = System.Text.Encoding.UTF8.GetBytes(json);
+                    stream.Write(bytes, 0, bytes.Length); stream.Flush(true);
+                }
+                if (File.Exists(target)) {
+                    bool valid = name == "save" ? ReadSaveFile(target) != null : ReadSettings(target) != null;
+                    File.Replace(temp, target, valid ? backup : null);
+                } else { File.Move(temp, target); File.Copy(target, backup, true); }
+                LastError = null; return true;
+            } catch (Exception e) { LastError = "저장하지 못했습니다: " + e.Message; return false; }
+        }
         private static SaveData BuildSaveData()
         {
-            var data = new SaveData
-            {
-                schemaVersion = CURRENT_SCHEMA_VERSION
-            };
-
             var p = GameState.Persistent;
-            data.loop.unlockedClues = new System.Collections.Generic.List<string>(p.UnlockedClues);
-            data.loop.deathCount    = p.DeathCount;
-            data.loop.seenCutscenes = new System.Collections.Generic.List<string>(p.SeenCutscenes);
-            data.loop.maxDayReached = p.MaxDayReached;
-
-            data.run.day        = GameState.CurrentDay;
-            data.run.gold       = GameState.Gold;
-            data.run.sanity     = GameState.Sanity;
-            data.run.faintCount = GameState.FaintCount;
-            data.run.tick       = GameState.CurrentTick;
-            data.run.ordersDone = GameState.OrdersDone;
-
+            var data = new SaveData { schemaVersion = CurrentVersion, settings = CopySettings(settings),
+                shift = checkpoint, hasShift = checkpoint != null, screen = Screen, deathCutscene = DeathCutscene };
+            data.loop.unlockedClues = new List<string>(p.UnlockedClues);
+            data.loop.seenCutscenes = new List<string>(p.SeenCutscenes);
+            data.loop.unlockedCounters = new List<string>(p.UnlockedCounters);
+            data.loop.deathCount = p.DeathCount; data.loop.maxDayReached = p.MaxDayReached;
+            data.run.day = GameState.CurrentDay; data.run.gold = checkpoint != null ? checkpoint.earned - checkpoint.penalty : GameState.Gold;
+            data.run.sanity = checkpoint?.sanity ?? GameState.Sanity; data.run.faintCount = checkpoint?.faints ?? GameState.FaintCount;
+            data.run.tick = GameState.CurrentTick; data.run.ordersDone = checkpoint?.completed ?? GameState.OrdersDone;
             return data;
         }
-
         private static void ApplySaveData(SaveData data)
         {
-            // 루프 퍼시스턴트 복원
-            var persistent = new LoopPersistentData
-            {
-                UnlockedClues = data.loop.unlockedClues,
-                DeathCount    = data.loop.deathCount,
-                SeenCutscenes = data.loop.seenCutscenes,
-                MaxDayReached = data.loop.maxDayReached
-            };
-            GameState.SetPersistent(persistent);
-
-            // 런 스코프 복원
-            GameState.CurrentDay  = data.run.day;
-            GameState.Gold        = data.run.gold;
-            GameState.Sanity      = data.run.sanity;
-            GameState.FaintCount  = data.run.faintCount;
-            GameState.CurrentTick = data.run.tick;
-            GameState.OrdersDone  = data.run.ordersDone;
-
-            NoteSystem.LoadFrom(data.loop.unlockedClues);
+            GameState.SetPersistent(new LoopPersistentData { UnlockedClues = data.loop.unlockedClues,
+                DeathCount = data.loop.deathCount, SeenCutscenes = data.loop.seenCutscenes,
+                MaxDayReached = data.loop.maxDayReached, UnlockedCounters = data.loop.unlockedCounters });
+            GameState.CurrentDay = data.run.day; GameState.Gold = data.run.gold; GameState.Sanity = data.run.sanity;
+            GameState.FaintCount = data.run.faintCount; GameState.CurrentTick = data.run.tick; GameState.OrdersDone = data.run.ordersDone;
+            NoteSystem.LoadFrom(data.loop.unlockedClues); checkpoint = data.shift; Screen = data.screen; DeathCutscene = data.deathCutscene;
+            settings = ReadSettings(PathFor("settings.json")) ?? ReadSettings(PathFor("settings.bak")) ?? data.settings;
+            EndingSystem.Reset();
         }
     }
 }

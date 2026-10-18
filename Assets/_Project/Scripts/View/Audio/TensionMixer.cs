@@ -11,14 +11,19 @@ namespace DollShop.View
         private void OnEnable()
         {
             DayTimer.OnTick               += UpdateTension;
-            SanitySystem.OnChanged        += (_, __) => UpdateTension(DayTimer.CurrentTick);
-            DollRuleSystem.OnStageChanged += (_, __) => UpdateTension(DayTimer.CurrentTick);
+            SanitySystem.OnChanged        += HandleSanity;
+            DollRuleSystem.OnStageChanged += HandleStage;
         }
 
         private void OnDisable()
         {
             DayTimer.OnTick -= UpdateTension;
+            SanitySystem.OnChanged -= HandleSanity;
+            DollRuleSystem.OnStageChanged -= HandleStage;
         }
+
+        private void HandleSanity(float current, float max) => UpdateTension(DayTimer.CurrentTick);
+        private void HandleStage(DollId doll, DollStage stage) => UpdateTension(DayTimer.CurrentTick);
 
         private void UpdateTension(int tick)
         {

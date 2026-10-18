@@ -224,7 +224,10 @@ namespace DollShop.Editor
             var csv = LoadCsv("ClueTable.csv");
             if (csv == null) return;
 
-            var so   = GetOrCreateSO<ClueTableSO>("ClueTableSO");
+            const string path = "Assets/_Project/Resources/ClueTableSO.asset";
+            Directory.CreateDirectory("Assets/_Project/Resources");
+            var so = AssetDatabase.LoadAssetAtPath<ClueTableSO>(path);
+            if (so == null) { so = ScriptableObject.CreateInstance<ClueTableSO>(); AssetDatabase.CreateAsset(so, path); }
             var list = new List<ClueTableSO.Entry>();
 
             for (int i = 1; i < csv.Count; i++)

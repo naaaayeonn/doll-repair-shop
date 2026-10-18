@@ -19,6 +19,7 @@ namespace DollShop.View
 
         public void NavigateTo(RoomId room)
         {
+            if (_roomCanvas == null) { Debug.LogWarning("Room canvas is not assigned.", this); return; }
             if (_transitioning || CurrentRoom == room) return;
             StartCoroutine(DoTransition(room));
         }
@@ -38,8 +39,7 @@ namespace DollShop.View
 
             // 방 전환
             bool moved = TimeService.SpendMove(target);
-            CurrentRoom = target;
-            OnRoomChanged?.Invoke(target);
+            if (moved) { CurrentRoom = target; OnRoomChanged?.Invoke(target); }
 
             // 페이드 인
             yield return StartCoroutine(Tweener.Fade(_roomCanvas, 0f, 1f, _fadeDuration));

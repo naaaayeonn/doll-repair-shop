@@ -20,6 +20,7 @@ namespace DollShop.Core
 
         public Entry GetEntry(string clueId)
         {
+            if (entries == null) return null;
             foreach (var e in entries)
                 if (e.clueId == clueId) return e;
             return null;

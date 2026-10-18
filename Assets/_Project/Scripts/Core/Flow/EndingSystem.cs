@@ -10,6 +10,8 @@ namespace DollShop.Core
         public static event Action OnEscapeUnlocked;
         public static event Action OnEscaped;
 
+        public static void Reset() { IsEscapeUnlocked = false; }
+
         /// <summary>Day 종료 시 탈출 조건 체크.</summary>
         internal static void CheckEscape()
         {
@@ -33,6 +35,7 @@ namespace DollShop.Core
         public static bool TryEscape()
         {
             if (!IsEscapeUnlocked) return false;
+            IsEscapeUnlocked = false;
             OnEscaped?.Invoke();
             SceneFlow.GoToEnding();
             return true;

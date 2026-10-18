@@ -6,11 +6,17 @@ namespace DollShop.Core
     [Serializable]
     public class SaveData
     {
-        public int          schemaVersion = 1;
+        public int          schemaVersion = 2;
         public LoopSave     loop          = new LoopSave();
         public RunSave      run           = new RunSave();
         public SettingsSave settings      = new SettingsSave();
+        public ShiftCheckpoint shift;
+        public bool hasShift;
+        public SavedScreen screen;
+        public string deathCutscene;
     }
+
+    public enum SavedScreen { Playing, Death, Ending }
 
     [Serializable]
     public class LoopSave

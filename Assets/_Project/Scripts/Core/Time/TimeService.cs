@@ -58,7 +58,9 @@ namespace DollShop.Core
             _inspectingDoll = null;
             DayTimer.SpendTicks(2); // 2~3틱. TODO: W3 실제 소요 환산
 
-            // TODO: W5 — NoteSystem에 SIGHT 단서 획득 시도
+            if (NoteSystem.Discover(doll, ClueChannel.SIGHT))
+                foreach (var entry in NoteSystem.Entries)
+                    if (entry.dollId == doll.ToString() && entry.channel == "SIGHT") return new ClueId(entry.clueId);
             return ClueId.Empty;
         }
 
