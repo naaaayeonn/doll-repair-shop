@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8af4c3c07a8b04488d3ba112021b6e4, type: 3}
+  m_Name: ClueTableSO
+  m_EditorClassIdentifier:
+  entries:
+  - clueId: "CLUE_RABBIT_SIGHT"
+    dollId: "RABBIT"
+    channel: "SIGHT"
+    unlockCondition: "INSPECT"
+    noteText: "진열장 천이 반듯하게 잘려 있다. 손끝이 날붙이다."
+  - clueId: "CLUE_RABBIT_SOUND"
+    dollId: "RABBIT"
+    channel: "SOUND"
+    unlockCondition: "CCTV_STAGE2"
+    noteText: "금속이 스치는 소리가 가까워진다."
+  - clueId: "CLUE_RABBIT_TRACE"
+    dollId: "RABBIT"
+    channel: "TRACE"
+    unlockCondition: "ANOMALY_RESOLVED"
+    noteText: "잘린 실밥이 문 앞까지 이어져 있다. 실로 손을 묶으면 멈춘다."
+  - clueId: "CLUE_OCTO_SIGHT"
+    dollId: "OCTOPUS"
+    channel: "SIGHT"
+    unlockCondition: "INSPECT"
+    noteText: "몸통에서 실이 끝없이 풀려 나온다."
+  - clueId: "CLUE_OCTO_SOUND"
+    dollId: "OCTOPUS"
+    channel: "SOUND"
+    unlockCondition: "CCTV_STAGE2"
+    noteText: "바닥에 실이 끌리는 소리가 난다."
+  - clueId: "CLUE_OCTO_TRACE"
+    dollId: "OCTOPUS"
+    channel: "TRACE"
+    unlockCondition: "ANOMALY_RESOLVED"
+    noteText: "실은 가위로만 끊긴다. 미리 챙겨 두어야 한다."
+  - clueId: "CLUE_BEAR_SIGHT"
+    dollId: "BEAR"
+    channel: "SIGHT"
+    unlockCondition: "INSPECT"
+    noteText: "앞발에 칼자국이 남아 있다."
+  - clueId: "CLUE_BEAR_SOUND"
+    dollId: "BEAR"
+    channel: "SOUND"
+    unlockCondition: "CCTV_STAGE2"
+    noteText: "무거운 것이 바닥을 끄는 소리."
+  - clueId: "CLUE_BEAR_TRACE"
+    dollId: "BEAR"
+    channel: "TRACE"
+    unlockCondition: "ANOMALY_RESOLVED"
+    noteText: "칼꽂이가 비면 빨라진다. 칼을 먼저 치워야 한다."

@@ -1,0 +1,195 @@
+Snapshot before report artifacts: 2026-09-30 KST
+Branch: Dev-B-interaction
+HEAD: b1f0fef7885c4500b0d44522044b851e657384e4
+Remote refs not fetched
+35 modified, 154 untracked files, 0 staged
+
+ M Assets/Editor/CsvToScriptableObject.cs
+ M Assets/Editor/DollShop.Editor.asmdef
+ M Assets/Settings/DefaultVolumeProfile.asset
+ M Assets/Settings/Mobile_RPAsset.asset
+ M Assets/Settings/PC_RPAsset.asset
+ M Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M Assets/Tests/EditMode/DollShop.Tests.asmdef
+ M Assets/Tests/EditMode/OrderSystemTests.cs
+ M Assets/_Project/Scripts/Core/AssemblyInfo.Tests.cs
+ M Assets/_Project/Scripts/Core/Data/ClueTableSO.cs
+ M Assets/_Project/Scripts/Core/Flow/EndingSystem.cs
+ M Assets/_Project/Scripts/Core/Flow/LoopSystem.cs
+ M Assets/_Project/Scripts/Core/Flow/SceneFlow.cs
+ M Assets/_Project/Scripts/Core/Note/NoteSystem.cs
+ M Assets/_Project/Scripts/Core/Save/SaveSchema.cs
+ M Assets/_Project/Scripts/Core/Save/SaveSystem.cs
+ M Assets/_Project/Scripts/Core/Time/TimeService.cs
+ M Assets/_Project/Scripts/View/Assets/AssetRegistry.cs
+ M Assets/_Project/Scripts/View/Audio/AudioService.cs
+ M Assets/_Project/Scripts/View/Audio/TensionMixer.cs
+ M Assets/_Project/Scripts/View/Cctv/CctvView.cs
+ M Assets/_Project/Scripts/View/DollShop.View.asmdef
+ M Assets/_Project/Scripts/View/Hud/HudController.cs
+ M Assets/_Project/Scripts/View/Input/TouchInput.cs
+ M Assets/_Project/Scripts/View/Inspect/DollInspector3D.cs
+ M Assets/_Project/Scripts/View/Minigame/ButtonMinigame.cs
+ M Assets/_Project/Scripts/View/Minigame/CutMinigame.cs
+ M Assets/_Project/Scripts/View/Minigame/MinigameBase.cs
+ M Assets/_Project/Scripts/View/Minigame/SeamMinigame.cs
+ M Assets/_Project/Scripts/View/Room/RoomNavigator.cs
+ M ProjectSettings/EditorBuildSettings.asset
+ M ProjectSettings/ProjectSettings.asset
+ M ProjectSettings/UnityConnectSettings.asset
+ M docs/CORE_API.md
+ M docs/LICENSES.md
+?? .vsconfig
+?? Assets/Editor/W3ProjectTools.cs
+?? Assets/Editor/W3ProjectTools.cs.meta
+?? Assets/Editor/W5ProjectTools.cs
+?? Assets/Editor/W5ProjectTools.cs.meta
+?? Assets/Resources.meta
+?? Assets/Scenes/Boot.unity
+?? Assets/Scenes/Boot.unity.meta
+?? Assets/Scenes/Shop_Main.unity
+?? Assets/Scenes/Shop_Main.unity.meta
+?? Assets/Scenes/Title.unity
+?? Assets/Scenes/Title.unity.meta
+?? Assets/Scenes/Tutorial.unity
+?? Assets/Scenes/Tutorial.unity.meta
+?? Assets/Tests/EditMode/ShiftSessionTests.cs
+?? Assets/Tests/EditMode/ShiftSessionTests.cs.meta
+?? Assets/Tests/EditMode/W4InteractionTests.cs
+?? Assets/Tests/EditMode/W4InteractionTests.cs.meta
+?? Assets/Tests/EditMode/W5PersistenceTests.cs
+?? Assets/Tests/EditMode/W5PersistenceTests.cs.meta
+?? Assets/Tests/PlayMode.meta
+?? Assets/Tests/PlayMode/DollShop.PlayTests.asmdef
+?? Assets/Tests/PlayMode/DollShop.PlayTests.asmdef.meta
+?? Assets/Tests/PlayMode/IsolatedSaveStorage.cs
+?? Assets/Tests/PlayMode/IsolatedSaveStorage.cs.meta
+?? Assets/Tests/PlayMode/NightShiftPlayTests.cs
+?? Assets/Tests/PlayMode/NightShiftPlayTests.cs.meta
+?? Assets/Tests/PlayMode/W4NightShiftPlayTests.cs
+?? Assets/Tests/PlayMode/W4NightShiftPlayTests.cs.meta
+?? Assets/Tests/PlayMode/W5FlowPlayTests.cs
+?? Assets/Tests/PlayMode/W5FlowPlayTests.cs.meta
+?? Assets/Tests/PlayMode/W5InteractionPlayTests.cs
+?? Assets/Tests/PlayMode/W5InteractionPlayTests.cs.meta
+?? Assets/Tests/PlayMode/W5ScreensPlayTests.cs
+?? Assets/Tests/PlayMode/W5ScreensPlayTests.cs.meta
+?? Assets/_Project/Prefabs.meta
+?? Assets/_Project/Prefabs/Doll.meta
+?? Assets/_Project/Prefabs/Doll/Doll_Placeholder.prefab
+?? Assets/_Project/Prefabs/Doll/Doll_Placeholder.prefab.meta
+?? Assets/_Project/Prefabs/UI.meta
+?? Assets/_Project/Prefabs/UI/UI_SafeAreaRoot.prefab
+?? Assets/_Project/Prefabs/UI/UI_SafeAreaRoot.prefab.meta
+?? Assets/_Project/Resources.meta
+?? Assets/_Project/Resources/AssetRegistry.asset
+?? Assets/_Project/Resources/AssetRegistry.asset.meta
+?? Assets/_Project/Resources/CctvNoise.shader
+?? Assets/_Project/Resources/CctvNoise.shader.meta
+?? Assets/_Project/Resources/ClueTableSO.asset
+?? Assets/_Project/Resources/ClueTableSO.asset.meta
+?? Assets/_Project/Resources/DeathCutscenes.asset
+?? Assets/_Project/Resources/DeathCutscenes.asset.meta
+?? Assets/_Project/Resources/Fonts.meta
+?? Assets/_Project/Resources/Fonts/NotoSansKR-Regular.otf
+?? Assets/_Project/Resources/Fonts/NotoSansKR-Regular.otf.meta
+?? Assets/_Project/Resources/Fonts/OFL.txt
+?? Assets/_Project/Resources/Fonts/OFL.txt.meta
+?? Assets/_Project/Resources/NightAudio.mixer
+?? Assets/_Project/Resources/NightAudio.mixer.meta
+?? Assets/_Project/Resources/Storybook.meta
+?? Assets/_Project/Resources/Storybook/GenerationPrompts.json
+?? Assets/_Project/Resources/Storybook/GenerationPrompts.json.meta
+?? Assets/_Project/Resources/Storybook/bear.png
+?? Assets/_Project/Resources/Storybook/bear.png.meta
+?? Assets/_Project/Resources/Storybook/rabbit.png
+?? Assets/_Project/Resources/Storybook/rabbit.png.meta
+?? Assets/_Project/Resources/Storybook/workshop.png
+?? Assets/_Project/Resources/Storybook/workshop.png.meta
+?? Assets/_Project/Resources/W3ShiftConfig.json
+?? Assets/_Project/Resources/W3ShiftConfig.json.meta
+?? Assets/_Project/Scripts/Core/Shift.meta
+?? Assets/_Project/Scripts/Core/Shift/ShiftCheckpoint.cs
+?? Assets/_Project/Scripts/Core/Shift/ShiftCheckpoint.cs.meta
+?? Assets/_Project/Scripts/Core/Shift/ShiftSession.cs
+?? Assets/_Project/Scripts/Core/Shift/ShiftSession.cs.meta
+?? Assets/_Project/Scripts/Core/Shift/ShiftTypes.cs
+?? Assets/_Project/Scripts/Core/Shift/ShiftTypes.cs.meta
+?? Assets/_Project/Scripts/View/Cctv/CctvNoiseFeedback.cs
+?? Assets/_Project/Scripts/View/Cctv/CctvNoiseFeedback.cs.meta
+?? Assets/_Project/Scripts/View/Cctv/CctvRoomFeed.cs
+?? Assets/_Project/Scripts/View/Cctv/CctvRoomFeed.cs.meta
+?? Assets/_Project/Scripts/View/DevBDemoBootstrap.cs
+?? Assets/_Project/Scripts/View/DevBDemoBootstrap.cs.meta
+?? Assets/_Project/Scripts/View/Feedback/SanityOverlay.cs
+?? Assets/_Project/Scripts/View/Feedback/SanityOverlay.cs.meta
+?? Assets/_Project/Scripts/View/Flow.meta
+?? Assets/_Project/Scripts/View/Flow/DeathCutsceneCatalog.cs
+?? Assets/_Project/Scripts/View/Flow/DeathCutsceneCatalog.cs.meta
+?? Assets/_Project/Scripts/View/Flow/DeathCutscenePlayer.cs
+?? Assets/_Project/Scripts/View/Flow/DeathCutscenePlayer.cs.meta
+?? Assets/_Project/Scripts/View/Flow/DeathCutsceneSource.cs
+?? Assets/_Project/Scripts/View/Flow/DeathCutsceneSource.cs.meta
+?? Assets/_Project/Scripts/View/Flow/GameFlowController.cs
+?? Assets/_Project/Scripts/View/Flow/GameFlowController.cs.meta
+?? Assets/_Project/Scripts/View/Flow/GameFlowScreens.cs
+?? Assets/_Project/Scripts/View/Flow/GameFlowScreens.cs.meta
+?? Assets/_Project/Scripts/View/Flow/LoadingScreen.cs
+?? Assets/_Project/Scripts/View/Flow/LoadingScreen.cs.meta
+?? Assets/_Project/Scripts/View/Flow/NotebookPanel.cs
+?? Assets/_Project/Scripts/View/Flow/NotebookPanel.cs.meta
+?? Assets/_Project/Scripts/View/Minigame/ButtonPlacement.cs
+?? Assets/_Project/Scripts/View/Minigame/ButtonPlacement.cs.meta
+?? Assets/_Project/Scripts/View/Minigame/ButtonWorkGraphic.cs
+?? Assets/_Project/Scripts/View/Minigame/ButtonWorkGraphic.cs.meta
+?? Assets/_Project/Scripts/View/Minigame/CutTrace.cs
+?? Assets/_Project/Scripts/View/Minigame/CutTrace.cs.meta
+?? Assets/_Project/Scripts/View/Minigame/CutWorkGraphic.cs
+?? Assets/_Project/Scripts/View/Minigame/CutWorkGraphic.cs.meta
+?? Assets/_Project/Scripts/View/Minigame/SeamTrace.cs
+?? Assets/_Project/Scripts/View/Minigame/SeamTrace.cs.meta
+?? Assets/_Project/Scripts/View/Minigame/StitchPathGraphic.cs
+?? Assets/_Project/Scripts/View/Minigame/StitchPathGraphic.cs.meta
+?? Assets/_Project/Scripts/View/Minigame/WorkbenchGraphic.cs
+?? Assets/_Project/Scripts/View/Minigame/WorkbenchGraphic.cs.meta
+?? Assets/_Project/Scripts/View/OrderCardView.cs
+?? Assets/_Project/Scripts/View/OrderCardView.cs.meta
+?? Assets/_Project/Scripts/View/SafeAreaRoot.cs
+?? Assets/_Project/Scripts/View/SafeAreaRoot.cs.meta
+?? Assets/_Project/Scripts/View/Shift.meta
+?? Assets/_Project/Scripts/View/Shift/DollPortrait.cs
+?? Assets/_Project/Scripts/View/Shift/DollPortrait.cs.meta
+?? Assets/_Project/Scripts/View/Shift/NightShiftCctv.cs
+?? Assets/_Project/Scripts/View/Shift/NightShiftCctv.cs.meta
+?? Assets/_Project/Scripts/View/Shift/NightShiftController.cs
+?? Assets/_Project/Scripts/View/Shift/NightShiftController.cs.meta
+?? Assets/_Project/Scripts/View/Shift/NightShiftLayout.cs
+?? Assets/_Project/Scripts/View/Shift/NightShiftLayout.cs.meta
+?? Assets/_Project/Scripts/View/Shift/NightShiftPresentation.cs
+?? Assets/_Project/Scripts/View/Shift/NightShiftPresentation.cs.meta
+?? Assets/_Project/Scripts/View/Shift/NightShiftRepair.cs
+?? Assets/_Project/Scripts/View/Shift/NightShiftRepair.cs.meta
+?? Assets/_Project/Scripts/View/Shift/NightShiftStorybook.cs
+?? Assets/_Project/Scripts/View/Shift/NightShiftStorybook.cs.meta
+?? Assets/_Project/Scripts/View/Shift/ShopUi.cs
+?? Assets/_Project/Scripts/View/Shift/ShopUi.cs.meta
+?? Assets/_Project/Scripts/View/Shift/StorybookInk.cs
+?? Assets/_Project/Scripts/View/Shift/StorybookInk.cs.meta
+?? Assets/_Project/Scripts/View/ShowroomSlotView.cs
+?? Assets/_Project/Scripts/View/ShowroomSlotView.cs.meta
+?? ProjectSettings/SceneTemplateSettings.json
+?? docs/DEV-B_W1_STATUS.md
+?? docs/DEV-B_W2_STATUS.md
+?? docs/DEV-B_W3_HANDOFF.md
+?? docs/DEV-B_W4_INTERACTIONS.md
+?? docs/DEV-B_W5_INTERACTIONS.md
+?? docs/STORYBOOK_UI.md
+?? docs/W5_INTERACTION_AUDIT.md
+?? docs/previews/storybook-notebook.png
+?? docs/previews/storybook-workshop.png
+?? docs/previews/w5-notebook.png
+?? docs/previews/w5-settings.png
+?? docs/previews/w5-title.png
+?? tools/Test-W3.ps1
+?? tools/Test-W4.ps1
+?? tools/Test-W5.ps1

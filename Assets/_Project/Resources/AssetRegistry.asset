@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51d9245e9176fad47bfcbe0bf780484a, type: 3}
+  m_Name: AssetRegistry
+  m_EditorClassIdentifier: DollShop.View::DollShop.View.AssetRegistry
+  dollVariants:
+  - key: VAR_RABBIT_01
+    prefab: {fileID: 6694073402632613391, guid: 2d682b4074a84d44e88e3ccc27f4921d, type: 3}
+    thumbnail: {fileID: 0}
+  - key: VAR_BEAR_01
+    prefab: {fileID: 797744825256404352, guid: d36c355e140d65c44a8640934c0fa9c7, type: 3}
+    thumbnail: {fileID: 0}
+  - key: RABBIT
+    prefab: {fileID: 6694073402632613391, guid: 2d682b4074a84d44e88e3ccc27f4921d, type: 3}
+    thumbnail: {fileID: 0}
+  - key: BEAR
+    prefab: {fileID: 797744825256404352, guid: d36c355e140d65c44a8640934c0fa9c7, type: 3}
+    thumbnail: {fileID: 0}
+  - key: FROG
+    prefab: {fileID: 4893159129685030391, guid: 7fd3e8a9f507de545ba2b44dc31c52ad, type: 3}
+    thumbnail: {fileID: 0}
+  - key: VAR_FROG_01
+    prefab: {fileID: 4893159129685030391, guid: 7fd3e8a9f507de545ba2b44dc31c52ad, type: 3}
+    thumbnail: {fileID: 0}
+  - key: SQUIRREL
+    prefab: {fileID: 5621733853775206913, guid: 878cbee0d31ec1a4abe9895a6aa29045, type: 3}
+    thumbnail: {fileID: 0}
+  - key: VAR_SQUIRREL_01
+    prefab: {fileID: 5621733853775206913, guid: 878cbee0d31ec1a4abe9895a6aa29045, type: 3}
+    thumbnail: {fileID: 0}
+  - key: SHEEP
+    prefab: {fileID: 4549764315505387824, guid: 6347ec0dbbc76cb42866431e73464db1, type: 3}
+    thumbnail: {fileID: 0}
+  - key: VAR_SHEEP_01
+    prefab: {fileID: 4549764315505387824, guid: 6347ec0dbbc76cb42866431e73464db1, type: 3}
+    thumbnail: {fileID: 0}
+  rooms: []
+  anomalies: []
+  shopItems: []
+  cutscenes: []
+  clues: []
