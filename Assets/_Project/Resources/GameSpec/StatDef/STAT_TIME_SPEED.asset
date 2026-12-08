@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d93e9418a67fa342bf41027a2d9c852, type: 3}
+  m_Name: STAT_TIME_SPEED
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.StatDef
+  id: STAT_TIME_SPEED
+  chapter: 2
+  tableRow: 3
+  sourceLine: 48
+  active: 1
+  sourceFields:
+  - column: ID
+    value: STAT_TIME_SPEED
+  - column: "\uC774\uB984"
+    value: "\uC2DC\uAC04 \uD750\uB984 \uBC30\uC728(\uAC8C\uC784 \uBD84 / \uD604\uC2E4
+      \uCD08)"
+  - column: "\uC2DC\uC791\uAC12"
+    value: TBD
+  - column: "\uCD5C\uC19F\uAC12"
+    value: '-'
+  - column: "\uCD5C\uB313\uAC12"
+    value: '-'
+  - column: "0(\uB610\uB294 \uB05D)\uC774 \uB418\uBA74"
+    value: '-'
+  - column: "\uD654\uBA74 \uD45C\uC2DC \uBC29\uC2DD"
+    value: "\uD45C\uC2DC \uC548 \uD568"
+  - column: "\uC124\uBA85"
+    value: "Day\uBCC4\uB85C \uB2E4\uB974\uAC8C \uC124\uC815 \uAC00\uB2A5"
+  displayName: "\uC2DC\uAC04 \uD750\uB984 \uBC30\uC728(\uAC8C\uC784 \uBD84 / \uD604\uC2E4
+    \uCD08)"
+  zeroResult: 
+  displayMode: "\uD45C\uC2DC \uC548 \uD568"
+  initialValue: 1.8
+  minimum: 0
+  maximum: 100
+  hasMinimum: 0
+  hasMaximum: 0
+  description: "Day\uBCC4\uB85C \uB2E4\uB974\uAC8C \uC124\uC815 \uAC00\uB2A5"

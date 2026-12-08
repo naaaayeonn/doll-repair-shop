@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d93e9418a67fa342bf41027a2d9c852, type: 3}
+  m_Name: STAT_TBD
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.StatDef
+  id: STAT_TBD
+  chapter: 2
+  tableRow: 4
+  sourceLine: 49
+  active: 1
+  sourceFields:
+  - column: ID
+    value: STAT_TBD
+  - column: "\uC774\uB984"
+    value: "(\uCD94\uAC00 \uC218\uCE58: \uB3C8, \uD3C9\uD310, \uC758\uC2EC\uB3C4
+      \uB4F1)"
+  - column: "\uC2DC\uC791\uAC12"
+    value: TBD
+  - column: "\uCD5C\uC19F\uAC12"
+    value: TBD
+  - column: "\uCD5C\uB313\uAC12"
+    value: TBD
+  - column: "0(\uB610\uB294 \uB05D)\uC774 \uB418\uBA74"
+    value: TBD
+  - column: "\uD654\uBA74 \uD45C\uC2DC \uBC29\uC2DD"
+    value: TBD
+  - column: "\uC124\uBA85"
+    value: TBD
+  displayName: "(\uCD94\uAC00 \uC218\uCE58: \uB3C8, \uD3C9\uD310, \uC758\uC2EC\uB3C4
+    \uB4F1)"
+  zeroResult: 
+  displayMode: 
+  initialValue: 0
+  minimum: 0
+  maximum: 100
+  hasMinimum: 1
+  hasMaximum: 1
+  description: 

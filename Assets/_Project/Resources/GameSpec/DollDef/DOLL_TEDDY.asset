@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57641884d389bab459cd8e009256deaa, type: 3}
+  m_Name: DOLL_TEDDY
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.DollDef
+  id: DOLL_TEDDY
+  chapter: 5
+  tableRow: 1
+  sourceLine: 82
+  active: 1
+  sourceFields:
+  - column: ID
+    value: DOLL_TEDDY
+  - column: "\uC774\uB984"
+    value: "\uACE0\uBBF8 \uC778\uD615"
+  - column: "3D \uBAA8\uB378"
+    value: teddy_bear_repair.glb
+  - column: "2D \uCE90\uB9AD\uD130 (Figma)"
+    value: TBD
+  - column: "\uCC98\uC74C \uB4F1\uC7A5 Day"
+    value: TBD
+  - column: "\uC190\uC0C1 \uBD80\uC704"
+    value: TBD
+  - column: "\uC218\uB9AC \uB2E8\uACC4 \uC218"
+    value: TBD
+  - column: "\uC218\uB9AC \uC81C\uD55C \uC2DC\uAC04(\uCD08)"
+    value: TBD
+  - column: "\uC774\uC0C1 \uC9D5\uD6C4 / \uD2B9\uC9D5"
+    value: TBD
+  - column: "\uAD00\uB828 \uC218\uCE59 ID"
+    value: TBD
+  displayName: "\uACE0\uBBF8 \uC778\uD615"
+  modelFile: teddy_bear_repair.glb
+  variant: BEAR
+  figmaCharacter: 
+  damage: 
+  symptoms: 
+  firstDay: 1
+  repairSteps: 2
+  repairSeconds: 40
+  useExistingSteps: 1
+  useExistingSeconds: 1
+  relatedRules: []

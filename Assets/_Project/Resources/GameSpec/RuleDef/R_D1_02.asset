@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2485edff7a5290744881901d1f9654cb, type: 3}
+  m_Name: R_D1_02
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.RuleDef
+  id: R_D1_02
+  chapter: 4
+  tableRow: 2
+  sourceLine: 69
+  active: 1
+  sourceFields:
+  - column: ID
+    value: R_D1_02
+  - column: Day
+    value: 1
+  - column: "\uC21C\uC11C"
+    value: 2
+  - column: "\uC218\uCE59 \uBB38\uAD6C (\uCC45\uC5D0 \uD45C\uC2DC)"
+    value: TBD
+  - column: "\uC9C4\uC9DC/\uAC00\uC9DC"
+    value: TBD
+  - column: "\uC704\uBC18 \uD310\uC815 \uC870\uAC74"
+    value: TBD
+  - column: "\uC9C0\uCF30\uC744 \uB54C"
+    value: TBD
+  - column: "\uC5B4\uACBC\uC744 \uB54C"
+    value: TBD
+  - column: "\uD45C\uC2DC \uC704\uCE58"
+    value: TBD
+  - column: "\uC2A4\uD1A0\uB9AC\uBCF4\uB4DC \uCEF7"
+    value: TBD
+  day: 1
+  order: 2
+  text: 
+  isTrue: 1
+  violationCondition: false
+  placement: "\uCC45 \uBCF8\uBB38"
+  storyboard: 
+  obeyEvents: []
+  violationEvents: []

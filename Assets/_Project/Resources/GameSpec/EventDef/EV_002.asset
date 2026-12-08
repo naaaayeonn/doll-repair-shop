@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 741695f49532cc14f81e06189d882724, type: 3}
+  m_Name: EV_002
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.EventDef
+  id: EV_002
+  chapter: 3
+  tableRow: 2
+  sourceLine: 58
+  active: 1
+  sourceFields:
+  - column: ID
+    value: EV_002
+  - column: "\uC774\uBCA4\uD2B8 \uC774\uB984"
+    value: "(\uC608\uC2DC) \uC778\uD615 \uC218\uB9AC \uC644\uB8CC"
+  - column: "\uBC1C\uC0DD \uC870\uAC74"
+    value: "ACTION = \uC218\uB9AC_\uC644\uB8CC"
+  - column: "\uBC14\uB00C\uB294 \uC218\uCE58"
+    value: STAT_TIME
+  - column: "\uBCC0\uD654\uB7C9"
+    value: +30
+  - column: "\uBC1C\uC0DD Day"
+    value: "\uC804\uCCB4"
+  - column: "\uC5F0\uCD9C(\uD654\uBA74/\uC0AC\uC6B4\uB4DC)"
+    value: "\uC644\uB8CC \uD6A8\uACFC\uC74C"
+  displayName: "(\uC608\uC2DC) \uC778\uD615 \uC218\uB9AC \uC644\uB8CC"
+  condition: "ACTION = \uC218\uB9AC_\uC644\uB8CC"
+  statId: STAT_TIME
+  presentation: "\uC644\uB8CC \uD6A8\uACFC\uC74C"
+  delta: 30
+  intervalMinutes: 0
+  firstDay: 1
+  lastDay: 10

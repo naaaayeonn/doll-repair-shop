@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e7bab6187b3c3148a01c9020c346f06, type: 3}
+  m_Name: DAY_08
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.DayData
+  id: DAY_08
+  chapter: 6
+  tableRow: 8
+  sourceLine: 102
+  active: 1
+  sourceFields:
+  - column: Day
+    value: 8
+  - column: "\uC2DC\uC791 \uC2DC\uAC01(\uBD84)"
+    value: TBD
+  - column: "\uC885\uB8CC \uC2DC\uAC01(\uBD84)"
+    value: TBD
+  - column: "\uC2DC\uAC04 \uBC30\uC728"
+    value: TBD
+  - column: "\uC2DC\uC791 \uC815\uC2E0\uB825"
+    value: TBD
+  - column: "\uC218\uB9AC\uD560 \uC778\uD615 ID"
+    value: TBD
+  - column: "\uC0C8 \uC218\uCE59 ID"
+    value: TBD
+  - column: "\uC774\uC0C1 \uD604\uC0C1 \uD655\uB960(%)"
+    value: TBD
+  - column: "\uC815\uC2E0\uB825 \uC790\uC5F0 \uAC10\uC18C(\uC810/\uAC8C\uC784 1\uC2DC\uAC04)"
+    value: TBD
+  - column: "\uD074\uB9AC\uC5B4 \uC870\uAC74"
+    value: TBD
+  - column: "\uBE44\uACE0"
+    value: 
+  day: 8
+  startMinute: 540
+  endMinute: 1080
+  minutesPerSecond: 1.8
+  initialSanity: 100
+  anomalyPercent: 25
+  sanityDrainPerHour: 1.1666667
+  carrySanity: 0
+  clearAllDolls: 0
+  useStatStart: 1
+  useStatEnd: 1
+  useStatSanity: 1
+  clearCondition: 
+  notes: 
+  dollIds: []
+  ruleIds: []

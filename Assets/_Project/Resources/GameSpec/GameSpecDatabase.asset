@@ -1,0 +1,218 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57d22dc521fbc654187d5524ce25dfcf, type: 3}
+  m_Name: GameSpecDatabase
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.GameSpecDatabase
+  sourceHash: 94f900ee92bc0787af6ee19c032d2bcadf1a710e617f7bd7dc823b29e87931c7
+  stats:
+  - {fileID: 11400000, guid: 8eb74cf08523f6644978a6be62ef9dc4, type: 2}
+  - {fileID: 11400000, guid: bdc33c814fe842549a07e0f1fd7705e3, type: 2}
+  - {fileID: 11400000, guid: fc9cb64829ff00043986ec73c2ab3324, type: 2}
+  - {fileID: 11400000, guid: bb93d3076e5173446bb1781008a45d65, type: 2}
+  events:
+  - {fileID: 11400000, guid: e1d0ae355d3fb1946975ff5c8939ddd5, type: 2}
+  - {fileID: 11400000, guid: 6018c285c2902b049b0e5120070093b9, type: 2}
+  - {fileID: 11400000, guid: 624a66f14aa57a948be7b0497418edd1, type: 2}
+  - {fileID: 11400000, guid: f8bdb15682a32da41a5892a47755ac64, type: 2}
+  rules:
+  - {fileID: 11400000, guid: 09c43fe7a65e2d14aa49e2a4b54397c4, type: 2}
+  - {fileID: 11400000, guid: 8792bc2f449151944912fd23fe7e97b1, type: 2}
+  - {fileID: 11400000, guid: 9fcd4ce956d363344ad9a29f5c4ef437, type: 2}
+  dolls:
+  - {fileID: 11400000, guid: ebfabf9faafbb1f4f9dbfee49fbe90a4, type: 2}
+  - {fileID: 11400000, guid: d70bf873fae5466428725e958023c2dc, type: 2}
+  - {fileID: 11400000, guid: 4137b43ba2b6cbd4ea5a905d9588afcf, type: 2}
+  - {fileID: 11400000, guid: b513c2b3ec30b94478902f05ffec2570, type: 2}
+  days:
+  - {fileID: 11400000, guid: e487c34ab1a8226459ad158bd442ab06, type: 2}
+  - {fileID: 11400000, guid: 7bfc3a23d4739bc4a8aed5fb33e695ee, type: 2}
+  - {fileID: 11400000, guid: d165ab62bc2c5ac4eb88d57b8ac2015e, type: 2}
+  - {fileID: 11400000, guid: 42da7c72f40528541abe16a9d9d126cc, type: 2}
+  - {fileID: 11400000, guid: f08c22211280a204f89871e5613b2113, type: 2}
+  - {fileID: 11400000, guid: 9b8a352488256d544b86ee6a49cdea2d, type: 2}
+  - {fileID: 11400000, guid: 6a0e4dd8b61750146bf59f789db94f13, type: 2}
+  - {fileID: 11400000, guid: 1d65867afd0f41240895a2ee19f30897, type: 2}
+  - {fileID: 11400000, guid: ba1415779c70e5747a5e1c974d891370, type: 2}
+  - {fileID: 11400000, guid: 51e5fc1114bb2af4b98b801423ae2a48, type: 2}
+  endings:
+  - {fileID: 11400000, guid: 6cb4de7b758a9d74daeddc41540cd96b, type: 2}
+  - {fileID: 11400000, guid: e40fc7da8051371449d17cff87dc54c4, type: 2}
+  - {fileID: 11400000, guid: 7eadf9804459fc44ba4c0d67b0e2e965, type: 2}
+  - {fileID: 11400000, guid: 8d2c8afd0803fc347ac73dc7e282d427, type: 2}
+  overview:
+  - chapter: 1
+    tableRow: 1
+    sourceLine: 24
+    fields:
+    - column: "\uD56D\uBAA9"
+      value: "\uAC8C\uC784 \uC81C\uBAA9"
+    - column: "\uB0B4\uC6A9"
+      value: TBD
+  - chapter: 1
+    tableRow: 2
+    sourceLine: 25
+    fields:
+    - column: "\uD56D\uBAA9"
+      value: "\uD55C \uC904 \uC18C\uAC1C"
+    - column: "\uB0B4\uC6A9"
+      value: "TBD (\uC608\uC2DC: \uC218\uCE59\uC11C\uB97C \uC9C0\uD0A4\uBA70 10\uC77C
+        \uB3D9\uC548 \uBD09\uC81C \uC778\uD615\uC744 \uC218\uB9AC\uD558\uB294 \uACF5\uD3EC
+        \uAC8C\uC784)"
+  - chapter: 1
+    tableRow: 3
+    sourceLine: 26
+    fields:
+    - column: "\uD56D\uBAA9"
+      value: "\uC7A5\uB974"
+    - column: "\uB0B4\uC6A9"
+      value: TBD
+  - chapter: 1
+    tableRow: 4
+    sourceLine: 27
+    fields:
+    - column: "\uD56D\uBAA9"
+      value: "\uCD1D \uC77C\uC218"
+    - column: "\uB0B4\uC6A9"
+      value: "10 (Day1~Day10) + \uD504\uB864\uB85C\uADF8"
+  - chapter: 1
+    tableRow: 5
+    sourceLine: 28
+    fields:
+    - column: "\uD56D\uBAA9"
+      value: "\uD558\uB8E8 \uD50C\uB808\uC774 \uC2DC\uAC04(\uBD84)"
+    - column: "\uB0B4\uC6A9"
+      value: TBD
+  - chapter: 1
+    tableRow: 6
+    sourceLine: 29
+    fields:
+    - column: "\uD56D\uBAA9"
+      value: "\uD50C\uB7AB\uD3FC / \uD574\uC0C1\uB3C4"
+    - column: "\uB0B4\uC6A9"
+      value: PC / 1920x1080
+  - chapter: 1
+    tableRow: 7
+    sourceLine: 30
+    fields:
+    - column: "\uD56D\uBAA9"
+      value: "\uC870\uC791"
+    - column: "\uB0B4\uC6A9"
+      value: "TBD (\uC608\uC2DC: \uB9C8\uC6B0\uC2A4 \uD074\uB9AD, \uB4DC\uB798\uADF8)"
+  screens:
+  - chapter: 8
+    tableRow: 1
+    sourceLine: 123
+    fields:
+    - column: ID
+      value: UI_TITLE
+    - column: "\uD654\uBA74 \uC774\uB984"
+      value: "\uAC8C\uC784 \uC2DC\uC791\uD654\uBA74"
+    - column: "Figma \uD398\uC774\uC9C0 / \uD504\uB808\uC784"
+      value: TBD
+    - column: "\uC0AC\uC6A9 \uC5D0\uC14B"
+      value: TBD
+    - column: "\uB4F1\uC7A5 \uC2DC\uC810"
+      value: "\uAC8C\uC784 \uC2E4\uD589 \uC2DC"
+    - column: "\uC0AC\uC6B4\uB4DC"
+      value: TBD
+    - column: "\uC0C1\uD0DC"
+      value: "\uB514\uC790\uC778 \uC608\uC815"
+  - chapter: 8
+    tableRow: 2
+    sourceLine: 124
+    fields:
+    - column: ID
+      value: CUT_PROLOGUE
+    - column: "\uD654\uBA74 \uC774\uB984"
+      value: "\uD504\uB864\uB85C\uADF8 \uC601\uC0C1"
+    - column: "Figma \uD398\uC774\uC9C0 / \uD504\uB808\uC784"
+      value: TBD
+    - column: "\uC0AC\uC6A9 \uC5D0\uC14B"
+      value: "TBD (\uC601\uC0C1 \uD30C\uC77C\uBA85)"
+    - column: "\uB4F1\uC7A5 \uC2DC\uC810"
+      value: "\uC0C8 \uAC8C\uC784 \uC2DC\uC791 \uC2DC"
+    - column: "\uC0AC\uC6B4\uB4DC"
+      value: TBD
+    - column: "\uC0C1\uD0DC"
+      value: "\uC81C\uC791 \uC608\uC815"
+  - chapter: 8
+    tableRow: 3
+    sourceLine: 125
+    fields:
+    - column: ID
+      value: UI_BOOK
+    - column: "\uD654\uBA74 \uC774\uB984"
+      value: "\uCC45\xB7\uCABD\uC9C0 \uC5F0\uCD9C"
+    - column: "Figma \uD398\uC774\uC9C0 / \uD504\uB808\uC784"
+      value: "03_\uCC45_\uCABD\uC9C0_\uC5F0\uCD9C / 01_closed_book~04_note_closeup"
+    - column: "\uC0AC\uC6A9 \uC5D0\uC14B"
+      value: TBD
+    - column: "\uB4F1\uC7A5 \uC2DC\uC810"
+      value: "\uB9E4 Day \uC2DC\uC791"
+    - column: "\uC0AC\uC6B4\uB4DC"
+      value: TBD
+    - column: "\uC0C1\uD0DC"
+      value: "Figma \uC644\uB8CC"
+  - chapter: 8
+    tableRow: 4
+    sourceLine: 126
+    fields:
+    - column: ID
+      value: UI_BOOK_DAY
+    - column: "\uD654\uBA74 \uC774\uB984"
+      value: "Day\uBCC4 \uC218\uCE59\uC11C \uD398\uC774\uC9C0"
+    - column: "Figma \uD398\uC774\uC9C0 / \uD504\uB808\uC784"
+      value: "TBD (Day1\uC218\uCE59\uC11C~Day10\uC218\uCE59\uC11C)"
+    - column: "\uC0AC\uC6A9 \uC5D0\uC14B"
+      value: "\uC218\uCE59 \uBB38\uAD6C\uB294 4\uC7A5 \uD45C\uC5D0\uC11C"
+    - column: "\uB4F1\uC7A5 \uC2DC\uC810"
+      value: "\uB9E4 Day \uC2DC\uC791"
+    - column: "\uC0AC\uC6B4\uB4DC"
+      value: TBD
+    - column: "\uC0C1\uD0DC"
+      value: "\uB514\uC790\uC778 \uC608\uC815"
+  - chapter: 8
+    tableRow: 5
+    sourceLine: 127
+    fields:
+    - column: ID
+      value: UI_SHELF
+    - column: "\uD654\uBA74 \uC774\uB984"
+      value: "\uC9C4\uC5F4\uB300"
+    - column: "Figma \uD398\uC774\uC9C0 / \uD504\uB808\uC784"
+      value: "02_\uC9C4\uC5F4\uB300"
+    - column: "\uC0AC\uC6A9 \uC5D0\uC14B"
+      value: TBD
+    - column: "\uB4F1\uC7A5 \uC2DC\uC810"
+      value: TBD
+    - column: "\uC0AC\uC6B4\uB4DC"
+      value: TBD
+    - column: "\uC0C1\uD0DC"
+      value: "Figma \uC644\uB8CC"
+  - chapter: 8
+    tableRow: 6
+    sourceLine: 128
+    fields:
+    - column: ID
+      value: UI_DOLL_2D
+    - column: "\uD654\uBA74 \uC774\uB984"
+      value: "2D \uC778\uD615 \uCE90\uB9AD\uD130"
+    - column: "Figma \uD398\uC774\uC9C0 / \uD504\uB808\uC784"
+      value: "04_2D_\uC778\uD615_\uCE90\uB9AD\uD130"
+    - column: "\uC0AC\uC6A9 \uC5D0\uC14B"
+      value: TBD
+    - column: "\uB4F1\uC7A5 \uC2DC\uC810"
+      value: TBD
+    - column: "\uC0AC\uC6B4\uB4DC"
+      value: TBD
+    - column: "\uC0C1\uD0DC"
+      value: "Figma \uC644\uB8CC"
