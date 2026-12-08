@@ -186,7 +186,7 @@ namespace DollShop.Editor
         private static bool EntrySymbol(string id) => id == "RULE_ACTIVE" || id == "ROUTE" ||
             id.EndsWith("_EVENT", StringComparison.Ordinal) || id == "FLAG_VISITOR_PRESENT" ||
             id.StartsWith("FLAG_DAY", StringComparison.Ordinal) || id == "FLAG_FINAL_CHOICE_OPEN" ||
-            // game_spec 4.5 defines these as scene lifecycle gates despite their names (open question R-05).
+            // decisions R-05 explicitly includes these scene lifecycle gates despite their names.
             id == "FLAG_INTERNAL_NOTE_FOUND" || id == "FLAG_DOLL_ASKS_PAIN";
         private static void SplitRule(RuleDef rule, Row row)
         {

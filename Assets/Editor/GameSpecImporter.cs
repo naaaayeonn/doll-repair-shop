@@ -39,7 +39,8 @@ namespace DollShop.Editor
                 string decisions = decisionsOverride ?? File.ReadAllText(DecisionsPath, Encoding.UTF8);
                 using (var plan = GameSpecMarkdown.Parse(source, decisions))
                 {
-                    var context = AssetDatabase.LoadMainAssetAtPath(SourcePath);
+                    // Docs are external files, not Unity assets. Only use an Assets-relative path for log context.
+                    var context = AssetDatabase.LoadMainAssetAtPath(DatabasePath);
                     foreach (var diagnostic in plan.diagnostics) Debug.LogFormat(LogType.Warning, LogOption.NoStacktrace, context, "{0}", diagnostic);
                     if (plan.HasErrors)
                     { Debug.LogWarning("[Game Spec] 형식/참조 오류로 임포트를 취소했습니다. 기존 에셋과 참조를 유지합니다.", context); return false; }

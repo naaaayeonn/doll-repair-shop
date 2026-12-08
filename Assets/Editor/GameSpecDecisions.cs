@@ -40,6 +40,12 @@ namespace DollShop.Editor
                     var threshold = Regex.Match(midnight.condition, @">=\s*(\d+)");
                     if (!threshold.Success) throw new FormatException("EV_003의 시간 조건이 없습니다.");
                     midnight.condition = "(" + midnight.condition + ") AND DAY_END_TIME > " + threshold.Groups[1].Value;
+                    // decisions R-04 owns cadence even if the lower-priority spec interval changes.
+                    var cadence = Regex.Match(text, @"(?ms)^R-04\.[^\n]*\n(.*?)(?=^R-\d+\.|\z)");
+                    if (!cadence.Success) throw new FormatException("decisions.md R-04의 경계 결정이 없습니다.");
+                    midnight.fixedIntervalBoundaries = true;
+                    midnight.intervalAnchorMinute = Number(cadence.Groups[1].Value, @"자정\((\d+)\)");
+                    midnight.intervalMinutes = Number(cadence.Groups[1].Value, @"여러\s+(\d+)분 경계");
                 }
                 var money = ScriptableObject.CreateInstance<StatDef>();
                 var moneySection = Section(11);

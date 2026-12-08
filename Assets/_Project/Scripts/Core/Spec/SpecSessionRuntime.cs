@@ -119,8 +119,10 @@ namespace DollShop.Core.Spec
                 {
                     if (item == null || !item.active || Day < item.firstDay || Day > item.lastDay) continue;
                     bool matches = Test(item.condition, Context(action, broken));
-                    bool trigger = Triggered("event:" + item.id, matches, item.intervalMinutes);
-                    if (trigger && !explicitEvents.Contains(item.id)) Fire(item);
+                    int occurrences = item.fixedIntervalBoundaries && item.intervalMinutes > 0
+                        ? FixedOccurrences(item, matches)
+                        : Triggered("event:" + item.id, matches, item.intervalMinutes) ? 1 : 0;
+                    if (occurrences > 0 && !explicitEvents.Contains(item.id)) Fire(item, occurrences);
                 }
                 if (database.campaignSpec)
                 {
@@ -153,6 +155,28 @@ namespace DollShop.Core.Spec
             TickCore("", false, violated, dispatched);
             Tick();
         }
+        private int FixedOccurrences(EventDef item, bool matches)
+        {
+            string id = "event:" + item.id;
+            var prior = State.triggers.Find(t => t.id == id);
+            double anchor = item.intervalAnchorMinute, interval = item.intervalMinutes;
+            float minute = session.SpecMinute;
+            if (prior == null)
+            {
+                float start = database.Day(Day)?.startMinute ?? minute;
+                // A shift starting exactly on a valid boundary evaluates that boundary once.
+                double index = (start - anchor) / interval;
+                float cursor = start >= anchor && index == Math.Floor(index) ? start - item.intervalMinutes : start;
+                prior = new SpecTrigger { id = id, minute = cursor };
+                State.triggers.Add(prior);
+            }
+            if (minute < prior.minute) return 0; // A restored or earlier clock must not pay the same boundary twice.
+            double first = Math.Max(0, Math.Floor((prior.minute - anchor) / interval) + 1);
+            double last = Math.Floor((minute - anchor) / interval);
+            prior.minute = minute; // Also consume inactive windows; enabling later must not charge past work.
+            if (!matches || last < first) return 0;
+            return checked((int)(last - first + 1));
+        }
         private bool Triggered(string id, bool matches, float interval)
         {
             bool wasActive = State.activeConditions.Contains(id);
@@ -160,7 +184,6 @@ namespace DollShop.Core.Spec
             if (!wasActive) State.activeConditions.Add(id);
             var prior = State.triggers.Find(t => t.id == id);
             float minute = session.SpecMinute;
-            // TBD: game_spec 3장 / open_questions R-04. A multi-interval clock jump currently fires once, preserving the existing runtime policy.
             bool fire = !wasActive || interval > 0 && (prior == null || minute - prior.minute >= interval);
             if (fire)
             {
@@ -169,7 +192,7 @@ namespace DollShop.Core.Spec
             }
             return fire;
         }
-        private void Fire(EventDef item)
+        private void Fire(EventDef item, int occurrences = 1)
         {
             if (item == null || !item.active || Day < item.firstDay || Day > item.lastDay) return;
             var stat = database.Stat(item.statId);
@@ -177,7 +200,9 @@ namespace DollShop.Core.Spec
             if (stat == null || database.campaignSpec && Day == 1 && item.delta != 0) return;
             float value = item.statId == "STAT_SANITY" ? session.Sanity : item.statId == "STAT_TIME" ? session.SpecMinute : item.statId == "STAT_TIME_SPEED" ? session.SpecSpeed
                 : State.numbers.Find(n => n.id == stat.id)?.value ?? stat.initialValue;
-            float changed = value + item.delta;
+            // Repeated constant changes clamp to the same result when accumulated together.
+            // One presentation notification describes this evaluation; every crossed boundary contributes its delta.
+            float changed = value + item.delta * occurrences;
             if (stat.hasMinimum) changed = Math.Max(stat.minimum, changed);
             // The clock may exceed its shift boundary; END_TIMEOUT and midnight conditions need that value.
             if (stat.hasMaximum && item.statId != "STAT_TIME") changed = Math.Min(stat.maximum, changed);

@@ -39,5 +39,7 @@ MonoBehaviour:
   delta: -20
   intervalMinutes: 0
   deltaPending: 0
+  fixedIntervalBoundaries: 0
+  intervalAnchorMinute: 0
   firstDay: 1
   lastDay: 10

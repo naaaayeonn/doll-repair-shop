@@ -1,6 +1,8 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Collections.Generic;
+using UnityEngine;
 using DollShop.Core.Spec;
 using DollShop.Editor;
 using NUnit.Framework;
@@ -45,6 +47,26 @@ namespace DollShop.Tests
             using (var p = GameSpecMarkdown.Parse(text))
             { Assert.IsTrue(p.diagnostics.Any(d => d.error && d.chapter == 2 && d.line == 4)); }
             Assert.AreEqual("STAT_TIME >= 1080 AND ACTION = 확인", GameSpecMarkdown.Clean(@"STAT\_TIME \>= 1080 AND ACTION \= 확인"));
+        }
+        [Test] public void DecisionCadenceTakesPriorityOverTheSpecInterval()
+        {
+            string source = File.ReadAllText(GameSpecImporter.SourcePath).Replace("10분마다", "20분마다");
+            using (var p = GameSpecMarkdown.Parse(source, File.ReadAllText(GameSpecImporter.DecisionsPath)))
+            {
+                Assert.IsFalse(p.HasErrors, string.Join("\n", p.diagnostics.Where(d => d.error)));
+                var periodic = p.definitions.OfType<EventDef>().Single(e => e.id == "EV_003");
+                Assert.AreEqual(1440, periodic.intervalAnchorMinute); Assert.AreEqual(10, periodic.intervalMinutes);
+            }
+        }
+        [Test] public void ImportDoesNotTreatExternalDocsAsAnAssetDatabasePath()
+        {
+            var invalidPaths = new List<string>();
+            Application.LogCallback capture = (message, trace, type) =>
+            { if (message.Contains("Invalid AssetDatabase path")) invalidPaths.Add(message); };
+            Application.logMessageReceived += capture;
+            try { Assert.IsTrue(GameSpecImporter.Import()); }
+            finally { Application.logMessageReceived -= capture; }
+            Assert.IsEmpty(invalidPaths, string.Join("\n", invalidPaths));
         }
         [Test] public void MissingOrMisspelledSymbolsAndDecisionSectionsRejectImport()
         {
