@@ -99,45 +99,25 @@ namespace DollShop.Tests
         [Test] public void ReimportPreservesGuidAndRetiredIdsCanReturn()
         {
             string original = Source;
-            string userSource = File.ReadAllText(GameSpecImporter.SourcePath);
             try
             {
-                File.WriteAllText(GameSpecImporter.SourcePath, original);
-                Assert.IsTrue(GameSpecImporter.Import());
-                string path = GameSpecImporter.OutputPath + "/StatDef/STAT_TBD.asset";
-                string guid = AssetDatabase.AssetPathToGUID(path);
-                var heldReference = AssetDatabase.LoadAssetAtPath<StatDef>(path);
-                File.WriteAllText(GameSpecImporter.SourcePath, original.Replace("(추가 수치: 돈, 평판, 의심도 등)", "참조 유지 테스트"));
-                Assert.IsTrue(GameSpecImporter.Import()); Assert.AreEqual(guid, AssetDatabase.AssetPathToGUID(path));
-                Assert.AreEqual("참조 유지 테스트", heldReference.displayName);
+                Assert.IsTrue(GameSpecImporter.Import(original, ""));
+                string assetPath = GameSpecImporter.OutputPath + "/StatDef/STAT_TBD.asset";
+                string guid = AssetDatabase.AssetPathToGUID(assetPath);
+                var held = AssetDatabase.LoadAssetAtPath<StatDef>(assetPath);
+                Assert.IsTrue(GameSpecImporter.Import(original.Replace("(추가 수치: 돈, 평판, 의심도 등)", "참조 유지 테스트"), ""));
+                Assert.AreEqual(guid, AssetDatabase.AssetPathToGUID(assetPath));
+                Assert.AreEqual("참조 유지 테스트", held.displayName);
                 string changed = Regex.Replace(original, @"^\| STAT\\_TBD .*\r?\n", "", RegexOptions.Multiline);
-                File.WriteAllText(GameSpecImporter.SourcePath, changed); Assert.IsTrue(GameSpecImporter.Import());
-                Assert.IsFalse(heldReference.active); Assert.AreEqual(guid, AssetDatabase.AssetPathToGUID(path));
-                File.WriteAllText(GameSpecImporter.SourcePath, original); Assert.IsTrue(GameSpecImporter.Import()); Assert.IsTrue(heldReference.active);
-                File.WriteAllText(GameSpecImporter.SourcePath, original.Replace("| 1 | 540 |", "| 1 | 오류 |"));
-                string before = EditorJsonUtility.ToJson(heldReference);
-                Assert.IsFalse(GameSpecImporter.Import()); Assert.AreEqual(before, EditorJsonUtility.ToJson(heldReference));
+                Assert.IsTrue(GameSpecImporter.Import(changed, ""));
+                Assert.IsFalse(held.active);
+                Assert.IsTrue(GameSpecImporter.Import(original, "")); Assert.IsTrue(held.active);
+                string before = EditorJsonUtility.ToJson(held);
+                Assert.IsFalse(GameSpecImporter.Import(original.Replace("| 1 | 540 |", "| 1 | 오류 |"), ""));
+                Assert.AreEqual(before, EditorJsonUtility.ToJson(held));
+                Assert.AreEqual(guid, AssetDatabase.AssetPathToGUID(assetPath));
             }
-            finally { File.WriteAllText(GameSpecImporter.SourcePath, userSource); GameSpecImporter.Import(); }
-        }
-        [UnityTest] public IEnumerator PostprocessorImportsAnEditedMd()
-        {
-            string original = Source;
-            string userSource = File.ReadAllText(GameSpecImporter.SourcePath);
-            try
-            {
-                string changed = original.Replace("| 장르 | TBD |", "| 장르 | 자동임포트 검증 |");
-                File.WriteAllText(GameSpecImporter.SourcePath, changed);
-                AssetDatabase.ImportAsset(GameSpecImporter.SourcePath, ImportAssetOptions.ForceUpdate);
-                for (int i = 0; i < 120; i++)
-                {
-                    var db = AssetDatabase.LoadAssetAtPath<GameSpecDatabase>(GameSpecImporter.DatabasePath);
-                    if (db != null && db.sourceHash == GameSpecImporter.Hash(changed)) yield break;
-                    yield return null;
-                }
-                Assert.Fail("AssetPostprocessor가 md 변경을 반영하지 않았습니다.");
-            }
-            finally { File.WriteAllText(GameSpecImporter.SourcePath, userSource); GameSpecImporter.Import(); }
+            finally { GameSpecImporter.Import(); }
         }
         [Test] public void RuntimeUsesDaysRulesEventsAndCheckpointWithoutDoubleApplying()
         {

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d93e9418a67fa342bf41027a2d9c852, type: 3}
+  m_Name: STAT_MONEY
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.StatDef
+  id: STAT_MONEY
+  chapter: 2
+  tableRow: 0
+  sourceLine: 0
+  active: 1
+  sourceFields: []
+  displayName: "\uB3C8"
+  zeroResult: 
+  displayMode: 
+  initialValue: 0
+  minimum: 0
+  maximum: 100
+  hasMinimum: 1
+  hasMaximum: 0
+  description: decisions.md Q-11

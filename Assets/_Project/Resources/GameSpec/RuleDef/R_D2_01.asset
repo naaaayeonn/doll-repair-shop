@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.RuleDef
   id: R_D2_01
   chapter: 4
-  tableRow: 3
-  sourceLine: 70
+  tableRow: 4
+  sourceLine: 102
   active: 1
   sourceFields:
   - column: ID
@@ -25,25 +25,36 @@ MonoBehaviour:
   - column: "\uC21C\uC11C"
     value: 1
   - column: "\uC218\uCE59 \uBB38\uAD6C (\uCC45\uC5D0 \uD45C\uC2DC)"
-    value: TBD
+    value: "\uC218\uC120 \uC804\uACFC \uD6C4\uC5D0\uB294 \uC778\uD615\uC744 \uAC19\uC740
+      \uBC29\uD5A5\uC73C\uB85C \uB193\uACE0 \uC0AC\uC9C4\uC744 \uD55C \uC7A5\uC529
+      \uB0A8\uAE30\uC138\uC694."
   - column: "\uC9C4\uC9DC/\uAC00\uC9DC"
-    value: TBD
+    value: "\uC9C4\uC9DC"
   - column: "\uC704\uBC18 \uD310\uC815 \uC870\uAC74"
-    value: TBD
+    value: RULE_ACTIVE = R_D2_01 AND ACTION = CONFIRM_REPAIR_RECORD AND (FLAG_BEFORE_PHOTO
+      = false OR FLAG_AFTER_PHOTO = false)
   - column: "\uC9C0\uCF30\uC744 \uB54C"
-    value: TBD
+    value: EV_RULE_PHOTO_SAVED
   - column: "\uC5B4\uACBC\uC744 \uB54C"
-    value: TBD
+    value: EV_RULE_PHOTO_MISSING
   - column: "\uD45C\uC2DC \uC704\uCE58"
-    value: "\uCABD\uC9C0"
+    value: "\uCC45 \uBCF8\uBB38"
   - column: "\uC2A4\uD1A0\uB9AC\uBCF4\uB4DC \uCEF7"
     value: TBD
   day: 2
   order: 1
-  text: 
+  text: "\uC218\uC120 \uC804\uACFC \uD6C4\uC5D0\uB294 \uC778\uD615\uC744 \uAC19\uC740
+    \uBC29\uD5A5\uC73C\uB85C \uB193\uACE0 \uC0AC\uC9C4\uC744 \uD55C \uC7A5\uC529
+    \uB0A8\uAE30\uC138\uC694."
   isTrue: 1
-  violationCondition: false
-  placement: "\uCABD\uC9C0"
+  violationCondition: ACTION = CONFIRM_REPAIR_RECORD AND (FLAG_BEFORE_PHOTO = false
+    OR FLAG_AFTER_PHOTO = false)
+  placement: "\uCC45 \uBCF8\uBB38"
   storyboard: 
-  obeyEvents: []
-  violationEvents: []
+  entryCondition: RULE_ACTIVE = R_D2_01
+  obeyAction: CONFIRM_REPAIR_RECORD
+  route: COMMON
+  obeyEvents:
+  - EV_RULE_PHOTO_SAVED
+  violationEvents:
+  - EV_RULE_PHOTO_MISSING

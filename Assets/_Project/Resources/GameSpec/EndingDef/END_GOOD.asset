@@ -16,7 +16,7 @@ MonoBehaviour:
   chapter: 7
   tableRow: 3
   sourceLine: 114
-  active: 1
+  active: 0
   sourceFields:
   - column: ID
     value: END_GOOD

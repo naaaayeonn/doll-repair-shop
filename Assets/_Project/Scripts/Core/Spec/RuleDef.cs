@@ -9,6 +9,7 @@ namespace DollShop.Core.Spec
         [TextArea] public string text;
         public bool isTrue = true;
         public string violationCondition, placement, storyboard;
+        public string entryCondition = "true", obeyAction, route = "COMMON";
         public string[] obeyEvents = Array.Empty<string>(), violationEvents = Array.Empty<string>();
     }
 }

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 741695f49532cc14f81e06189d882724, type: 3}
+  m_Name: EV_RULE_LABEL_DAMAGED
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.EventDef
+  id: EV_RULE_LABEL_DAMAGED
+  chapter: 4
+  tableRow: 11
+  sourceLine: 182
+  active: 1
+  sourceFields:
+  - column: "\uC774\uBCA4\uD2B8 ID"
+    value: EV_RULE_LABEL_DAMAGED
+  - column: "\uC2E4\uC81C \uACB0\uACFC\xB7\uC5F0\uCD9C"
+    value: "\uB77C\uBCA8\uC774 \uD6FC\uC190\uB418\uC5B4 \uD604\uC7AC \uC778\uD615\uC5D0\uC11C
+      \uC81C\uC870\uC0AC\uB97C \uC77D\uC744 \uC218 \uC5C6\uB2E4. \uAC19\uC740 \uC815\uBCF4\uB294
+      \uBC18\uC1A1 \uC601\uC218\uC99D\uC73C\uB85C \uD655\uC778 \uAC00\uB2A5\uD558\uB2E4."
+  - column: "\uBCC0\uACBD \uC2A4\uD0EF"
+    value: NONE
+  - column: "\uBCC0\uD654\uB7C9"
+    value: 0
+  - column: "\uB2E8\uC704"
+    value: "\uC5C6\uC74C"
+  displayName: 
+  condition: false
+  statId: NONE
+  presentation: "\uB77C\uBCA8\uC774 \uD6FC\uC190\uB418\uC5B4 \uD604\uC7AC \uC778\uD615\uC5D0\uC11C
+    \uC81C\uC870\uC0AC\uB97C \uC77D\uC744 \uC218 \uC5C6\uB2E4. \uAC19\uC740 \uC815\uBCF4\uB294
+    \uBC18\uC1A1 \uC601\uC218\uC99D\uC73C\uB85C \uD655\uC778 \uAC00\uB2A5\uD558\uB2E4."
+  delta: 0
+  intervalMinutes: 0
+  deltaPending: 0
+  firstDay: 1
+  lastDay: 10

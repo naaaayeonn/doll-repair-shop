@@ -15,7 +15,7 @@ MonoBehaviour:
   id: R_D1_02
   chapter: 4
   tableRow: 2
-  sourceLine: 69
+  sourceLine: 100
   active: 1
   sourceFields:
   - column: ID
@@ -25,25 +25,34 @@ MonoBehaviour:
   - column: "\uC21C\uC11C"
     value: 2
   - column: "\uC218\uCE59 \uBB38\uAD6C (\uCC45\uC5D0 \uD45C\uC2DC)"
-    value: TBD
+    value: "\uB3C4\uAD6C\uB294 \uC9C0\uC815\uB41C \uBC1B\uCE68\uC5D0 \uB193\uC73C\uC138\uC694.
+      \uC791\uC5C5 \uC9C0\uC2DC\uAC00 \uB098\uC624\uAE30 \uC804\uC5D0\uB294 \uC778\uD615\uC5D0
+      \uB300\uC9C0 \uB9C8\uC138\uC694."
   - column: "\uC9C4\uC9DC/\uAC00\uC9DC"
-    value: TBD
+    value: "\uC9C4\uC9DC"
   - column: "\uC704\uBC18 \uD310\uC815 \uC870\uAC74"
-    value: TBD
+    value: RULE_ACTIVE = R_D1_02 AND ACTION = USE_TOOL_WITHOUT_ORDER
   - column: "\uC9C0\uCF30\uC744 \uB54C"
-    value: TBD
+    value: EV_RULE_NONE
   - column: "\uC5B4\uACBC\uC744 \uB54C"
-    value: TBD
+    value: EV_RULE_READ_GUIDE
   - column: "\uD45C\uC2DC \uC704\uCE58"
-    value: TBD
+    value: "\uCC45 \uBCF8\uBB38"
   - column: "\uC2A4\uD1A0\uB9AC\uBCF4\uB4DC \uCEF7"
     value: TBD
   day: 1
   order: 2
-  text: 
+  text: "\uB3C4\uAD6C\uB294 \uC9C0\uC815\uB41C \uBC1B\uCE68\uC5D0 \uB193\uC73C\uC138\uC694.
+    \uC791\uC5C5 \uC9C0\uC2DC\uAC00 \uB098\uC624\uAE30 \uC804\uC5D0\uB294 \uC778\uD615\uC5D0
+    \uB300\uC9C0 \uB9C8\uC138\uC694."
   isTrue: 1
-  violationCondition: false
+  violationCondition: ACTION = USE_TOOL_WITHOUT_ORDER
   placement: "\uCC45 \uBCF8\uBB38"
   storyboard: 
-  obeyEvents: []
-  violationEvents: []
+  entryCondition: RULE_ACTIVE = R_D1_02
+  obeyAction: RETURN_TOOL_TO_STAND
+  route: COMMON
+  obeyEvents:
+  - EV_RULE_NONE
+  violationEvents:
+  - EV_RULE_READ_GUIDE

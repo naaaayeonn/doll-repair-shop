@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2485edff7a5290744881901d1f9654cb, type: 3}
+  m_Name: R_D7_02
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.RuleDef
+  id: R_D7_02
+  chapter: 4
+  tableRow: 8
+  sourceLine: 124
+  active: 1
+  sourceFields:
+  - column: ID
+    value: R_D7_02
+  - column: Day
+    value: 7
+  - column: "\uC21C\uC11C"
+    value: 2
+  - column: "\uC218\uCE59 \uBB38\uAD6C (\uCC45\uC5D0 \uD45C\uC2DC)"
+    value: "\uC544\uD508 \uACF3\uC744 \uC54C\uC544\uB9DE\uD788\uB294 \uC778\uD615\uC5D0\uAC8C\uB294
+      \uB2F9\uC2E0\uC774 \uC544\uD508 \uACF3\uB3C4 \uC54C\uB824 \uC8FC\uC138\uC694.
+      \uC11C\uB85C\uC758 \uD1B5\uC99D\uC744 \uB098\uB20C \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+  - column: "\uC9C4\uC9DC/\uAC00\uC9DC"
+    value: "\uAC00\uC9DC"
+  - column: "\uC704\uBC18 \uD310\uC815 \uC870\uAC74"
+    value: RULE_ACTIVE = R_D7_02 AND ACTION = KEEP_OWN_PAIN_PRIVATE AND (FLAG_DOLL_ASKS_PAIN
+      = true)
+  - column: "\uC9C0\uCF30\uC744 \uB54C"
+    value: EV_RULE_BIND
+  - column: "\uC5B4\uACBC\uC744 \uB54C"
+    value: EV_RULE_NONE
+  - column: "\uD45C\uC2DC \uC704\uCE58"
+    value: "\uCABD\uC9C0"
+  - column: "\uC2A4\uD1A0\uB9AC\uBCF4\uB4DC \uCEF7"
+    value: TBD
+  day: 7
+  order: 2
+  text: "\uC544\uD508 \uACF3\uC744 \uC54C\uC544\uB9DE\uD788\uB294 \uC778\uD615\uC5D0\uAC8C\uB294
+    \uB2F9\uC2E0\uC774 \uC544\uD508 \uACF3\uB3C4 \uC54C\uB824 \uC8FC\uC138\uC694.
+    \uC11C\uB85C\uC758 \uD1B5\uC99D\uC744 \uB098\uB20C \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+  isTrue: 0
+  violationCondition: ACTION = KEEP_OWN_PAIN_PRIVATE
+  placement: "\uCABD\uC9C0"
+  storyboard: 
+  entryCondition: RULE_ACTIVE = R_D7_02 AND (FLAG_DOLL_ASKS_PAIN = true)
+  obeyAction: TELL_OWN_PAIN
+  route: COMMON
+  obeyEvents:
+  - EV_RULE_BIND
+  violationEvents:
+  - EV_RULE_NONE

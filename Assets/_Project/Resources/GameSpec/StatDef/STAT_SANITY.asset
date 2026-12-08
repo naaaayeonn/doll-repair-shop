@@ -15,7 +15,7 @@ MonoBehaviour:
   id: STAT_SANITY
   chapter: 2
   tableRow: 1
-  sourceLine: 46
+  sourceLine: 59
   active: 1
   sourceFields:
   - column: ID

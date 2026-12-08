@@ -15,7 +15,7 @@ MonoBehaviour:
   id: EV_003
   chapter: 3
   tableRow: 3
-  sourceLine: 59
+  sourceLine: 72
   active: 1
   sourceFields:
   - column: ID
@@ -33,10 +33,11 @@ MonoBehaviour:
   - column: "\uC5F0\uCD9C(\uD654\uBA74/\uC0AC\uC6B4\uB4DC)"
     value: "\uC870\uBA85 \uC5B4\uB450\uC6CC\uC9D0"
   displayName: "(\uC608\uC2DC) \uC790\uC815 \uC774\uD6C4 \uADFC\uBB34"
-  condition: STAT_TIME >= 1440
+  condition: (STAT_TIME >= 1440) AND DAY_END_TIME > 1440
   statId: STAT_SANITY
   presentation: "\uC870\uBA85 \uC5B4\uB450\uC6CC\uC9D0"
   delta: -5
   intervalMinutes: 10
+  deltaPending: 0
   firstDay: 3
   lastDay: 10

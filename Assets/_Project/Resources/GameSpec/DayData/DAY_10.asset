@@ -15,7 +15,7 @@ MonoBehaviour:
   id: DAY_10
   chapter: 6
   tableRow: 10
-  sourceLine: 104
+  sourceLine: 274
   active: 1
   sourceFields:
   - column: Day
@@ -25,34 +25,38 @@ MonoBehaviour:
   - column: "\uC885\uB8CC \uC2DC\uAC01(\uBD84)"
     value: TBD
   - column: "\uC2DC\uAC04 \uBC30\uC728"
-    value: TBD
+    value: 0
   - column: "\uC2DC\uC791 \uC815\uC2E0\uB825"
     value: TBD
   - column: "\uC218\uB9AC\uD560 \uC778\uD615 ID"
-    value: TBD
+    value: NONE
   - column: "\uC0C8 \uC218\uCE59 ID"
-    value: TBD
+    value: NONE
   - column: "\uC774\uC0C1 \uD604\uC0C1 \uD655\uB960(%)"
-    value: TBD
+    value: 0
   - column: "\uC815\uC2E0\uB825 \uC790\uC5F0 \uAC10\uC18C(\uC810/\uAC8C\uC784 1\uC2DC\uAC04)"
-    value: TBD
+    value: 0
   - column: "\uD074\uB9AC\uC5B4 \uC870\uAC74"
-    value: TBD
+    value: ACTION = ENDING_PLAYBACK_FINISHED
   - column: "\uBE44\uACE0"
-    value: "(\uC608\uC2DC) \uC5D4\uB529 \uBD84\uAE30"
+    value: "\uC5D4\uB529 \uC804\uC6A9. \uD788\uB4E0 \uD611\uC0C1 \uC678 \uCD94\uAC00
+      \uBD84\uAE30 \uC5C6\uC74C."
   day: 10
+  hasWork: 0
   startMinute: 540
   endMinute: 1080
-  minutesPerSecond: 1.8
+  minutesPerSecond: 0
   initialSanity: 100
-  anomalyPercent: 25
-  sanityDrainPerHour: 1.1666667
+  anomalyPercent: 0
+  sanityDrainPerHour: 0
   carrySanity: 0
   clearAllDolls: 0
   useStatStart: 1
   useStatEnd: 1
   useStatSanity: 1
-  clearCondition: 
-  notes: "(\uC608\uC2DC) \uC5D4\uB529 \uBD84\uAE30"
+  useStatSpeed: 0
+  clearCondition: ACTION = ENDING_PLAYBACK_FINISHED
+  notes: "\uC5D4\uB529 \uC804\uC6A9. \uD788\uB4E0 \uD611\uC0C1 \uC678 \uCD94\uAC00
+    \uBD84\uAE30 \uC5C6\uC74C."
   dollIds: []
   ruleIds: []

@@ -15,8 +15,8 @@ MonoBehaviour:
   id: EV_001
   chapter: 3
   tableRow: 1
-  sourceLine: 57
-  active: 1
+  sourceLine: 70
+  active: 0
   sourceFields:
   - column: ID
     value: EV_001
@@ -38,5 +38,6 @@ MonoBehaviour:
   presentation: "\uD654\uBA74 \uBD89\uC740 \uAE5C\uBE61\uC784"
   delta: -20
   intervalMinutes: 0
+  deltaPending: 0
   firstDay: 1
   lastDay: 10

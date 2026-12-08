@@ -15,47 +15,51 @@ MonoBehaviour:
   id: DAY_01
   chapter: 6
   tableRow: 1
-  sourceLine: 95
+  sourceLine: 265
   active: 1
   sourceFields:
   - column: Day
     value: 1
   - column: "\uC2DC\uC791 \uC2DC\uAC01(\uBD84)"
-    value: 540
-  - column: "\uC885\uB8CC \uC2DC\uAC01(\uBD84)"
-    value: 1080
-  - column: "\uC2DC\uAC04 \uBC30\uC728"
     value: TBD
+  - column: "\uC885\uB8CC \uC2DC\uAC01(\uBD84)"
+    value: TBD
+  - column: "\uC2DC\uAC04 \uBC30\uC728"
+    value: 0
   - column: "\uC2DC\uC791 \uC815\uC2E0\uB825"
     value: 100
   - column: "\uC218\uB9AC\uD560 \uC778\uD615 ID"
-    value: DOLL_TEDDY
+    value: NONE
   - column: "\uC0C8 \uC218\uCE59 ID"
-    value: R_D1_01, R_D1_02
+    value: R_D1_01, R_D1_02, R_D1_03
   - column: "\uC774\uC0C1 \uD604\uC0C1 \uD655\uB960(%)"
     value: 0
   - column: "\uC815\uC2E0\uB825 \uC790\uC5F0 \uAC10\uC18C(\uC810/\uAC8C\uC784 1\uC2DC\uAC04)"
     value: 0
   - column: "\uD074\uB9AC\uC5B4 \uC870\uAC74"
-    value: "\uBAA8\uB4E0 \uC778\uD615 \uC218\uB9AC \uC644\uB8CC"
+    value: FLAG_MANUAL_CONFIRMED = true AND ACTION = FINISH_ORIENTATION
   - column: "\uBE44\uACE0"
-    value: "(\uC608\uC2DC) \uD29C\uD1A0\uB9AC\uC5BC"
+    value: "\uD504\uB864\uB85C\uADF8\xB7\uAD50\uC721. \uC2E4\uC81C \uC218\uC120 \uC5C6\uC74C.
+      \uC2DC\uAC04 \uC9C4\uD589 \uC5C6\uC74C."
   day: 1
+  hasWork: 0
   startMinute: 540
   endMinute: 1080
-  minutesPerSecond: 1.8
+  minutesPerSecond: 0
   initialSanity: 100
   anomalyPercent: 0
   sanityDrainPerHour: 0
   carrySanity: 0
-  clearAllDolls: 1
-  useStatStart: 0
-  useStatEnd: 0
+  clearAllDolls: 0
+  useStatStart: 1
+  useStatEnd: 1
   useStatSanity: 0
-  clearCondition: "\uBAA8\uB4E0 \uC778\uD615 \uC218\uB9AC \uC644\uB8CC"
-  notes: "(\uC608\uC2DC) \uD29C\uD1A0\uB9AC\uC5BC"
-  dollIds:
-  - DOLL_TEDDY
+  useStatSpeed: 0
+  clearCondition: FLAG_MANUAL_CONFIRMED = true AND ACTION = FINISH_ORIENTATION
+  notes: "\uD504\uB864\uB85C\uADF8\xB7\uAD50\uC721. \uC2E4\uC81C \uC218\uC120 \uC5C6\uC74C.
+    \uC2DC\uAC04 \uC9C4\uD589 \uC5C6\uC74C."
+  dollIds: []
   ruleIds:
   - R_D1_01
   - R_D1_02
+  - R_D1_03

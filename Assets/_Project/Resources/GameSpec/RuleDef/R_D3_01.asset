@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2485edff7a5290744881901d1f9654cb, type: 3}
+  m_Name: R_D3_01
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.RuleDef
+  id: R_D3_01
+  chapter: 4
+  tableRow: 7
+  sourceLine: 105
+  active: 1
+  sourceFields:
+  - column: ID
+    value: R_D3_01
+  - column: Day
+    value: 3
+  - column: "\uC21C\uC11C"
+    value: 1
+  - column: "\uC218\uCE59 \uBB38\uAD6C (\uCC45\uC5D0 \uD45C\uC2DC)"
+    value: "\uC778\uD615\uC758 \uB208\uC774 \uB2F9\uC2E0\uC744 \uB530\uB77C\uC624\uBA74
+      \uC5BC\uAD74\uC744 \uB4A4\uC9D1\uC5B4 \uC791\uC5C5\uB300\uC5D0 \uB0B4\uB824\uB193\uC73C\uC138\uC694.
+      \uB2E4\uC2DC \uB9C8\uC8FC \uBCF4\uC9C0 \uB9C8\uC138\uC694."
+  - column: "\uC9C4\uC9DC/\uAC00\uC9DC"
+    value: "\uC9C4\uC9DC"
+  - column: "\uC704\uBC18 \uD310\uC815 \uC870\uAC74"
+    value: RULE_ACTIVE = R_D3_01 AND ACTION = LOOK_BACK_AT_TRACKING_EYES AND (FLAG_EYE_TRACKING_EVENT
+      = true)
+  - column: "\uC9C0\uCF30\uC744 \uB54C"
+    value: EV_RULE_SAFE_STOP
+  - column: "\uC5B4\uACBC\uC744 \uB54C"
+    value: EV_RULE_EYE_CONTACT
+  - column: "\uD45C\uC2DC \uC704\uCE58"
+    value: "\uCC45 \uBCF8\uBB38"
+  - column: "\uC2A4\uD1A0\uB9AC\uBCF4\uB4DC \uCEF7"
+    value: TBD
+  day: 3
+  order: 1
+  text: "\uC778\uD615\uC758 \uB208\uC774 \uB2F9\uC2E0\uC744 \uB530\uB77C\uC624\uBA74
+    \uC5BC\uAD74\uC744 \uB4A4\uC9D1\uC5B4 \uC791\uC5C5\uB300\uC5D0 \uB0B4\uB824\uB193\uC73C\uC138\uC694.
+    \uB2E4\uC2DC \uB9C8\uC8FC \uBCF4\uC9C0 \uB9C8\uC138\uC694."
+  isTrue: 1
+  violationCondition: ACTION = LOOK_BACK_AT_TRACKING_EYES
+  placement: "\uCC45 \uBCF8\uBB38"
+  storyboard: 
+  entryCondition: RULE_ACTIVE = R_D3_01 AND (FLAG_EYE_TRACKING_EVENT = true)
+  obeyAction: TURN_DOLL_FACE_DOWN
+  route: COMMON
+  obeyEvents:
+  - EV_RULE_SAFE_STOP
+  violationEvents:
+  - EV_RULE_EYE_CONTACT

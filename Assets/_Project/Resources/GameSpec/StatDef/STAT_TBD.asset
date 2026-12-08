@@ -15,8 +15,8 @@ MonoBehaviour:
   id: STAT_TBD
   chapter: 2
   tableRow: 4
-  sourceLine: 49
-  active: 1
+  sourceLine: 62
+  active: 0
   sourceFields:
   - column: ID
     value: STAT_TBD

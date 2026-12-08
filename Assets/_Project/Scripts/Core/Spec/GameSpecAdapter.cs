@@ -11,6 +11,9 @@ namespace DollShop.Core.Spec
         {
             var data = database?.Day(day);
             if (data == null) return legacy;
+            // Stage 2 will route orientation/ending days outside the work simulation.
+            // Preserve the existing demo configuration until that scene orchestration is connected.
+            if (!data.hasWork) return legacy;
             var config = JsonUtility.FromJson<ShiftConfig>(JsonUtility.ToJson(legacy));
             config.specDay = day; config.specStartMinute = data.startMinute; config.specMinutesPerSecond = data.minutesPerSecond;
             config.durationSeconds = (data.endMinute - data.startMinute) / data.minutesPerSecond;

@@ -122,13 +122,15 @@ namespace DollShop.Core.Spec
                     throw Error("비교 연산자 (=, !=, >, >=, <, <=)가 필요합니다.");
                 index++;
                 var right = ValueToken();
+                bool rightVariable = !right.quoted && (right.text.StartsWith("STAT_", StringComparison.Ordinal) || right.text.StartsWith("FLAG_", StringComparison.Ordinal) || right.text.StartsWith("CHOICE_", StringComparison.Ordinal) || right.text == "DAY_END_TIME" || right.text == "META_CLEAR_COUNT" || right.text == "RUN_INDEX");
+                if (rightVariable && !Identifiers.Contains(right.text)) Identifiers.Add(right.text);
                 return context => {
                     if (!context.TryGet(name.text, out var a)) return false;
                     object b;
                     if (right.quoted) b = right.text;
                     else if (bool.TryParse(right.text, out bool boolean)) b = boolean;
                     else if (double.TryParse(right.text, NumberStyles.Float, CultureInfo.InvariantCulture, out double number)) b = number;
-                    else if (!context.TryGet(right.text, out b)) b = right.text;
+                    else if (!context.TryGet(right.text, out b)) { if (rightVariable) return false; b = right.text; }
                     return Compare(a, b, op);
                 };
             }

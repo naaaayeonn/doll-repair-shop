@@ -23,6 +23,8 @@ namespace DollShop.Editor
         public readonly List<SpecRecord> overview = new List<SpecRecord>(), screens = new List<SpecRecord>();
         public readonly List<SpecDiagnostic> diagnostics = new List<SpecDiagnostic>();
         public int tables, tbdCount;
+        public bool campaignSpec;
+        public readonly List<SpecRecord> flags = new List<SpecRecord>(), choices = new List<SpecRecord>(), unlocks = new List<SpecRecord>(), stateFields = new List<SpecRecord>();
         public bool HasErrors => diagnostics.Any(d => d.error);
         public void Dispose() { foreach (var item in definitions) if (item != null) UnityEngine.Object.DestroyImmediate(item); }
     }
@@ -32,6 +34,7 @@ namespace DollShop.Editor
         private sealed class Row
         {
             public int chapter, index, line;
+            public string section;
             public string[] headers, cells;
             public GameSpecImportPlan plan;
             public string Get(string column, string fallback = "")
@@ -66,14 +69,15 @@ namespace DollShop.Editor
                 if (!ConditionParser.TryParse(text, out _, out string error)) Error(column + ": " + error);
                 return text;
             }
-            public string[] Ids(string column) => Get(column).Split(new[] { ',', '，' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim()).ToArray();
+            public string[] Ids(string column) => Get(column).Split(new[] { ',', '，' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim()).Where(x => x != "NONE").ToArray();
             public SpecField[] Fields() => headers.Select((header, i) => new SpecField { column = header, value = cells[i] }).ToArray();
-            public SpecRecord Record() => new SpecRecord { chapter = chapter, tableRow = index, sourceLine = line, fields = Fields() };
+            public SpecRecord Record() => new SpecRecord { chapter = chapter, tableRow = index, sourceLine = line, section = section, fields = Fields() };
         }
 
         private static string Key(string value) => Regex.Replace(value, @"\s+", "");
         public static bool IsTbd(string value) => Regex.IsMatch(value ?? "", @"^TBD(?:\b|\s|\()", RegexOptions.IgnoreCase);
-        private static string Clean(string value) => Regex.Replace(value.Trim().Replace("`", ""), @"\\([_~|*\[\]\\])", "$1").Replace("<br>", "\n").Replace("<br/>", "\n");
+        public static string Clean(string value) => Regex.Replace(value.Trim().Replace("\uFEFF", "").Replace("**", "").Replace("`", ""), @"\\(_|[^\w\s])", "$1").Replace("<br>", "\n").Replace("<br/>", "\n");
+        public static string NormalizeLine(string value) => Regex.Replace(value.Trim(), @"^(?:>\s*)+", "");
         private static string[] Cells(string line)
         {
             string text = line.Trim();
@@ -91,22 +95,24 @@ namespace DollShop.Editor
             return result.ToArray();
         }
 
-        public static GameSpecImportPlan Parse(string markdown)
+        public static GameSpecImportPlan Parse(string markdown, string decisions = null)
         {
             var plan = new GameSpecImportPlan();
-            var lines = markdown.Replace("\r\n", "\n").Split('\n');
+            var lines = (markdown ?? "").Replace("\r\n", "\n").Split('\n');
             int chapter = 0, rowIndex = 0;
-            string fence = null;
+            string section = "", fence = null;
             string[] headers = null;
             var seenChapters = new HashSet<int>();
             var ids = new HashSet<string>(StringComparer.Ordinal);
+            var actionRows = new List<Row>();
+            var actionIds = new HashSet<string>(StringComparer.Ordinal);
             for (int i = 0; i < lines.Length; i++)
             {
-                string line = lines[i].Trim();
+                string line = NormalizeLine(lines[i]);
                 if (line.StartsWith("```") || line.StartsWith("~~~")) { if (fence == null) fence = line.Substring(0, 3); else if (line.StartsWith(fence)) fence = null; continue; }
                 if (fence != null) continue;
-                var heading = Regex.Match(line, @"^##\s+(\d+)[.\s]");
-                if (heading.Success) { chapter = int.Parse(heading.Groups[1].Value); headers = null; rowIndex = 0; continue; }
+                var heading = Regex.Match(Clean(line), @"^#{2,3}\s+(\d+)(?:\.(\d+)(?:\.\d+)?)?(?:[.\s]|$)");
+                if (heading.Success) { chapter = int.Parse(heading.Groups[1].Value); section = heading.Groups[2].Value; headers = null; rowIndex = 0; continue; }
                 if (!line.StartsWith("|")) { headers = null; continue; }
                 if (chapter < 1 || chapter > 8) continue;
                 string[] cells = Cells(line);
@@ -119,37 +125,94 @@ namespace DollShop.Editor
                     continue;
                 }
                 rowIndex++;
-                var row = new Row { chapter = chapter, index = rowIndex, line = i + 1, headers = headers, cells = cells, plan = plan };
-                if (cells.Length != headers.Length) { row.Error($"열 개수가 맞지 않습니다. 헤더 {headers.Length}개, 데이터 {cells.Length}개. 셀 안의 | 는 \\| 로 쓰세요."); continue; }
+                var row = new Row { chapter = chapter, section = section, index = rowIndex, line = i + 1, headers = headers, cells = cells, plan = plan };
+                if (cells.Length != headers.Length) { row.Error($"열 개수가 맞지 않습니다. 헤더 {headers.Length}개, 데이터 {cells.Length}개."); continue; }
                 for (int col = 0; col < cells.Length; col++) if (IsTbd(cells[col]))
                 { plan.tbdCount++; row.Warn($"TBD [{headers[col]}]: {cells[col]} → 임시 기본값/빈값 사용."); }
+                bool Has(string name) => headers.Any(h => Key(h) == Key(name));
                 if (chapter == 1) { plan.overview.Add(row.Record()); continue; }
                 if (chapter == 8) { plan.screens.Add(row.Record()); continue; }
+                if (chapter == 4 && Has("준수 ACTION")) { actionRows.Add(row); plan.campaignSpec = true; continue; }
+                if (chapter == 4 && Has("true가 되는 조건")) { plan.flags.Add(row.Record()); plan.campaignSpec = true; continue; }
+                if (chapter == 4 && !Has("수칙 문구 (책에 표시)") && !Has("이벤트 ID")) continue; // Design handoff, not a rule.
+                if (chapter == 7 && Has("기록 필드")) { plan.choices.Add(row.Record()); continue; }
+                if (chapter == 7 && Has("조건 또는 값")) { plan.unlocks.Add(row.Record()); continue; }
+                if (chapter == 7 && Has("초기값")) { plan.stateFields.Add(row.Record()); continue; }
+                if (chapter == 7 && !Has("발생 조건")) continue; // 7.4 is production notes, never subtitles.
                 SpecDefinition definition = null;
                 switch (chapter)
                 {
                     case 2: definition = Stat(row); break;
                     case 3: definition = Event(row); break;
-                    case 4: definition = Rule(row); break;
+                    case 4: definition = Has("이벤트 ID") ? RuleEvent(row) : Rule(row); break;
                     case 5: definition = Doll(row); break;
                     case 6: definition = Day(row); break;
                     case 7: definition = Ending(row); break;
                 }
                 if (definition == null) continue;
-                definition.id = chapter == 6 ? "DAY_" + ((DayData)definition).day.ToString("00") : row.Get("ID");
+                definition.id = chapter == 6 ? "DAY_" + ((DayData)definition).day.ToString("00") : row.Get(chapter == 4 && Has("이벤트 ID") ? "이벤트 ID" : "ID");
                 definition.chapter = chapter; definition.tableRow = rowIndex; definition.sourceLine = i + 1; definition.sourceFields = row.Fields();
-                if (!Regex.IsMatch(definition.id, @"^[A-Z][A-Z0-9_]*$")) row.Error("ID는 영문 대문자로 시작하는 대문자·숫자·밑줄이어야 합니다: '" + definition.id + "'.");
+                if (!Regex.IsMatch(definition.id, @"^[A-Z][A-Z0-9_]*$")) row.Error("올바르지 않은 ID: '" + definition.id + "'.");
                 else if (!ids.Add(definition.id)) row.Error("중복 ID: " + definition.id);
                 plan.definitions.Add(definition);
             }
+            foreach (var row in actionRows)
+            {
+                if (!actionIds.Add(row.Get("수칙 ID"))) { row.Error("준수 ACTION 수칙 ID가 중복되었습니다."); continue; }
+                var rule = plan.definitions.OfType<RuleDef>().FirstOrDefault(r => r.id == row.Get("수칙 ID"));
+                if (rule == null) { row.Error("준수 ACTION의 수칙을 찾을 수 없습니다."); continue; }
+                rule.obeyAction = row.Get("준수 ACTION"); rule.route = row.Get("적용 루트");
+                if (rule.route != "COMMON" && rule.route != "DOLL" && rule.route != "CORP") row.Error("알 수 없는 적용 루트.");
+                SplitRule(rule, row);
+            }
+            if (plan.campaignSpec)
+                foreach (var rule in plan.definitions.OfType<RuleDef>())
+                    if (string.IsNullOrEmpty(rule.obeyAction)) plan.diagnostics.Add(new SpecDiagnostic { error = true, chapter = 4, line = rule.sourceLine, message = "수칙의 4.3 준수 ACTION이 없습니다: " + rule.id });
+            if (decisions != null) GameSpecDecisions.Apply(plan, decisions);
             for (int c = 1; c <= 8; c++) if (!seenChapters.Contains(c))
                 plan.diagnostics.Add(new SpecDiagnostic { chapter = c, message = "표를 찾을 수 없습니다. ## 장 번호와 표 헤더를 확인하세요.", error = true });
             ValidateReferences(plan);
             return plan;
         }
 
+        private static EventDef RuleEvent(Row r)
+        {
+            var item = ScriptableObject.CreateInstance<EventDef>();
+            item.condition = "false"; item.statId = r.Get("변경 스탯"); item.presentation = r.Get("실제 결과·연출");
+            item.deltaPending = r.Pending("변화량");
+            // TBD: game_spec 4.4장. Neutral placeholder, never a release balance value.
+            item.delta = r.Number("변화량", 0); return item;
+        }
+        private static bool EntrySymbol(string id) => id == "RULE_ACTIVE" || id == "ROUTE" ||
+            id.EndsWith("_EVENT", StringComparison.Ordinal) || id == "FLAG_VISITOR_PRESENT" ||
+            id.StartsWith("FLAG_DAY", StringComparison.Ordinal) || id == "FLAG_FINAL_CHOICE_OPEN" ||
+            // game_spec 4.5 defines these as scene lifecycle gates despite their names (open question R-05).
+            id == "FLAG_INTERNAL_NOTE_FOUND" || id == "FLAG_DOLL_ASKS_PAIN";
+        private static void SplitRule(RuleDef rule, Row row)
+        {
+            var entry = new List<string>(); var violation = new List<string>();
+            string expression = rule.violationCondition;
+            int start = 0, depth = 0;
+            for (int i = 0; i <= expression.Length; i++)
+            {
+                if (i < expression.Length) { if (expression[i] == '(') depth++; else if (expression[i] == ')') depth--; }
+                bool separator = i + 3 <= expression.Length && depth == 0 && expression.Substring(i, 3) == "AND" &&
+                    i > 0 && char.IsWhiteSpace(expression[i - 1]) && i + 3 < expression.Length && char.IsWhiteSpace(expression[i + 3]);
+                if (i != expression.Length && !separator) continue;
+                string term = expression.Substring(start, i - start).Trim();
+                if (!ConditionParser.TryParse(term, out var parsed, out var error)) { row.Error(error); return; }
+                bool isEntry = parsed.Identifiers.All(EntrySymbol);
+                if (!isEntry && parsed.Identifiers.Any(EntrySymbol)) { row.Error("진입/위반 변수가 섞인 조건을 명시적으로 분리해야 합니다: " + term); return; }
+                (isEntry ? entry : violation).Add(term);
+                if (separator) { i += 2; start = i + 1; }
+            }
+            rule.entryCondition = entry.Count == 0 ? "true" : string.Join(" AND ", entry);
+            rule.violationCondition = violation.Count == 0 ? "false" : string.Join(" AND ", violation);
+        }
+
         private static StatDef Stat(Row r)
         {
+            // TBD: game_spec 2장. Temporary validation defaults; see Docs/tbd_list.md.
             var d = ScriptableObject.CreateInstance<StatDef>();
             string id = r.Get("ID");
             d.displayName = r.Get("이름", id);
@@ -170,6 +233,7 @@ namespace DollShop.Editor
         {
             var d = ScriptableObject.CreateInstance<EventDef>();
             d.displayName = r.Get("이벤트 이름"); d.condition = r.Condition("발생 조건"); d.statId = r.Get("바뀌는 수치");
+            d.deltaPending = r.Pending("변화량");
             d.delta = r.Number("변화량", 0, true); d.presentation = r.Get("연출(화면/사운드)");
             string amount = r.Get("변화량"); var interval = Regex.Match(amount, @"\((\d+(?:\.\d+)?)분마다\)");
             if (interval.Success) { d.intervalMinutes = float.Parse(interval.Groups[1].Value, CultureInfo.InvariantCulture); if (d.intervalMinutes <= 0) r.Error("주기는 0보다 커야 합니다."); }
@@ -205,6 +269,7 @@ namespace DollShop.Editor
         }
         private static DollDef Doll(Row r)
         {
+            // TBD: game_spec 5장. Pending repair steps/time retain existing workbench data.
             var d = ScriptableObject.CreateInstance<DollDef>();
             d.displayName = r.Get("이름", r.Get("ID")); d.modelFile = r.Get("3D 모델"); d.figmaCharacter = r.Get("2D 캐릭터 (Figma)");
             d.firstDay = r.Integer("처음 등장 Day", 1); d.damage = r.Get("손상 부위"); d.symptoms = r.Get("이상 징후 / 특징");
@@ -225,11 +290,13 @@ namespace DollShop.Editor
         }
         private static DayData Day(Row r)
         {
+            // TBD: game_spec 6장. Temporary day defaults; decisions override daily sanity.
             var d = ScriptableObject.CreateInstance<DayData>();
             d.useStatStart = r.Pending("시작 시각(분)"); d.useStatEnd = r.Pending("종료 시각(분)"); d.useStatSanity = r.Pending("시작 정신력");
             d.day = r.Integer("Day", 1); d.startMinute = r.Number("시작 시각(분)", 540); d.endMinute = r.Number("종료 시각(분)", 1080);
             // A blank/TBD speed is resolved against STAT_TIME_SPEED after all tables have been parsed.
-            d.minutesPerSecond = r.Number("시간 배율", 0); d.carrySanity = r.Get("시작 정신력") == "전날 값 유지";
+            d.minutesPerSecond = r.Number("시간 배율", 0); d.useStatSpeed = r.Pending("시간 배율");
+            d.hasWork = r.Get("수리할 인형 ID") != "NONE"; d.carrySanity = r.Get("시작 정신력") == "전날 값 유지";
             d.initialSanity = d.carrySanity ? 100 : r.Number("시작 정신력", 100);
             d.dollIds = r.Ids("수리할 인형 ID"); d.ruleIds = r.Ids("새 수칙 ID");
             d.anomalyPercent = r.Number("이상 현상 확률(%)", 25); d.sanityDrainPerHour = r.Number("정신력 자연 감소(점/게임 1시간)", 1.1666667f);
@@ -239,8 +306,8 @@ namespace DollShop.Editor
             if (d.day < 1 || d.day > 10 || d.startMinute < 0 || d.endMinute <= d.startMinute || d.minutesPerSecond < 0 ||
                 d.initialSanity < 0 || d.anomalyPercent < 0 || d.anomalyPercent > 100 || d.sanityDrainPerHour < 0)
                 r.Error("Day 수치 범위 오류: Day 1~10, 종료 > 시작 (자정 이후는 1440 이상), 시간 배율 > 0, 확률 0~100, 정신력/감소량 >= 0.");
-            // An explicit zero is invalid; only TBD resolves to the stat default.
-            if (!r.Pending("시간 배율") && d.minutesPerSecond == 0) r.Error("시간 배율은 0보다 커야 합니다.");
+            // Explicit zero is valid only for authored non-work days; TBD resolves to the stat default.
+            if (!r.Pending("시간 배율") && d.minutesPerSecond == 0 && d.hasWork) r.Error("업무일 시간 배율은 0보다 커야 합니다.");
             return d;
         }
         private static EndingDef Ending(Row r)
@@ -249,8 +316,8 @@ namespace DollShop.Editor
             d.kind = r.Get("종류", "엔딩"); d.displayName = r.Get("이름", r.Get("ID")); d.condition = r.Condition("발생 조건");
             d.timing = r.Get("판정 시점", "Day 종료 시"); d.storyboard = r.Get("연결 스토리보드 컷"); d.restartAt = r.Get("재시작 위치", "해당 Day 처음");
             if (d.kind == "게임오버" && d.restartAt != "해당 Day 처음" && d.restartAt != "Day1") r.Error("재시작 위치는 해당 Day 처음 또는 Day1입니다.");
-            if (d.kind != "게임오버" && d.kind != "엔딩") r.Error("종류는 게임오버 또는 엔딩입니다.");
-            if (d.timing != "즉시" && d.timing != "Day 종료 시" && !Regex.IsMatch(d.timing, @"^Day(?:[1-9]|10) 종료 시$")) r.Error("판정 시점은 즉시, Day 종료 시, Day10 종료 시 형식입니다.");
+            if (d.kind != "게임오버" && d.kind != "엔딩" && d.kind != "업무 실패" && d.kind != "히든 엔딩") r.Error("종류는 게임오버 또는 엔딩입니다.");
+            if (d.kind == "게임오버" && d.timing != "즉시" && d.timing != "Day 종료 시" && !Regex.IsMatch(d.timing, @"^Day(?:[1-9]|10) 종료 시$")) r.Error("판정 시점은 즉시, Day 종료 시, Day10 종료 시 형식입니다.");
             return d;
         }
         private static void ValidateReferences(GameSpecImportPlan plan)
@@ -265,7 +332,17 @@ namespace DollShop.Editor
             var time = plan.definitions.OfType<StatDef>().FirstOrDefault(s => s.id == "STAT_TIME");
             var sanity = plan.definitions.OfType<StatDef>().FirstOrDefault(s => s.id == "STAT_SANITY");
             var symbols = new HashSet<string>(plan.definitions.OfType<StatDef>().Select(s => s.id)) {
-                "ACTION", "RULE_BROKEN", "DAY", "종료시각", "클리어조건", "수리완료수", "전체인형수" };
+                "RULE_ACTIVE", "ROUTE", "DAY_END_TIME", "META_CLEAR_COUNT", "RUN_INDEX", "ACTION", "RULE_BROKEN", "DAY", "종료시각", "클리어조건", "수리완료수", "전체인형수" };
+            foreach (var row in plan.flags.Concat(plan.stateFields)) symbols.Add(row.Get("ID"));
+            foreach (var record in plan.unlocks.Where(r => r.Get("ID").StartsWith("UNLOCK_", StringComparison.Ordinal)))
+            {
+                if (!ConditionParser.TryParse(record.Get("조건 또는 값"), out var unlockCondition, out var error))
+                    plan.diagnostics.Add(new SpecDiagnostic { error = true, chapter = 7, line = record.sourceLine, message = error });
+                else foreach (var symbol in unlockCondition.Identifiers) if (!symbols.Contains(symbol))
+                    plan.diagnostics.Add(new SpecDiagnostic { error = true, chapter = 7, line = record.sourceLine, message = "해금 조건의 알 수 없는 변수: " + symbol });
+            }
+            foreach (var record in plan.choices)
+                if (!symbols.Contains(record.Get("기록 필드"))) plan.diagnostics.Add(new SpecDiagnostic { error = true, chapter = 7, line = record.sourceLine, message = "선택 기록 필드가 상태 표에 없습니다." });
             foreach (var d in plan.definitions)
             {
                 string expression = d is EventDef eventCondition ? eventCondition.condition : d is RuleDef ruleCondition ? ruleCondition.violationCondition
@@ -274,12 +351,15 @@ namespace DollShop.Editor
                     foreach (var symbol in parsed.Identifiers) if (!symbols.Contains(symbol))
                         plan.diagnostics.Add(new SpecDiagnostic { chapter = d.chapter, row = d.tableRow, line = d.sourceLine, error = true,
                             message = "알 수 없는 조건 변수 '" + symbol + "'. 수치 표의 ID 또는 ACTION/RULE_BROKEN/DAY/종료시각/클리어조건/수리완료수/전체인형수를 사용하세요." });
-                if (d is EventDef e) check(d, e.statId, typeof(StatDef));
+                if (d is EventDef e && e.statId != "NONE") check(d, e.statId, typeof(StatDef));
+                if (d is RuleDef gate && ConditionParser.TryParse(gate.entryCondition, out var gateCondition, out _))
+                    foreach (var symbol in gateCondition.Identifiers) if (!symbols.Contains(symbol))
+                        plan.diagnostics.Add(new SpecDiagnostic { error = true, chapter = d.chapter, line = d.sourceLine, message = "알 수 없는 진입 변수: " + symbol });
                 if (d is RuleDef r) foreach (var id in r.obeyEvents.Concat(r.violationEvents)) check(d, id, typeof(EventDef));
                 if (d is DollDef doll) foreach (var id in doll.relatedRules) check(d, id, typeof(RuleDef));
                 if (d is DayData day)
                 {
-                    if (day.minutesPerSecond == 0) day.minutesPerSecond = speed?.initialValue ?? 1.8f;
+                    if (day.useStatSpeed) day.minutesPerSecond = speed?.initialValue ?? 1.8f;
                     if (day.useStatStart) day.startMinute = time?.initialValue ?? 540;
                     if (day.useStatEnd) day.endMinute = time?.maximum ?? 1080;
                     if (day.useStatSanity) day.initialSanity = sanity?.initialValue ?? 100;

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 741695f49532cc14f81e06189d882724, type: 3}
+  m_Name: EV_RULE_ACCESS_LOG
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.EventDef
+  id: EV_RULE_ACCESS_LOG
+  chapter: 4
+  tableRow: 24
+  sourceLine: 195
+  active: 1
+  sourceFields:
+  - column: "\uC774\uBCA4\uD2B8 ID"
+    value: EV_RULE_ACCESS_LOG
+  - column: "\uC2E4\uC81C \uACB0\uACFC\xB7\uC5F0\uCD9C"
+    value: "\uBC29\uBB38\uC790\uAC00 \uCD9C\uC785 \uAE30\uB85D\uC744 \uC9C0\uC6B4\uB2E4.
+      CCTV \uC0AC\uBCF8\uC73C\uB85C \uBA85\uD568\uACFC \uBC29\uBB38 \uC7A5\uBA74\uC744
+      \uBCF5\uAD6C\uD560 \uC218 \uC788\uB2E4."
+  - column: "\uBCC0\uACBD \uC2A4\uD0EF"
+    value: STAT_TIME
+  - column: "\uBCC0\uD654\uB7C9"
+    value: TBD
+  - column: "\uB2E8\uC704"
+    value: "\uAC8C\uC784 \uBD84"
+  displayName: 
+  condition: false
+  statId: STAT_TIME
+  presentation: "\uBC29\uBB38\uC790\uAC00 \uCD9C\uC785 \uAE30\uB85D\uC744 \uC9C0\uC6B4\uB2E4.
+    CCTV \uC0AC\uBCF8\uC73C\uB85C \uBA85\uD568\uACFC \uBC29\uBB38 \uC7A5\uBA74\uC744
+    \uBCF5\uAD6C\uD560 \uC218 \uC788\uB2E4."
+  delta: 0
+  intervalMinutes: 0
+  deltaPending: 1
+  firstDay: 1
+  lastDay: 10

@@ -1,38 +1,30 @@
 using System.IO;
-using System.Linq;
-using DollShop.Core.Spec;
 using UnityEditor;
+using DollShop.Core.Spec;
 
 namespace DollShop.Editor
 {
     [InitializeOnLoad]
     public sealed class GameSpecPostprocessor : AssetPostprocessor
     {
-        private static bool queued, forceQueued;
-        static GameSpecPostprocessor() { Queue(); }
-
-        private static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] movedFrom)
-        {
-            if (GameSpecImporter.Importing) return;
-            if (deleted.Contains(GameSpecImporter.SourcePath) || movedFrom.Contains(GameSpecImporter.SourcePath))
-                UnityEngine.Debug.LogWarning("[Game Spec] 원본 명세서가 삭제되거나 이동되었습니다. 기존 에셋은 유지합니다. 원본 위치: " + GameSpecImporter.SourcePath);
-            if (imported.Contains(GameSpecImporter.SourcePath) || moved.Contains(GameSpecImporter.SourcePath)) Queue(true);
-        }
-        private static void Queue(bool force = false)
-        {
-            forceQueued |= force;
-            if (queued) return;
-            queued = true;
-            EditorApplication.update += Pump;
-        }
+        private static double nextCheck;
+        private static string attemptedHash;
+        static GameSpecPostprocessor() { EditorApplication.update += Pump; }
+        // Root Docs are outside Assets, so AssetPostprocessor callbacks alone cannot observe edits.
         private static void Pump()
         {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
-            EditorApplication.update -= Pump; queued = false;
-            bool force = forceQueued; forceQueued = false;
-            if (!File.Exists(GameSpecImporter.SourcePath)) return;
-            var database = AssetDatabase.LoadAssetAtPath<GameSpecDatabase>(GameSpecImporter.DatabasePath);
-            if (force || database == null || database.sourceHash != GameSpecImporter.Hash(File.ReadAllText(GameSpecImporter.SourcePath))) GameSpecImporter.Import();
+            if (GameSpecImporter.Importing || EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.timeSinceStartup < nextCheck) return;
+            nextCheck = EditorApplication.timeSinceStartup + 1;
+            if (!File.Exists(GameSpecImporter.SourcePath) || !File.Exists(GameSpecImporter.DecisionsPath)) return;
+            try
+            {
+                string hash = GameSpecImporter.CurrentHash;
+                var db = AssetDatabase.LoadAssetAtPath<GameSpecDatabase>(GameSpecImporter.DatabasePath);
+                if (hash == attemptedHash || db != null && db.sourceHash == hash) return;
+                attemptedHash = hash;
+                GameSpecImporter.Import();
+            }
+            catch (IOException) { /* Writer may still be replacing the document; retry next poll. */ }
         }
     }
 }

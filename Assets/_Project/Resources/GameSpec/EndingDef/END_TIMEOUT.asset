@@ -15,28 +15,28 @@ MonoBehaviour:
   id: END_TIMEOUT
   chapter: 7
   tableRow: 2
-  sourceLine: 113
+  sourceLine: 287
   active: 1
   sourceFields:
   - column: ID
     value: END_TIMEOUT
   - column: "\uC885\uB958"
-    value: "\uAC8C\uC784\uC624\uBC84"
+    value: "\uC5C5\uBB34 \uC2E4\uD328"
   - column: "\uC774\uB984"
-    value: TBD
+    value: "\uC624\uB298 \uC5C5\uBB34 \uBBF8\uC644\uB8CC"
   - column: "\uBC1C\uC0DD \uC870\uAC74"
-    value: "STAT_TIME >= \uC885\uB8CC\uC2DC\uAC01 AND \uD074\uB9AC\uC5B4\uC870\uAC74
-      = false"
+    value: DAY >= 2 AND DAY <= 7 AND STAT_TIME >= DAY_END_TIME AND FLAG_DAY_WORK_CLEARED
+      = false AND FLAG_STORY_LOCK = false
   - column: "\uD310\uC815 \uC2DC\uC810"
-    value: "Day \uC885\uB8CC \uC2DC"
+    value: "\uD574\uB2F9 Day \uC601\uC5C5\uC2DC\uAC04 \uC885\uB8CC"
   - column: "\uC5F0\uACB0 \uC2A4\uD1A0\uB9AC\uBCF4\uB4DC \uCEF7"
     value: TBD
   - column: "\uC7AC\uC2DC\uC791 \uC704\uCE58"
-    value: TBD
-  kind: "\uAC8C\uC784\uC624\uBC84"
-  displayName: END_TIMEOUT
-  condition: "STAT_TIME >= \uC885\uB8CC\uC2DC\uAC01 AND \uD074\uB9AC\uC5B4\uC870\uAC74
-    = false"
-  timing: "Day \uC885\uB8CC \uC2DC"
+    value: "\uD604\uC7AC Day \uC5C5\uBB34 \uC2DC\uC791 \uCCB4\uD06C\uD3EC\uC778\uD2B8"
+  kind: "\uC5C5\uBB34 \uC2E4\uD328"
+  displayName: "\uC624\uB298 \uC5C5\uBB34 \uBBF8\uC644\uB8CC"
+  condition: DAY >= 2 AND DAY <= 7 AND STAT_TIME >= DAY_END_TIME AND FLAG_DAY_WORK_CLEARED
+    = false AND FLAG_STORY_LOCK = false
+  timing: "\uD574\uB2F9 Day \uC601\uC5C5\uC2DC\uAC04 \uC885\uB8CC"
   storyboard: 
-  restartAt: "\uD574\uB2F9 Day \uCC98\uC74C"
+  restartAt: "\uD604\uC7AC Day \uC5C5\uBB34 \uC2DC\uC791 \uCCB4\uD06C\uD3EC\uC778\uD2B8"

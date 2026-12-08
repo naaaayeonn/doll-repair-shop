@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9be533c6aeae37545bdf1d2606d3c9f2, type: 3}
+  m_Name: END_I
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.EndingDef
+  id: END_I
+  chapter: 7
+  tableRow: 11
+  sourceLine: 296
+  active: 1
+  sourceFields:
+  - column: ID
+    value: END_I
+  - column: "\uC885\uB958"
+    value: "\uD788\uB4E0 \uC5D4\uB529"
+  - column: "\uC774\uB984"
+    value: "\uC131\uACF5\uD55C \uC778\uC0DD"
+  - column: "\uBC1C\uC0DD \uC870\uAC74"
+    value: DAY = 10 AND ROUTE = CORP AND CHOICE_D9 = REVEAL_IDENTITY AND META_CLEAR_COUNT
+      >= 1 AND RUN_INDEX >= 2 AND FLAG_CLUE_CARD = true AND FLAG_CLUE_DEVELOPMENT
+      = true AND FLAG_CLUE_B11 = true AND FLAG_IDENTITY_CORRECT = true AND CHOICE_JOB_OFFER
+      = ACCEPT
+  - column: "\uD310\uC815 \uC2DC\uC810"
+    value: "Day9 \uC815\uCCB4 \uCD94\uB9AC \uD6C4 \uD611\uC0C1 \uC608\uC57D / Day10
+      \uC785\uC0AC \uC218\uB77D \uC2DC \uD655\uC815"
+  - column: "\uC5F0\uACB0 \uC2A4\uD1A0\uB9AC\uBCF4\uB4DC \uCEF7"
+    value: TBD
+  - column: "\uC7AC\uC2DC\uC791 \uC704\uCE58"
+    value: "\uD0C0\uC774\uD2C0"
+  kind: "\uD788\uB4E0 \uC5D4\uB529"
+  displayName: "\uC131\uACF5\uD55C \uC778\uC0DD"
+  condition: DAY = 10 AND ROUTE = CORP AND CHOICE_D9 = REVEAL_IDENTITY AND META_CLEAR_COUNT
+    >= 1 AND RUN_INDEX >= 2 AND FLAG_CLUE_CARD = true AND FLAG_CLUE_DEVELOPMENT =
+    true AND FLAG_CLUE_B11 = true AND FLAG_IDENTITY_CORRECT = true AND CHOICE_JOB_OFFER
+    = ACCEPT
+  timing: "Day9 \uC815\uCCB4 \uCD94\uB9AC \uD6C4 \uD611\uC0C1 \uC608\uC57D / Day10
+    \uC785\uC0AC \uC218\uB77D \uC2DC \uD655\uC815"
+  storyboard: 
+  restartAt: "\uD0C0\uC774\uD2C0"

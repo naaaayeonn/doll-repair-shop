@@ -15,7 +15,7 @@ MonoBehaviour:
   id: STAT_TIME
   chapter: 2
   tableRow: 2
-  sourceLine: 47
+  sourceLine: 60
   active: 1
   sourceFields:
   - column: ID

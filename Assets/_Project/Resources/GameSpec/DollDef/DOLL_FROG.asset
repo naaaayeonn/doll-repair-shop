@@ -15,7 +15,7 @@ MonoBehaviour:
   id: DOLL_FROG
   chapter: 5
   tableRow: 4
-  sourceLine: 85
+  sourceLine: 255
   active: 1
   sourceFields:
   - column: ID
@@ -49,4 +49,5 @@ MonoBehaviour:
   repairSeconds: 40
   useExistingSteps: 1
   useExistingSeconds: 1
+  mandatory: 0
   relatedRules: []

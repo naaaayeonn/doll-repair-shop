@@ -15,7 +15,7 @@ MonoBehaviour:
   id: R_D1_01
   chapter: 4
   tableRow: 1
-  sourceLine: 68
+  sourceLine: 99
   active: 1
   sourceFields:
   - column: ID
@@ -25,28 +25,33 @@ MonoBehaviour:
   - column: "\uC21C\uC11C"
     value: 1
   - column: "\uC218\uCE59 \uBB38\uAD6C (\uCC45\uC5D0 \uD45C\uC2DC)"
-    value: "(\uC608\uC2DC) \uC624\uD6C4 6\uC2DC \uC774\uD6C4\uC5D0\uB294 \uC778\uD615\uACFC
-      \uB208\uC744 \uB9C8\uC8FC\uCE58\uC9C0 \uB9C8\uC138\uC694."
+    value: "\uC791\uC5C5\uB300\uB97C \uC0AC\uC6A9\uD558\uAE30 \uC804\uC5D0 \uC218\uCE59\uC11C\uB97C
+      \uB05D\uAE4C\uC9C0 \uC77D\uACE0 \uD655\uC778\uB780\uC5D0 \uD45C\uC2DC\uD558\uC138\uC694."
   - column: "\uC9C4\uC9DC/\uAC00\uC9DC"
     value: "\uC9C4\uC9DC"
   - column: "\uC704\uBC18 \uD310\uC815 \uC870\uAC74"
-    value: "STAT_TIME >= 1080 AND ACTION = \uC778\uD615_\uB208_\uB9C8\uC8FC\uCE68"
+    value: RULE_ACTIVE = R_D1_01 AND ACTION = OPEN_WORKBENCH AND (FLAG_MANUAL_CONFIRMED
+      = false)
   - column: "\uC9C0\uCF30\uC744 \uB54C"
-    value: "\uC5C6\uC74C"
+    value: EV_RULE_MANUAL_CHECKED
   - column: "\uC5B4\uACBC\uC744 \uB54C"
-    value: EV_001
+    value: EV_RULE_READ_GUIDE
   - column: "\uD45C\uC2DC \uC704\uCE58"
     value: "\uCC45 \uBCF8\uBB38"
   - column: "\uC2A4\uD1A0\uB9AC\uBCF4\uB4DC \uCEF7"
-    value: SB_D1_03
+    value: TBD
   day: 1
   order: 1
-  text: "(\uC608\uC2DC) \uC624\uD6C4 6\uC2DC \uC774\uD6C4\uC5D0\uB294 \uC778\uD615\uACFC
-    \uB208\uC744 \uB9C8\uC8FC\uCE58\uC9C0 \uB9C8\uC138\uC694."
+  text: "\uC791\uC5C5\uB300\uB97C \uC0AC\uC6A9\uD558\uAE30 \uC804\uC5D0 \uC218\uCE59\uC11C\uB97C
+    \uB05D\uAE4C\uC9C0 \uC77D\uACE0 \uD655\uC778\uB780\uC5D0 \uD45C\uC2DC\uD558\uC138\uC694."
   isTrue: 1
-  violationCondition: "STAT_TIME >= 1080 AND ACTION = \uC778\uD615_\uB208_\uB9C8\uC8FC\uCE68"
+  violationCondition: ACTION = OPEN_WORKBENCH AND (FLAG_MANUAL_CONFIRMED = false)
   placement: "\uCC45 \uBCF8\uBB38"
-  storyboard: SB_D1_03
-  obeyEvents: []
+  storyboard: 
+  entryCondition: RULE_ACTIVE = R_D1_01
+  obeyAction: CONFIRM_MANUAL
+  route: COMMON
+  obeyEvents:
+  - EV_RULE_MANUAL_CHECKED
   violationEvents:
-  - EV_001
+  - EV_RULE_READ_GUIDE

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2485edff7a5290744881901d1f9654cb, type: 3}
+  m_Name: R_D6_01
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.RuleDef
+  id: R_D6_01
+  chapter: 4
+  tableRow: 5
+  sourceLine: 121
+  active: 1
+  sourceFields:
+  - column: ID
+    value: R_D6_01
+  - column: Day
+    value: 6
+  - column: "\uC21C\uC11C"
+    value: 1
+  - column: "\uC218\uCE59 \uBB38\uAD6C (\uCC45\uC5D0 \uD45C\uC2DC)"
+    value: "\uBC29\uBB38\uC790\uAC00 \uC804 \uC9C1\uC6D0\uC774\uB77C\uACE0 \uB9D0\uD574\uB3C4
+      \uBA85\uD568\uACFC \uADFC\uBB34 \uAE30\uB85D\uC744 \uB300\uC870\uD558\uC138\uC694.
+      \uD655\uC778 \uC804\uC5D0\uB294 \uCD9C\uC785\uC99D\uC744 \uAC74\uB124\uC9C0
+      \uB9C8\uC138\uC694."
+  - column: "\uC9C4\uC9DC/\uAC00\uC9DC"
+    value: "\uC9C4\uC9DC"
+  - column: "\uC704\uBC18 \uD310\uC815 \uC870\uAC74"
+    value: RULE_ACTIVE = R_D6_01 AND ACTION = HAND_OVER_BADGE_UNCHECKED AND (FLAG_VISITOR_ID_CHECKED
+      = false)
+  - column: "\uC9C0\uCF30\uC744 \uB54C"
+    value: EV_RULE_IDENTITY_RECORD
+  - column: "\uC5B4\uACBC\uC744 \uB54C"
+    value: EV_RULE_ACCESS_LOG
+  - column: "\uD45C\uC2DC \uC704\uCE58"
+    value: "\uCC45 \uBCF8\uBB38"
+  - column: "\uC2A4\uD1A0\uB9AC\uBCF4\uB4DC \uCEF7"
+    value: TBD
+  day: 6
+  order: 1
+  text: "\uBC29\uBB38\uC790\uAC00 \uC804 \uC9C1\uC6D0\uC774\uB77C\uACE0 \uB9D0\uD574\uB3C4
+    \uBA85\uD568\uACFC \uADFC\uBB34 \uAE30\uB85D\uC744 \uB300\uC870\uD558\uC138\uC694.
+    \uD655\uC778 \uC804\uC5D0\uB294 \uCD9C\uC785\uC99D\uC744 \uAC74\uB124\uC9C0 \uB9C8\uC138\uC694."
+  isTrue: 1
+  violationCondition: ACTION = HAND_OVER_BADGE_UNCHECKED AND (FLAG_VISITOR_ID_CHECKED
+    = false)
+  placement: "\uCC45 \uBCF8\uBB38"
+  storyboard: 
+  entryCondition: RULE_ACTIVE = R_D6_01
+  obeyAction: COMPARE_VISITOR_ID
+  route: COMMON
+  obeyEvents:
+  - EV_RULE_IDENTITY_RECORD
+  violationEvents:
+  - EV_RULE_ACCESS_LOG

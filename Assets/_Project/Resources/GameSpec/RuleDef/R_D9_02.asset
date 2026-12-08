@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2485edff7a5290744881901d1f9654cb, type: 3}
+  m_Name: R_D9_02
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.RuleDef
+  id: R_D9_02
+  chapter: 4
+  tableRow: 14
+  sourceLine: 130
+  active: 1
+  sourceFields:
+  - column: ID
+    value: R_D9_02
+  - column: Day
+    value: 9
+  - column: "\uC21C\uC11C"
+    value: 2
+  - column: "\uC218\uCE59 \uBB38\uAD6C (\uCC45\uC5D0 \uD45C\uC2DC)"
+    value: "\uC6B4\uC1A1 \uCC28\uB7C9\uC740 \uADC0\uAC00 \uCC28\uB7C9\uC774 \uC544\uB2D9\uB2C8\uB2E4.
+      \uD0C0\uAE30 \uC804\uC5D0 \uBC14\uB2E5\uC758 \uACE0\uC815 \uC7A5\uCE58\uC640
+      \uC790\uC2E0\uC758 \uBCF4\uAD00 \uBC88\uD638\uB97C \uD655\uC778\uD558\uC138\uC694."
+  - column: "\uC9C4\uC9DC/\uAC00\uC9DC"
+    value: "\uC9C4\uC9DC"
+  - column: "\uC704\uBC18 \uD310\uC815 \uC870\uAC74"
+    value: RULE_ACTIVE = R_D9_02 AND ACTION = BOARD_WITHOUT_INSPECTION
+  - column: "\uC9C0\uCF30\uC744 \uB54C"
+    value: EV_RULE_VEHICLE_CHECK
+  - column: "\uC5B4\uACBC\uC744 \uB54C"
+    value: EV_RULE_VEHICLE_UNCHECKED
+  - column: "\uD45C\uC2DC \uC704\uCE58"
+    value: "\uCABD\uC9C0"
+  - column: "\uC2A4\uD1A0\uB9AC\uBCF4\uB4DC \uCEF7"
+    value: TBD
+  day: 9
+  order: 2
+  text: "\uC6B4\uC1A1 \uCC28\uB7C9\uC740 \uADC0\uAC00 \uCC28\uB7C9\uC774 \uC544\uB2D9\uB2C8\uB2E4.
+    \uD0C0\uAE30 \uC804\uC5D0 \uBC14\uB2E5\uC758 \uACE0\uC815 \uC7A5\uCE58\uC640
+    \uC790\uC2E0\uC758 \uBCF4\uAD00 \uBC88\uD638\uB97C \uD655\uC778\uD558\uC138\uC694."
+  isTrue: 1
+  violationCondition: ACTION = BOARD_WITHOUT_INSPECTION
+  placement: "\uCABD\uC9C0"
+  storyboard: 
+  entryCondition: RULE_ACTIVE = R_D9_02
+  obeyAction: INSPECT_TRANSPORT_VEHICLE
+  route: CORP
+  obeyEvents:
+  - EV_RULE_VEHICLE_CHECK
+  violationEvents:
+  - EV_RULE_VEHICLE_UNCHECKED

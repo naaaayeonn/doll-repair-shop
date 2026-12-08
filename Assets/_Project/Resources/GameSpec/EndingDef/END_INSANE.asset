@@ -15,26 +15,26 @@ MonoBehaviour:
   id: END_INSANE
   chapter: 7
   tableRow: 1
-  sourceLine: 112
+  sourceLine: 286
   active: 1
   sourceFields:
   - column: ID
     value: END_INSANE
   - column: "\uC885\uB958"
-    value: "\uAC8C\uC784\uC624\uBC84"
+    value: "\uC5C5\uBB34 \uC2E4\uD328"
   - column: "\uC774\uB984"
-    value: "(\uC608\uC2DC) \uC815\uC2E0 \uBD95\uAD34"
+    value: "\uC791\uC5C5 \uC911 \uAE30\uC808"
   - column: "\uBC1C\uC0DD \uC870\uAC74"
-    value: STAT_SANITY <= 0
+    value: DAY >= 2 AND DAY <= 9 AND STAT_SANITY <= 0 AND FLAG_STORY_LOCK = false
   - column: "\uD310\uC815 \uC2DC\uC810"
-    value: "\uC989\uC2DC"
+    value: "\uC791\uC5C5 \uC911 \uC989\uC2DC"
   - column: "\uC5F0\uACB0 \uC2A4\uD1A0\uB9AC\uBCF4\uB4DC \uCEF7"
     value: TBD
   - column: "\uC7AC\uC2DC\uC791 \uC704\uCE58"
-    value: "\uD574\uB2F9 Day \uCC98\uC74C"
-  kind: "\uAC8C\uC784\uC624\uBC84"
-  displayName: "(\uC608\uC2DC) \uC815\uC2E0 \uBD95\uAD34"
-  condition: STAT_SANITY <= 0
-  timing: "\uC989\uC2DC"
+    value: "\uD604\uC7AC Day \uC5C5\uBB34 \uC2DC\uC791 \uCCB4\uD06C\uD3EC\uC778\uD2B8"
+  kind: "\uC5C5\uBB34 \uC2E4\uD328"
+  displayName: "\uC791\uC5C5 \uC911 \uAE30\uC808"
+  condition: DAY >= 2 AND DAY <= 9 AND STAT_SANITY <= 0 AND FLAG_STORY_LOCK = false
+  timing: "\uC791\uC5C5 \uC911 \uC989\uC2DC"
   storyboard: 
-  restartAt: "\uD574\uB2F9 Day \uCC98\uC74C"
+  restartAt: "\uD604\uC7AC Day \uC5C5\uBB34 \uC2DC\uC791 \uCCB4\uD06C\uD3EC\uC778\uD2B8"

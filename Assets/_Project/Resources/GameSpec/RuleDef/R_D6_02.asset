@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2485edff7a5290744881901d1f9654cb, type: 3}
+  m_Name: R_D6_02
+  m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.RuleDef
+  id: R_D6_02
+  chapter: 4
+  tableRow: 6
+  sourceLine: 122
+  active: 1
+  sourceFields:
+  - column: ID
+    value: R_D6_02
+  - column: Day
+    value: 6
+  - column: "\uC21C\uC11C"
+    value: 2
+  - column: "\uC218\uCE59 \uBB38\uAD6C (\uCC45\uC5D0 \uD45C\uC2DC)"
+    value: "\uC190\uBAA9\uC774 \uC800\uB9AC\uBA74 \uD604\uC7A5 \uC9C0\uC6D0 \uB2F4\uB2F9\uC790\uC5D0\uAC8C
+      \uBCF4\uC5EC \uC8FC\uC138\uC694. \uBD09\uC81C\uC120\uC744 \uB20C\uB7EC \uC0C1\uD0DC\uB97C
+      \uD655\uC778\uD574 \uB4DC\uB9BD\uB2C8\uB2E4."
+  - column: "\uC9C4\uC9DC/\uAC00\uC9DC"
+    value: "\uAC00\uC9DC"
+  - column: "\uC704\uBC18 \uD310\uC815 \uC870\uAC74"
+    value: RULE_ACTIVE = R_D6_02 AND ACTION = DECLINE_WRIST_CHECK AND (FLAG_VISITOR_PRESENT
+      = true)
+  - column: "\uC9C0\uCF30\uC744 \uB54C"
+    value: EV_RULE_VISITOR_PRESS
+  - column: "\uC5B4\uACBC\uC744 \uB54C"
+    value: EV_RULE_NONE
+  - column: "\uD45C\uC2DC \uC704\uCE58"
+    value: "\uCABD\uC9C0"
+  - column: "\uC2A4\uD1A0\uB9AC\uBCF4\uB4DC \uCEF7"
+    value: TBD
+  day: 6
+  order: 2
+  text: "\uC190\uBAA9\uC774 \uC800\uB9AC\uBA74 \uD604\uC7A5 \uC9C0\uC6D0 \uB2F4\uB2F9\uC790\uC5D0\uAC8C
+    \uBCF4\uC5EC \uC8FC\uC138\uC694. \uBD09\uC81C\uC120\uC744 \uB20C\uB7EC \uC0C1\uD0DC\uB97C
+    \uD655\uC778\uD574 \uB4DC\uB9BD\uB2C8\uB2E4."
+  isTrue: 0
+  violationCondition: ACTION = DECLINE_WRIST_CHECK
+  placement: "\uCABD\uC9C0"
+  storyboard: 
+  entryCondition: RULE_ACTIVE = R_D6_02 AND (FLAG_VISITOR_PRESENT = true)
+  obeyAction: ALLOW_WRIST_CHECK
+  route: COMMON
+  obeyEvents:
+  - EV_RULE_VISITOR_PRESS
+  violationEvents:
+  - EV_RULE_NONE

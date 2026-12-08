@@ -15,7 +15,7 @@ MonoBehaviour:
   id: DAY_03
   chapter: 6
   tableRow: 3
-  sourceLine: 97
+  sourceLine: 267
   active: 1
   sourceFields:
   - column: Day
@@ -31,7 +31,7 @@ MonoBehaviour:
   - column: "\uC218\uB9AC\uD560 \uC778\uD615 ID"
     value: TBD
   - column: "\uC0C8 \uC218\uCE59 ID"
-    value: TBD
+    value: R_D3_01, R_D3_02, R_D3_03
   - column: "\uC774\uC0C1 \uD604\uC0C1 \uD655\uB960(%)"
     value: TBD
   - column: "\uC815\uC2E0\uB825 \uC790\uC5F0 \uAC10\uC18C(\uC810/\uAC8C\uC784 1\uC2DC\uAC04)"
@@ -41,6 +41,7 @@ MonoBehaviour:
   - column: "\uBE44\uACE0"
     value: 
   day: 3
+  hasWork: 1
   startMinute: 540
   endMinute: 1080
   minutesPerSecond: 1.8
@@ -51,8 +52,12 @@ MonoBehaviour:
   clearAllDolls: 0
   useStatStart: 1
   useStatEnd: 1
-  useStatSanity: 1
+  useStatSanity: 0
+  useStatSpeed: 1
   clearCondition: 
   notes: 
   dollIds: []
-  ruleIds: []
+  ruleIds:
+  - R_D3_01
+  - R_D3_02
+  - R_D3_03
