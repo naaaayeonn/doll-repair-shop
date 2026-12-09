@@ -139,7 +139,7 @@ namespace DollShop.PlayTests
             Canvas.ForceUpdateCanvases();
             StringAssert.Contains($"{session.Money:N0} ₩",GameObject.Find("Money").GetComponent<TextMeshProUGUI>().text);
             StringAssert.Contains($"{session.Sanity:0} / {session.MaxSanity:0}",GameObject.Find("Sanity").GetComponent<TextMeshProUGUI>().text);
-            StringAssert.Contains("2일차",GameObject.Find("Clock").GetComponent<TextMeshProUGUI>().text);
+            StringAssert.Contains("2일차",GameObject.Find("HudDate").GetComponent<TextMeshProUGUI>().text);
             foreach(string name in new[]{"Clock","Sanity","Money"})
             {
                 var label=GameObject.Find(name).GetComponent<TextMeshProUGUI>();

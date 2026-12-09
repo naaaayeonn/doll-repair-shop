@@ -20,6 +20,19 @@ namespace DollShop.View
         { this.artwork=artwork;this.speaker=speaker;this.body=body;this.next=next;this.records=records;this.choices=choices; }
         private void Awake()
         {
+            var art = Stage2UiArt.Current;
+            if (art != null)
+            {
+                var dialog = speaker.transform.parent.GetComponent<Image>();
+                Stage2UiArt.ApplyPanel(dialog, art.Dialog);
+                speaker.color = ShopUi.Paper;
+                var nameTab = speaker.rectTransform;
+                nameTab.anchorMin = new Vector2(.064f, .78f);
+                nameTab.anchorMax = new Vector2(.263f, 1f);
+                speaker.alignment = TextAlignmentOptions.Center;
+                foreach (var choice in choices) art.Choice.Apply(choice);
+            }
+
             next.onClick.AddListener(()=>{ if(runtime?.Advance()==true)changed?.Invoke(); });
             records.onClick.AddListener(()=>openRecords?.Invoke());
             for(int i=0;i<choices.Length;i++) { int index=i;choices[i].onClick.AddListener(()=>{if(runtime?.Choose(index)==true)changed?.Invoke();}); }

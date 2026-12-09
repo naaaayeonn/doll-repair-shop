@@ -18,8 +18,12 @@ namespace DollShop.View
 
         public void Bind(GameFlowController flow)
         {
+            var art = Stage2UiArt.Current;
             foreach (var button in new[] { continueButton, newGameButton, settingsButton, manualButton })
+            {
+                art?.Title.Apply(button);
                 button.onClick.AddListener(() => AudioService.Instance?.PlaySfx("tap"));
+            }
 
             continueButton.onClick.AddListener(flow.ContinueGame);
             newGameButton.onClick.AddListener(flow.RequestNewGame);

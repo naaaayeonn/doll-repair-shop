@@ -26,7 +26,7 @@ namespace DollShop.View
             canvasRoot = canvas.transform; canvasRoot.SetParent(transform,false);
             var screen = canvas.GetComponent<Canvas>(); screen.renderMode = RenderMode.ScreenSpaceOverlay; screen.sortingOrder = 100;
             var scaler = canvas.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1600,900); scaler.matchWidthOrHeight = .5f;
+            scaler.referenceResolution = new Vector2(1920,1080); scaler.matchWidthOrHeight = .5f;
             safe = ShopUi.Box("SafeArea",canvasRoot,0,0,1,1); safe.gameObject.AddComponent<SafeAreaRoot>();
             if (FindFirstObjectByType<EventSystem>() == null) {
                 var events = new GameObject("FlowEventSystem",typeof(EventSystem),typeof(InputSystemUIInputModule));

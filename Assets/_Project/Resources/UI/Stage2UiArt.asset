@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b010001ab3b7a89cac832e183345b2e, type: 3}
+  m_Name: Stage2UiArt
+  m_EditorClassIdentifier: DollShop.View::DollShop.View.Stage2UiArt
+  dayResult: {fileID: 872368937963802, guid: ea34f85b84f4b3d44a5a06f3e6e7d2ca, type: 3}
+  retryFaint: {fileID: 809655037191806, guid: 41b4a9f3b95439eea21a59beef1a1915, type: 3}
+  retryTimeout: {fileID: 888742148167871, guid: b57ad592fac1ae15b08e8e9ffbd90b95, type: 3}
+  hudClock: {fileID: 708307675695271, guid: c0f2dd0d2f8d39f3f9f2901b9987f7cd, type: 3}
+  hudDate: {fileID: 738088962341047, guid: 509fa861534f1c63b149faa68b84f030, type: 3}
+  hudSanity: {fileID: 741645821474384, guid: 3d7e02637d744163030c9eae856a1e9e, type: 3}
+  hudMoney: {fileID: 793396823850895, guid: 35b0d968005854a966b966d7be2d7109, type: 3}
+  dialog: {fileID: 878940618812459, guid: 5699751956dbf46c784131319c696d31, type: 3}
+  dayCard: {fileID: 778959205535142, guid: 939cd0f1f506daeb3b01c132ec1bb1de, type: 3}
+  title:
+    normal: {fileID: 937698174794661, guid: 073bf51a85decbf26fee7416d1869497, type: 3}
+    hover: {fileID: 762242245767425, guid: 389d854f58fe2f421e014048acb51d00, type: 3}
+    pressed: {fileID: 843711207814816, guid: c2548ce44179bbd188db50a1d0129207, type: 3}
+  choice:
+    normal: {fileID: 933049176393882, guid: dfd418ce98a3b6da577c9cb966cd665b, type: 3}
+    hover: {fileID: 883356959657266, guid: 59c9cfe60fd96d714839f445ec9b05d0, type: 3}
+    pressed: {fileID: 694127449605816, guid: 4a5f58fcb85d13450fa539b53214d328, type: 3}

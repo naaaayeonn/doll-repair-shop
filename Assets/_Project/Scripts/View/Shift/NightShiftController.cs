@@ -22,7 +22,7 @@ namespace DollShop.View
         private RectTransform safe, roomRoot;
         private CanvasGroup roomFade;
         private GameObject workshop, showroom, front, bedroom, cctv, inspect, pause, result, seamPanel;
-        private TextMeshProUGUI money, clock, sanity, orders, noteTitle, noteBody, steps, hint, progress, toast, warningText, reportText, cctvStatus;
+        private TextMeshProUGUI money, clock, dateLabel, sanity, orders, noteTitle, noteBody, steps, hint, progress, toast, warningText, reportText, cctvStatus;
         private TextMeshProUGUI[] shelfText;
         private Button accept, reject, prepare, inspectButton, cctvButton;
         private Button[] shelfButtons, responseButtons, toolButtons;
@@ -124,8 +124,13 @@ namespace DollShop.View
             CloseWorkbench(); CloseRequestPresentation(); CloseStorybook(); CloseInspect(); CloseCctv(); StopRepairGames();
             result.SetActive(true); result.transform.SetAsLastSibling();
             string endingName = Session.Spec?.Ending?.displayName;
-            reportText.text=(!string.IsNullOrEmpty(endingName) ? endingName : report.RestartRequired?"영업을 다시 시작합니다":$"{(int)Session.SpecMinute/60%24:00}:{(int)Session.SpecMinute%60:00} · {DayNumber}일차 영업 종료")+
-                $"\n\n수선 완료  {report.Completed}건     거절  {report.Rejected}건\n\n수선 수입     +{report.Earned:N0} ₩\n파손 공제     −{report.Penalty:N0} ₩\n무사고 보너스     +{report.Bonus:N0} ₩\n\n오늘의 정산     {report.Total:N0} ₩";
+            bool fainted = Session.SpecEndingId == "END_INSANE" ||
+                (Session.SpecEndingId != "END_TIMEOUT" && (Session.Sanity <= 0 || report.Faints >= Session.FaintLimit));
+            ShowResultArt(report.RestartRequired, fainted);
+            resultTitle.text = !string.IsNullOrEmpty(endingName) ? endingName : report.RestartRequired
+                ? "영업을 다시 시작합니다" : $"{(int)Session.SpecMinute/60%24:00}:{(int)Session.SpecMinute%60:00} · {DayNumber}일차 영업 종료";
+            reportText.text = $"수선 완료  {report.Completed}건     거절  {report.Rejected}건\n수선 수입     +{report.Earned:N0} ₩\n파손 공제     −{report.Penalty:N0} ₩";
+            resultTotals.text = $"무사고 보너스     +{report.Bonus:N0} ₩\n오늘의 정산     {report.Total:N0} ₩";
             AudioService.Instance?.PlaySfx(report.RestartRequired?"error":"success");
             var next = result.transform.Find("NextDay");
             if (next != null)

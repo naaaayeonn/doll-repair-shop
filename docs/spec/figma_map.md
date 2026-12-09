@@ -13,20 +13,20 @@ Figma 파일 키: `4kmOGcUtM24x4dpemBJT1x`
 
 | 요청서 ID | Figma 페이지 | 프레임 이름 | node-id | 상태 | 메모 |
 | --- | --- | --- | --- | --- | --- |
-| UI_TITLE | 00_COMMON_UI_TITLE | UI_TITLE_bg | 234:3 | ⚠️ | 960×540. 05 페이지의 Shop_Exterior와 그림체·색감이 다름. 어느 쪽을 타이틀로 쓸지 확인 |
-| UI_TITLE (버튼) | 00_COMMON_UI_TITLE | UI_TITLE_button_default / hover / pressed | 234:4 / 234:5 / 234:6 | ✅ | 560×160, 9-slice 후보 |
-| UI_DAY_CARD | Page 1 | UI_DAY_CARD | 231:11 | ✅ | |
-| UI_DAY_RESULT | Page 1 | UI_DAY_RESULT | 231:12 | ✅ | |
-| UI_RETRY | Page 1 | UI_RETRY_faint / UI_RETRY_timeout | 231:13 / 232:2 | ✅ | 기절 / 시간 초과 2종 |
-| UI_HUD_CLOCK | Page 1 | UI_HUD_CLOCK | 231:10 | ✅ | 시계판. 바늘이 분리돼 있는지 확인 필요 |
-| UI_HUD_SANITY | Page 1 | 11_hud_sanity_latest | 2:11 | ⚠️ | 기존 게이지 에셋. 정신력 표시 방식이 "게이지"로 확정된 것으로 보고 사용 |
-| (HUD 기타) | Page 1 | 10_hud_date_latest, 12_hud_money_latest | 2:10, 2:12 | ✅ | 날짜·돈(STAT_MONEY) 표시용 |
+| UI_TITLE | 00_COMMON_UI_TITLE | UI_TITLE_bg | 234:3 | ⚠️ | 960×540. 05 페이지의 Shop_Exterior와 그림체·색감이 다름. 디자인팀 결정 대기 · 2단계는 기존 타이틀 배경 유지 |
+| UI_TITLE (버튼) | 00_COMMON_UI_TITLE | UI_TITLE_button_default / hover / pressed | 234:4 / 234:5 / 234:6 | ✅ | 560×160, 2단계 적용 · 1×, 9-slice Sprite Swap |
+| UI_DAY_CARD | Page 1 | UI_DAY_CARD | 231:11 | ✅ | 2단계 적용 · 이미지 원본 2172×724, 1× |
+| UI_DAY_RESULT | Page 1 | UI_DAY_RESULT | 231:12 | ✅ | 2단계 적용 · 이미지 원본 1774×887, 1×. 전화기 비율을 유지한 정산 패널 |
+| UI_RETRY | Page 1 | UI_RETRY_faint / UI_RETRY_timeout | 231:13 / 232:2 | ✅ | 2단계 적용 · 기절 / 시간 초과 2종 |
+| UI_HUD_CLOCK | Page 1 | UI_HUD_CLOCK | 231:10 | ✅ | 2단계 적용. 원본에 고정 바늘이 포함되어 중앙을 가리고 TMP로 실제 시간을 표시 |
+| UI_HUD_SANITY | Page 1 | 11_hud_sanity_latest | 2:11 | ✅ | 승인 · 2단계 적용. 기존 정신력 수치 및 게이지 갱신에 연결 |
+| (HUD 기타) | Page 1 | 10_hud_date_latest, 12_hud_money_latest | 2:10, 2:12 | ✅ | 2단계 적용 · 날짜·돈(STAT_MONEY) 표시 |
 | UI_BOOK (닫힌 책) | Page 1 | UI_BOOK_CLOSED | 142:7 | ✅ | |
 | UI_BOOK_PAGE_body | Page 1 | UI_BOOK_PAGE_body | 142:8 | ✅ | 펼친 책 페이지 틀 하나 |
 | UI_BOOK_PAGE_note | Page 1 | UI_BOOK_PAGE_note_A / note_B | 231:2 / 231:3 | ✅ | 쪽지 2종 |
 | UI_BOOK_CHECK | Page 1 | UI_BOOK_CHECK_off / on | 231:4 / 231:5 | ✅ | |
-| UI_DIALOG | Page 1 | UI_DIALOG | 231:6 | ✅ | 이름표 탭 포함 |
-| UI_DIALOG (선택지 버튼) | Page 1 | UI_DIALOG_BUTTON_default / hover / pressed | 231:7 / 231:8 / 231:9 | ✅ | 9-slice 후보 |
+| UI_DIALOG | Page 1 | UI_DIALOG | 231:6 | ✅ | 2단계 적용 · 공용 대화창과 이름표 탭 |
+| UI_DIALOG (선택지 버튼) | Page 1 | UI_DIALOG_BUTTON_default / hover / pressed | 231:7 / 231:8 / 231:9 | ✅ | 2단계 적용 · 원본 1×, 9-slice Sprite Swap |
 
 ## 2차 (4단계: Day1~3 장면)
 

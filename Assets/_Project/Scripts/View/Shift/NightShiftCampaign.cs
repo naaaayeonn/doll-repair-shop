@@ -15,6 +15,7 @@ namespace DollShop.View
     public sealed partial class NightShiftController
     {
         private GameObject campaignPanel;
+        private Image dayCardArt;
         private TextMeshProUGUI campaignTitle, campaignBody, campaignCaption;
         private Button campaignContinue;
         private CampaignFlowText campaignText;
@@ -27,7 +28,9 @@ namespace DollShop.View
             campaignText = JsonUtility.FromJson<CampaignFlowText>(Resources.Load<TextAsset>("CampaignFlow").text);
             campaignPanel = ui.Panel("CampaignProgress", safe, 0, 0, 1, 1, new Color(.13f,.10f,.08f,.97f)).gameObject;
             campaignPanel.GetComponent<Image>().raycastTarget = true;
-            campaignTitle = ui.Label("Heading", campaignPanel.transform, "", .12f,.82f,.76f,.09f,30,ShopUi.Paper);
+            dayCardArt = ui.Panel("CampaignDayCardArt", campaignPanel.transform, .23f,.755f,.54f,.185f,Color.clear);
+            Stage2UiArt.ApplyPanel(dayCardArt, Stage2UiArt.Current?.DayCard, true);
+            campaignTitle = ui.Label("Heading", campaignPanel.transform, "", .25f,.79f,.50f,.10f,36,ShopUi.Paper,TextAnchor.MiddleCenter);
             var viewport = ui.Panel("TextViewport", campaignPanel.transform,.12f,.22f,.76f,.55f,new Color(0,0,0,0));
             viewport.gameObject.AddComponent<RectMask2D>(); viewport.raycastTarget = true;
             var content = ShopUi.Box("Content",viewport.transform,0,0,1,1);
@@ -49,6 +52,9 @@ namespace DollShop.View
             campaignPanel.SetActive(visible);
             if (!visible) return;
             if (!RulebookOpen) campaignPanel.transform.SetAsLastSibling(); campaignContinue.gameObject.SetActive(true);
+            bool showDayCard = dayCardArt.sprite != null && phase is CampaignDayPhase.Intro or CampaignDayPhase.Working;
+            dayCardArt.enabled = showDayCard;
+            campaignTitle.color = showDayCard ? ShopUi.Ink : ShopUi.Paper;
             FontRole.Assign(campaignTitle, phase is CampaignDayPhase.Intro or CampaignDayPhase.Working or CampaignDayPhase.Complete
                 ? FontRoleKind.Hand : FontRoleKind.Body);
             switch (phase)

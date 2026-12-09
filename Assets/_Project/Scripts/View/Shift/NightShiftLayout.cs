@@ -49,11 +49,20 @@ namespace DollShop.View
             BuildRequestPresentation();
             sanityOverlay=ShopUi.Box("SanityVignette",safe,0,0,1,1).gameObject.AddComponent<SanityOverlay>();
         }
+        private Image clockArt;
+        private Image resultArt, retryArt;
+        private TextMeshProUGUI resultTitle, resultTotals;
+
         private void BuildHud()
         {
             var day=ui.Panel("DayCard",safe,.028f,.889f,.155f,.09f,ShopUi.Paper,true);
-            ui.Label("Sun",day.transform,"☼",.04f,.08f,.25f,.83f,43,ShopUi.Wood,TextAnchor.MiddleCenter);
-            clock=ui.Label("Clock",day.transform,"",.31f,.05f,.66f,.9f,23,ShopUi.Ink,TextAnchor.MiddleCenter);
+            dateLabel=ui.Label("HudDate",day.transform,"",.08f,.05f,.84f,.9f,24,ShopUi.Ink,TextAnchor.MiddleCenter);
+            clockArt = ui.Panel("HudClockArt",safe,.15f,.88f,.063f,.112f,Color.clear);
+            Stage2UiArt.ApplyPanel(clockArt, Stage2UiArt.Current?.HudClock, true);
+            var readout = ui.Panel("ClockReadout",clockArt.transform,.17f,.17f,.66f,.66f,new Color(.90f,.84f,.76f));
+            readout.sprite = ClockReadoutDisc();
+            readout.enabled = clockArt.sprite != null;
+            clock = ui.Label("Clock",clockArt.transform,"",.15f,.26f,.70f,.48f,21,ShopUi.Ink,TextAnchor.MiddleCenter);
             var calm=ui.Panel("CalmCard",safe,.203f,.889f,.25f,.09f,ShopUi.Paper,true);
             sanity=ui.Label("Sanity",calm.transform,"",.055f,.53f,.89f,.4f,16,ShopUi.Ink);
             ui.Panel("SanityTrack",calm.transform,.06f,.21f,.88f,.22f,ShopUi.Wood,true);
@@ -65,6 +74,30 @@ namespace DollShop.View
             ui.Button("OpenJournal",safe,"수선 노트",.847f,.889f,.071f,.09f,OpenStorybook);
             ui.Button("Pause",safe,"Ⅱ",.932f,.889f,.04f,.09f,()=>SetPause(true));
         }
+        private static Sprite clockReadoutDisc;
+
+        private static Sprite ClockReadoutDisc()
+        {
+            if (clockReadoutDisc != null) return clockReadoutDisc;
+            const int size = 64;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                name = "Clock readout backing",
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            var pixels = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float radius = new Vector2(x + .5f - size / 2f, y + .5f - size / 2f).magnitude;
+                pixels[y * size + x] = new Color32(255, 255, 255, (byte)(255 * Mathf.Clamp01(size / 2f - radius)));
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply(false, true);
+            return clockReadoutDisc = Sprite.Create(texture, new Rect(0, 0, size, size), Vector2.one * .5f);
+        }
+
         private void BuildWorkshop()
         {
             var parent=workshop.transform;
@@ -192,14 +225,38 @@ namespace DollShop.View
         }
         private void BuildResult()
         {
-            result=ui.Panel("Settlement",safe,.07f,.16f,.86f,.7f,ShopUi.Paper,true).gameObject;
-            result.GetComponent<Image>().raycastTarget=true;
-            reportText=ui.Label("Report",result.transform,"",.1f,.24f,.8f,.72f,26,ShopUi.Ink,TextAnchor.MiddleCenter);
-            ui.Button("Retry",result.transform,"첫날부터 다시",.06f,.07f,.27f,.12f,Retry,ShopUi.Sage);
-            ui.Button("NextDay",result.transform,"다음 날로",.365f,.07f,.27f,.12f,
+            result = ui.Panel("Settlement", safe, 0, 0, 1, 1, new Color(.13f,.10f,.08f,.89f)).gameObject;
+            result.GetComponent<Image>().raycastTarget = true;
+
+            var art = Stage2UiArt.Current;
+            var slot = ShopUi.Box("DayResultSlot", result.transform, .34f,.16f,.32f,.78f);
+            resultArt = ui.Panel("DayResultArt",slot,0,0,1,1,Color.clear);
+            Stage2UiArt.ApplyPanel(resultArt,art?.DayResult);
+            var fit = resultArt.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+            fit.aspectRatio = resultArt.sprite != null ? resultArt.sprite.rect.width / resultArt.sprite.rect.height : .58f;
+
+            retryArt = ui.Panel("RetryArt",result.transform,.21f,.45f,.58f,.29f,Color.clear);
+            resultTitle = ui.Label("ResultTitle",result.transform,"",.37f,.8f,.26f,.12f,27,ShopUi.Ink,TextAnchor.MiddleCenter);
+            reportText = ui.Label("Report",result.transform,"",.38f,.56f,.24f,.17f,23,ShopUi.Ink,TextAnchor.MiddleCenter);
+            resultTotals = ui.Label("ResultTotals",result.transform,"",.38f,.35f,.24f,.17f,23,ShopUi.Ink,TextAnchor.MiddleCenter);
+
+            ui.Button("Retry",result.transform,"첫날부터 다시",.14f,.055f,.22f,.085f,Retry,ShopUi.Sage);
+            ui.Button("NextDay",result.transform,"다음 날로",.39f,.055f,.22f,.085f,
                 () => GameFlowController.Instance.AdvanceDay(),ShopUi.Sage);
-            ui.Button("SettlementToTitle",result.transform,"저장 후 타이틀로",.67f,.07f,.27f,.12f,()=>GameFlowController.Instance.ReturnToTitle());
+            ui.Button("SettlementToTitle",result.transform,"저장 후 타이틀로",.64f,.055f,.22f,.085f,()=>GameFlowController.Instance.ReturnToTitle());
             result.SetActive(false);
+        }
+
+        private void ShowResultArt(bool retry, bool fainted)
+        {
+            Stage2UiArt.ApplyPanel(retryArt, Stage2UiArt.Current?.Retry(fainted), true);
+            resultArt.gameObject.SetActive(!retry);
+            retryArt.gameObject.SetActive(retry);
+            reportText.gameObject.SetActive(!retry);
+            resultTotals.gameObject.SetActive(!retry);
+            SetDesignRect(resultTitle.rectTransform,retry ? .28f : .40f,retry ? .52f : .786f,
+                retry ? .41f : .20f,retry ? .14f : .068f);
         }
     }
 }

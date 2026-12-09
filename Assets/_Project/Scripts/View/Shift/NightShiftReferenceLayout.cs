@@ -120,7 +120,13 @@ namespace DollShop.View
         {
             var calm = safe.Find("CalmCard");
             SetReferenceRect(calm, 51, 52, 413, 88);
-            UseReferenceSprite(calm.GetComponent<Image>(), "Sanity");
+            var art = Stage2UiArt.Current;
+            if (art?.HudSanity != null)
+            {
+                Stage2UiArt.ApplyPanel(calm.GetComponent<Image>(), art.HudSanity);
+                sanity.color = ShopUi.Paper;
+            }
+            else UseReferenceSprite(calm.GetComponent<Image>(), "Sanity");
             designSanityMeter = true;
             calm.Find("SanityTrack").gameObject.SetActive(false);
             sanityFill.GetComponent<Outline>().enabled = false;
@@ -131,7 +137,12 @@ namespace DollShop.View
 
             var wallet = safe.Find("WalletCard");
             SetReferenceRect(wallet, 1501, 50, 368, 85);
-            UseReferenceSprite(wallet.GetComponent<Image>(), "Wallet");
+            if (art?.HudMoney != null)
+            {
+                Stage2UiArt.ApplyPanel(wallet.GetComponent<Image>(), art.HudMoney);
+                money.color = ShopUi.Paper;
+            }
+            else UseReferenceSprite(wallet.GetComponent<Image>(), "Wallet");
             SetDesignRect(money.rectTransform, .24f, .1f, .70f, .8f);
             money.fontSize = 24;
 
@@ -140,7 +151,10 @@ namespace DollShop.View
             UseReferenceSprite(menu.image, "Menu");
             menu.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
 
-            SetReferenceRect(safe.Find("DayCard"), 40, 970, 200, 80);
+            var day = safe.Find("DayCard");
+            SetReferenceRect(day, 145, 976, 220, 64);
+            Stage2UiArt.ApplyPanel(day.GetComponent<Image>(), art?.HudDate);
+            SetReferenceRect(clockArt.transform, 39, 941, 105, 105);
             SetReferenceRect(safe.Find("LedgerCard"), 1648, 945, 220, 52);
             SetReferenceRect(safe.Find("OpenJournal"), 1648, 1001, 220, 57);
         }

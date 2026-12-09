@@ -12,7 +12,8 @@ namespace DollShop.View
             if(Session==null || money==null) return;
             money.text=$"수선료  {Session.Money:N0} ₩";
             int minutes=Mathf.FloorToInt(Session.SpecMinute);
-            clock.text=$"{DayNumber}일차\n{minutes/60%24:00}:{minutes%60:00}";
+            dateLabel.text=$"{DayNumber}일차";
+            clock.text=$"{minutes/60%24:00}:{minutes%60:00}";
             sanity.text=$"정신력  {Session.Sanity:0} / {Session.MaxSanity:0}";
             UpdateSanityMeter(Session.Sanity/Session.MaxSanity);
             sanityFill.color=Session.Sanity>40?ShopUi.Sage:ShopUi.Rose;
