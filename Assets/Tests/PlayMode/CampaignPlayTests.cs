@@ -59,7 +59,11 @@ namespace DollShop.PlayTests
         {
             Assert.AreEqual(CampaignDayPhase.Intro,shop.Session.Progress.phase);
             shop.ContinueCampaignProgress(); Assert.AreEqual(CampaignDayPhase.Manual,shop.Session.Progress.phase);
-            shop.ContinueCampaignProgress(); Assert.AreEqual(CampaignDayPhase.Working,shop.Session.Progress.phase);
+            shop.ContinueCampaignProgress();
+            Assert.AreEqual(CampaignDayPhase.Manual,shop.Session.Progress.phase);
+            var book=shop.Rulebook;
+            for(int i=0;i<book.PageCount;i++) { book.Scroll.verticalNormalizedPosition=0; book.Turn(1); }
+            book.Confirm(); Assert.AreEqual(CampaignDayPhase.Working,shop.Session.Progress.phase);
             Assert.IsTrue(SaveSystem.HasDayStart);
         }
         [UnityTest]

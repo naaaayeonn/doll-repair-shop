@@ -1,5 +1,6 @@
 using System;
 using System.Text;
+using System.Linq;
 using UnityEngine;
 
 namespace DollShop.Core.Spec
@@ -33,6 +34,15 @@ namespace DollShop.Core.Spec
         public StatDef Stat(string id) => Array.Find(stats, item => item != null && item.active && item.id == id);
         public EventDef Event(string id) => Array.Find(events, item => item != null && item.active && item.id == id);
 
+        // Only published, route-appropriate text crosses into the player-facing book.
+        public RuleDef[] PublishedRules(int day, CampaignState state)
+        {
+            if (day < 1 || day > 9 || state == null) return Array.Empty<RuleDef>();
+            string route = Convert.ToString(state.Get("ROUTE", "NONE"));
+            return rules.Where(r => r != null && r.active && r.day <= day && !string.IsNullOrEmpty(r.text) &&
+                state.publishedRuleIds.Contains(r.id) && (r.route == "COMMON" || r.route == route))
+                .OrderBy(r => r.day).ThenBy(r => r.order).ThenBy(r => r.id).ToArray();
+        }
         public string RulesText(int day, string placement, string route = "NONE")
         {
             var text = new StringBuilder();

@@ -43,18 +43,18 @@ namespace DollShop.View
         {
             if (campaignPanel == null) return;
             var phase = Session.Progress.phase;
-            bool visible = phase != CampaignDayPhase.Working && phase != CampaignDayPhase.Complete || !Session.HasWork;
+            bool visible = !RulebookOpen && (phase != CampaignDayPhase.Working && phase != CampaignDayPhase.Complete || !Session.HasWork);
             if (Session.Report?.RestartRequired == true) visible = false;
             campaignPanel.SetActive(visible);
             if (!visible) return;
-            campaignPanel.transform.SetAsLastSibling(); campaignContinue.gameObject.SetActive(true);
+            if (!RulebookOpen) campaignPanel.transform.SetAsLastSibling(); campaignContinue.gameObject.SetActive(true);
             switch (phase)
             {
                 case CampaignDayPhase.Intro:
                     campaignTitle.text = campaignText.introTitle; campaignBody.text = campaignText.introBody; campaignCaption.text = campaignText.arrival; break;
                 case CampaignDayPhase.Manual:
                     campaignTitle.text = campaignText.manualTitle;
-                    campaignBody.text = GameSpecDatabase.Load().RulesText(DayNumber, Convert.ToString(Session.Spec.State.campaign.Get("ROUTE", "NONE")));
+                    campaignBody.text = RulebookText.Load().readHint;
                     campaignCaption.text = campaignText.confirm; break;
                 case CampaignDayPhase.Working:
                     campaignTitle.text = campaignText.introTitle; campaignBody.text = campaignText.orientationBody; campaignCaption.text = campaignText.orientation; break;
@@ -75,7 +75,7 @@ namespace DollShop.View
             {
                 case CampaignDayPhase.Intro: Session.FinishArrival(); break;
                 case CampaignDayPhase.Manual:
-                    if (Session.BeginCampaignWork() && !SaveSystem.CaptureDayStart(Session)) ShowNotice(SaveSystem.LastError);
+                    OpenRulebook(true);
                     break;
                 case CampaignDayPhase.Working: if (!Session.HasWork) Session.CompleteAuthoredDay(); break;
                 case CampaignDayPhase.Outro: Session.FinishOutro(); break;

@@ -53,12 +53,6 @@ namespace DollShop.View
             unlistedBox=ui.Panel("UnlistedCheckbox",storyPage.transform,.104f,.171f,.025f,.023f,ShopUi.Paper,true).gameObject;
             journalAccept=ui.Button("JournalAccept",storyPage.transform,"마음을 담아 수선하기",.10f,.055f,.8f,.076f,()=>{CloseStorybook(); Accept();},ShopUi.Sage);
             rulesPage=ShopUi.Box("RulesPage",right.transform,0,0,1,1).gameObject;
-            ui.Label("RulesHeading",rulesPage.transform,"수선사의 작은 약속",.1f,.81f,.8f,.12f,29);
-            var rulesProse = ui.Label("RulesProse",rulesPage.transform,
-                "편지에 붙은 사진을 먼저 살펴보세요. 인형을 한 바퀴 돌려 보고, 처음 만난 모습과 같은지 비교해 주세요.\n\n바늘은 풀린 솔기를 따라 천천히, 단추는 제자리에 놓고 꾹 눌러 주세요. 천을 자를 때에는 손의 속도를 고르게 해 주세요.\n\n자리를 비웠다가 돌아오면 도구와 체크칸을 다시 세어 보세요. 익숙한 방도 작은 화면 속에서는 조금 달라 보일 수 있답니다.\n\n영업시간은 노트를 읽는 동안에도 흐릅니다. 수선한 친구는 진열실의 빈자리에 앉혀 주세요.",
-                .1f,.12f,.8f,.65f,21,ShopUi.Ink,TextAnchor.UpperLeft);
-            var specRules = DollShop.Core.Spec.GameSpecDatabase.Load()?.RulesText(DayNumber, "책 본문");
-            if (!string.IsNullOrEmpty(specRules)) rulesProse.text = specRules;
             rulesPage.SetActive(false);
             cluePage=ShopUi.Box("CluePage",right.transform,0,0,1,1).gameObject;
             cluePage.AddComponent<NotebookPanel>().Initialize(ui); cluePage.SetActive(false);
@@ -66,7 +60,7 @@ namespace DollShop.View
                 storyPage.SetActive(false); rulesPage.SetActive(false); cluePage.SetActive(true);
             },ShopUi.Wood);
             ui.Button("JournalLetterTab",storybook.transform,"편지",.884f,.66f,.049f,.085f,()=>SetJournalPage(false),ShopUi.Rose);
-            ui.Button("JournalRulesTab",storybook.transform,"수칙",.884f,.555f,.049f,.085f,()=>SetJournalPage(true),ShopUi.Sage);
+            ui.Button("JournalRulesTab",storybook.transform,"수칙",.884f,.555f,.049f,.085f,()=>OpenRulebook(),ShopUi.Sage);
             ui.Button("CloseJournal",storybook.transform,"접어 두기 ×",.757f,.873f,.128f,.054f,CloseStorybook);
             ui.Button("PauseJournal",storybook.transform,"Ⅱ",.701f,.873f,.04f,.054f,()=>SetPause(true));
             storybook.SetActive(false);
@@ -74,15 +68,18 @@ namespace DollShop.View
         private void SetJournalPage(bool rules) { cluePage.SetActive(false); storyPage.SetActive(!rules); rulesPage.SetActive(rules); }
         private void OpenStorybook()
         {
-            if(!CanUseShop || Is3DWorkbenchOpen) return;
+            if(!CanUseShop || Is3DWorkbenchOpen || RulebookOpen || DayNumber==10) return;
             CloseInspect(); CloseCctv(); RefreshStorybook(); SetJournalPage(false);
+            journalClock ??= Session.ClockLocks.Acquire();
             storybook.SetActive(true); storybook.transform.SetAsLastSibling();
             RefreshInteractionAvailability();
         }
         private void CloseStorybook()
         {
             if(storybook==null || !storybook.activeSelf) return;
-            storybook.SetActive(false); Session.Observe(ObservationTarget.Request);
+            bool readLetter=storyPage.activeSelf; storybook.SetActive(false);
+            journalClock?.Dispose(); journalClock=null;
+            if(readLetter) Session.Observe(ObservationTarget.Request);
             RefreshInteractionAvailability();
         }
         private void RefreshStorybook()

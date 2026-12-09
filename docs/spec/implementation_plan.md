@@ -1,7 +1,7 @@
 # 10일 구조 구현 계획
 
 작성일: 2026-11-23 / 갱신일: 2026-12-09  
-상태: 1~2단계 및 사전 정리 완료. 로컬 브랜치에서 검증했으며 3~7단계는 진행하지 않았다.
+상태: 1~3단계 및 사전 정리 완료. 로컬 브랜치에서 검증하며 4~7단계는 진행하지 않는다.
 
 ## 1. 현재 범위와 기준
 
@@ -9,7 +9,7 @@
 - 정본은 이 Unity 프로젝트의 docs/spec/game_spec.md·story.md·decisions.md다. decisions가 게임 로직 결정에서 우선하며, 장면·대사는 story를 따른다. 다운로드 첨부본이나 구 P/Spec/game_spec.md는 편집 입력으로 쓰지 않는다.
 - 승인된 B안으로 문서 7개를 docs/spec/으로, 작업 규칙을 프로젝트 AGENTS.md로 이동했다. 기존 docs/ 이름은 유지하며 상위 Docs/는 README에 ‘이동됨’만 남긴다. 변경 확인은 `git diff -- docs/spec/ AGENTS.md`다.
 - 임포터는 프로젝트 기준 docs/spec/game_spec.md와 decisions.md를 읽는다. story 자동 변환기는 만들지 않는다. 작가용 진실·제작 메모를 플레이어 자막으로 가져오지 않는다.
-- 현재 단계는 하루 진행·저장·재시작(2단계)다. 근무 시작/퇴근/밤 기록 확인 화면은 진행 경계 확인용이며, 날짜별 확정 대사·사건·루트 선택·실제 엔딩은 4~7단계에서 연결한다. 수칙서 최종 UI는 3단계다.
+- 현재 단계는 수칙서 UI(3단계)다. 근무 시작/퇴근/밤 기록 확인 화면은 진행 경계 확인용이며, 날짜별 확정 대사·사건·루트 선택·실제 엔딩은 4~7단계에서 연결한다. 수칙서의 편집 가능한 임시 UI와 읽기/확인은 3단계에서 연결하며 최종 디자인은 납품 후 교체한다.
 - 대상은 Dev-B-interaction뿐이다. 다른 Unity 프로젝트의 Assets 및 기존 씬/프리팹 이름은 변경하지 않는다. 단계 완료 시 로컬 커밋한다.
 
 ## 2. 현재 코드와 요구 구조의 차이
@@ -154,18 +154,23 @@
 - 책·쪽지·증거 비교 모달에 2단계 시간 잠금을 연결한다. 수칙 확인 뒤에도 대화 잠금이 남으면 업무를 재개하지 않는다.
 - UI_BOOK_DAY는 Day9까지로 해석한다. 기준 해상도는 1920×1080이며 Figma 납품 전 최종 레이아웃·폰트·확인란은 플레이스홀더로 구성한다(Q-15).
 
-**수정할 기존 파일**
+**실제 수정 파일 (3단계)**
 
-- S/Core/Spec/GameSpecDatabase.cs
-- S/View/Shift/NightShiftStorybook.cs, NightShiftReferenceLayout.cs, NightShiftController.cs
-- S/View/Flow/BookNoteSequence.cs, NotebookPanel.cs
-- R/UI/BookNoteSequence.prefab
-- T/PlayMode/GameSpecPlayTests.cs, DesignUiPlayTests.cs — 필수 연계 후보
+- S/Core/Spec/GameSpecDatabase.cs — 공개 이력·날짜·루트 교집합의 정렬된 수칙 목록
+- S/View/Shift/NightShiftStorybook.cs, NightShiftReferenceLayout.cs, NightShiftCampaign.cs, NightShiftController.cs — 책/쪽지/증거 모달의 시간 잠금과 새 수칙서 연결
+- S/View/Flow/BookNoteSequence.cs — 기존 쪽지 아트에 긴 문구 스크롤 연결
+- R/CampaignFlow.json — 필수 확인의 책 열기 버튼 문구
+- T/PlayMode/GameSpecPlayTests.cs, CampaignPlayTests.cs, DesignUiPlayTests.cs — 실제 수칙서 읽기·확인 절차로 회귀 전제 갱신
+- 기존 BookNoteSequence.prefab의 아트와 GUID는 유지한다. 쪽지 스크롤은 컴포넌트에서 연결한다. NotebookPanel은 책 전체의 잠금으로 보호하므로 직접 수정하지 않는다. DesignUiPlayTests는 실제 업무가 있는 Day2에서 확인 후 기존 조작을 검증하도록 바꾼다.
 
-**새로 만들 파일**
+**새로 만든 파일**
 
-- S/View/Flow/RulebookPanel.cs — 누적 페이지·확인 상태 표시
-- T/PlayMode/RulebookPlayTests.cs — 필수 연계 후보
+- S/View/Flow/RulebookPanel.cs — 페이지·스크롤·명시적 확인·취소, 페이지별 읽기 완료
+- S/View/Shift/NightShiftRulebook.cs — 필수 확인 및 업무 중 재열람 연결, 중첩 모달 잠금
+- E/RulebookPrefabBuilder.cs — 기존 파일이 없을 때 생성 / 메뉴에서 명시적으로 재생성
+- R/UI/RulebookPanel.prefab — 1920×1080 Canvas 포함 편집용 프리팹. 런타임에는 내부 패널만 기존 Canvas에 배치
+- R/RulebookText.json — 제목·본문/쪽지 표기·조작 안내 문구
+- T/EditMode/RulebookContentTests.cs, T/PlayMode/RulebookPlayTests.cs 및 위 Assets의 .meta
 
 **완료 기준**
 
@@ -393,3 +398,32 @@
 
 - 새 차단 질문 없음. 의뢰 수/시각/피해량의 TBD는 tbd_list.md를 따른다. Day9는 마지막 의뢰 1건이고 나머지 미정 의뢰 수는 기존 JSON 9건의 임시값이다.
 - 다음 단계는 3단계 수칙서 UI다. 이번 작업에서 시작하지 않는다.
+
+## 9. 3단계 수칙서 UI 구현 기록 (2026-12-09)
+
+- 로컬 브랜치: codex/stage3-rulebook. 4~7단계 스토리/선택/엔딩은 진행하지 않는다. GitHub fetch/push 없음.
+- 수칙 목록은 공개 이력과 날짜/현재 루트의 교집합이다. 날짜·순서·ID로 정렬하며 Day1 본문 3개, Day2 신규 본문 2개+쪽지 1개, Day3 신규 본문 2개+쪽지 1개를 누적한다. Day8은 DOLL/CORP 각 신규 2개, Day9는 각 신규 1개이고 다른 루트의 공개 ID가 저장에 남아 있어도 숨긴다. Day10은 책을 열지 않는다.
+- 한 수칙당 한 페이지로 원문을 표시하고 긴 문구는 스크롤한다. 부정어/조건을 줄이거나 리치 텍스트로 해석하지 않는다. 본문과 쪽지는 동일한 글꼴·색·크기이며 진위 필드는 플레이어 UI에서 사용하지 않는다.
+- 필수 확인은 모든 페이지의 끝까지 읽은 뒤 명시적으로 버튼을 눌렀을 때만 업무 시작/FLAG_MANUAL_CONFIRMED/업무 시작 저장으로 연결된다. 닫기·재열람·페이지 이동은 확인하지 않는다. 닫으면 준비 화면에서 다시 열 수 있으며 업무 중에는 노트의 수칙 탭으로 재열람한다.
+- 책 전체(편지/단서), 기존 쪽지 연출/의뢰판, 새 수칙서는 독립적인 시간 잠금을 보유한다. 업무 시계·자연 감소·진열 사건 시계는 함께 멈추며 다른 대화 잠금이나 일시정지는 닫기로 해제하지 않는다. 일시 모달은 이어하기에서 닫힌 상태로 복원하며 필수 Manual 진행 위치와 확인 결과는 기존 저장 계약을 따른다.
+- 기존 책/쪽지 아트와 prefab GUID를 유지하고, 새 RulebookPanel.prefab에는 편집용 1920×1080 Canvas를 포함했다. 런타임에는 내부 패널만 기존 Canvas에 넣는다. 기존 파일/씬/프리팹 삭제·개명 없음.
+
+### 검증
+
+- 전체 EditMode 142/142 통과: Logs/stage3-editmode.xml. 기존 134개와 새 공개/루트/누락/Day10 검증 8개다.
+- 3단계 PlayMode 최종 **9/9 통과**: Logs/stage3-reviewed-playmode.xml. 화면 정리 후 재확인한 결과다. 대상은 RulebookPlayTests 3개, CampaignPlayTests 3개, GameSpecPlayTests 1개, DesignUiPlayTests 2개다.
+- 기존 테스트의 Day1 수선 전제는 Day2 실제 업무 + 책 확인 절차로 바꿨다. 첫 UI 검증의 2개 실패는 Editor Game 뷰 크기에 따른 측정 좌표 및 같은 프레임의 새 UI 클릭 문제였으며, 기준 Canvas 좌표/한 프레임 후 실제 raycast로 수정했다. 제품 입력을 우회하지 않는다.
+- 1920×1080 직접 렌더 캡처: Logs/RulebookScreens/stage3-day1.png, stage3-note.png, stage3-long-rule.png. 본문/쪽지의 동일 표현, 긴 문구의 마스크·스크롤·확인 버튼 배치를 시각 검토했다. 테스트의 긴 임시 문구는 finally에서 정본 데이터로 되돌린다.
+- 전체 PlayMode 제품군과 전체 10일 스토리 완료 검증은 이번 범위가 아니다.
+
+### Unity에서 확인
+
+1. 편집 화면: Assets/_Project/Resources/UI/RulebookPanel.prefab을 더블클릭한다. Play 전에도 Canvas 아래 종이·제목·본문 영역·버튼을 보고 배치/크기를 수정할 수 있다. 문구는 RulebookText.json, 실제 수칙 본문은 GameSpec 데이터에서 읽는다. 명시적으로 재생성할 때만 Doll Shop → UI → Build Rulebook Prefab 메뉴를 사용한다(프리팹의 수동 배치 수정을 생성기 기본 배치로 바꾸므로 일반 편집 후에는 실행할 필요가 없다).
+2. 실행 확인: Assets/Scenes/Boot.unity → Play → 새 게임 → Day1 → 수칙 확인으로 → 수칙서 펼치기. 이전/다음으로 3페이지를 읽고 모두 읽고 확인을 누른다. 중간에 접어 두면 업무는 시작되지 않으며 다시 열 수 있다.
+3. Day2/Day3에서는 이전 날짜 수칙이 누적되고 쪽지 페이지도 함께 나온다. 업무 중 수선 노트 → 수칙 또는 단서 탭을 열고 시각·정신력·진열 사건이 멈추는지 확인한다. 닫으면 다른 잠금이 없을 때만 재개된다.
+4. Day10에는 수선 노트 버튼과 수칙서 진입이 없다. 루트 선택 장면과 Day8~9 진행 연결은 이후 5~6단계다.
+
+### 잔여 사항
+
+- 새 차단 질문 없음. 최종 책 배치·글꼴·확인란 디자인은 Q-15 및 tbd_list.md의 임시 UI 범위다. 새 밸런스 수치/대사/루트 선택을 임의로 추가하지 않았다.
+- 다음 단계는 4단계 Day1~3 장면이며 이번에는 시작하지 않는다.

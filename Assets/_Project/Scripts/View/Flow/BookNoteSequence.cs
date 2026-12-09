@@ -20,6 +20,7 @@ namespace DollShop.View
 
         public bool IsNoteVisible => step == stages.Length - 1;
 
+        private ScrollRect noteScroll;
         private int step;
         private Coroutine transition;
         private Action completed;
@@ -27,6 +28,7 @@ namespace DollShop.View
 
         private void Awake()
         {
+            BuildNoteScroll();
             advance.onClick.AddListener(Advance);
             close.onClick.AddListener(Dismiss);
         }
@@ -54,6 +56,29 @@ namespace DollShop.View
             transform.SetAsLastSibling();
         }
 
+        private void BuildNoteScroll()
+        {
+            var original=noteBody.rectTransform;
+            var viewport=new GameObject("NoteViewport",typeof(RectTransform),typeof(Image),typeof(RectMask2D)).GetComponent<RectTransform>();
+            viewport.SetParent(original.parent,false); viewport.anchorMin=original.anchorMin; viewport.anchorMax=original.anchorMax;
+            viewport.pivot=original.pivot; viewport.anchoredPosition=original.anchoredPosition; viewport.sizeDelta=original.sizeDelta;
+            viewport.GetComponent<Image>().color=Color.clear;
+            original.SetParent(viewport,false); original.anchorMin=new Vector2(0,1); original.anchorMax=Vector2.one;
+            original.pivot=new Vector2(.5f,1); original.offsetMin=original.offsetMax=Vector2.zero;
+            noteBody.enableAutoSizing=false; noteBody.richText=false; noteBody.overflowMode=TextOverflowModes.Overflow;
+            noteScroll=viewport.gameObject.AddComponent<ScrollRect>(); noteScroll.viewport=viewport; noteScroll.content=original;
+            noteScroll.horizontal=false; noteScroll.movementType=ScrollRect.MovementType.Clamped;
+        }
+        private void LayoutNote()
+        {
+            if(noteScroll==null)return;
+            noteScroll.gameObject.SetActive(IsNoteVisible);
+            if(!IsNoteVisible)return;
+            Canvas.ForceUpdateCanvases();
+            float height=noteBody.GetPreferredValues(noteBody.text,noteScroll.viewport.rect.width,Mathf.Infinity).y+24;
+            noteBody.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,Mathf.Max(height,noteScroll.viewport.rect.height));
+            noteScroll.StopMovement(); noteScroll.verticalNormalizedPosition=1;
+        }
         private void Dismiss()
         {
             if (dismissed != null) dismissed.Invoke();
@@ -109,7 +134,7 @@ namespace DollShop.View
             artwork.sprite = stages[index];
             bool last = index == stages.Length - 1;
             noteTitle.gameObject.SetActive(last);
-            noteBody.gameObject.SetActive(last);
+            noteBody.gameObject.SetActive(last); LayoutNote();
             prompt.text = last
                 ? completed != null ? "클릭하여 의뢰판 보기" : "클릭하여 다시 보기"
                 : "클릭하여 계속";

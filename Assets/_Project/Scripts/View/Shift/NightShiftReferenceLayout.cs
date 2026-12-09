@@ -1,4 +1,5 @@
 using DollShop.Core;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -187,7 +188,9 @@ namespace DollShop.View
         {
             if (!CanUseRoom || Session.Room != RoomId.WORKSHOP) return;
             var order = Session.Current;
-            var specNote = DollShop.Core.Spec.GameSpecDatabase.Load()?.RulesText(DayNumber, "쪽지");
+            var specNote = string.Join("\n\n",DollShop.Core.Spec.GameSpecDatabase.Load().PublishedRules(DayNumber,Session.Spec?.State.campaign)
+                .Where(r => r.day==DayNumber && r.placement=="쪽지").Select(r => r.text));
+            requestClock ??= Session.ClockLocks.Acquire();
             bookNote.Show(order?.Template.name ?? "수선 노트",
                 string.IsNullOrEmpty(specNote) ? order?.Note ?? "도착한 편지를 모두 읽었습니다." : specNote,
                 OpenRequestClipboard, CloseRequestPresentation);
@@ -212,6 +215,7 @@ namespace DollShop.View
             if (requestClipboard.activeSelf || bookNote.IsNoteVisible) Session.Observe(ObservationTarget.Request);
             bookNote.gameObject.SetActive(false);
             requestClipboard.SetActive(false);
+            requestClock?.Dispose(); requestClock=null;
             RefreshInteractionAvailability();
         }
     }

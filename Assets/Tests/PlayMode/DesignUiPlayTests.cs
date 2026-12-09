@@ -16,10 +16,13 @@ namespace DollShop.PlayTests
         [UnityTest]
         public IEnumerator DesignerArtworkKeepsLiveHudAndWorkshopControlsTouchable()
         {
-            yield return SceneManager.LoadSceneAsync("Shop_Main");
+            yield return SceneManager.LoadSceneAsync("Day02");
             Screen.SetResolution(1600,900,false);
             yield return null; yield return null;
             var controller=Object.FindFirstObjectByType<NightShiftController>();
+            controller.ContinueCampaignProgress(); controller.ContinueCampaignProgress();
+            for(int i=0;i<controller.Rulebook.PageCount;i++) { controller.Rulebook.Scroll.verticalNormalizedPosition=0; controller.Rulebook.Turn(1); }
+            controller.Rulebook.Confirm();
             Assert.AreSame(DesignUiAssets.Texture(DesignUiAsset.Background),
                 GameObject.Find("CottageBackdrop").GetComponent<RawImage>().texture);
             Assert.IsNotNull(DesignUiAssets.Texture(DesignUiAsset.Background),"Designer exports must be imported for this check.");
@@ -75,10 +78,13 @@ namespace DollShop.PlayTests
         [UnityTest]
         public IEnumerator DesignerShelfHasSixSeparateTargetsAndPlacesIntoTheClickedSlot()
         {
-            yield return SceneManager.LoadSceneAsync("Shop_Main");
+            yield return SceneManager.LoadSceneAsync("Day02");
             Screen.SetResolution(1600,900,false);
             yield return null; yield return null;
             var controller=Object.FindFirstObjectByType<NightShiftController>();
+            controller.ContinueCampaignProgress(); controller.ContinueCampaignProgress();
+            for(int i=0;i<controller.Rulebook.PageCount;i++) { controller.Rulebook.Scroll.verticalNormalizedPosition=0; controller.Rulebook.Turn(1); }
+            controller.Rulebook.Confirm();
             // Existing minigame tests cover repair input. Here we need a completed order
             // to prove that the new shelf hitboxes still route to the correct slot.
             Assert.IsTrue(controller.Session.Accept());
@@ -129,7 +135,7 @@ namespace DollShop.PlayTests
             Canvas.ForceUpdateCanvases();
             StringAssert.Contains($"{session.Money:N0} ₩",GameObject.Find("Money").GetComponent<Text>().text);
             StringAssert.Contains($"{session.Sanity:0} / {session.MaxSanity:0}",GameObject.Find("Sanity").GetComponent<Text>().text);
-            StringAssert.Contains("1일차",GameObject.Find("Clock").GetComponent<Text>().text);
+            StringAssert.Contains("2일차",GameObject.Find("Clock").GetComponent<Text>().text);
             foreach(string name in new[]{"Clock","Sanity","Money"})
             {
                 var label=GameObject.Find(name).GetComponent<Text>();
