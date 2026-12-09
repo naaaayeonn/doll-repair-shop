@@ -43,7 +43,7 @@ namespace DollShop.View
         {
             if (campaignPanel == null) return;
             var phase = Session.Progress.phase;
-            bool visible = !RulebookOpen && (phase != CampaignDayPhase.Working && phase != CampaignDayPhase.Complete || !Session.HasWork);
+            bool visible = !OpeningStoryOpen && !StoryRecordsOpen && !RulebookOpen && (phase != CampaignDayPhase.Working && phase != CampaignDayPhase.Complete || !Session.HasWork);
             if (Session.Report?.RestartRequired == true) visible = false;
             campaignPanel.SetActive(visible);
             if (!visible) return;
@@ -70,7 +70,7 @@ namespace DollShop.View
         }
         public void ContinueCampaignProgress()
         {
-            if (Session == null || Session.Paused || !Session.CampaignMode) return;
+            if (Session == null || OpeningStoryOpen || StoryRecordsOpen || Session.Paused || !Session.CampaignMode) return;
             switch (Session.Progress.phase)
             {
                 case CampaignDayPhase.Intro: Session.FinishArrival(); break;

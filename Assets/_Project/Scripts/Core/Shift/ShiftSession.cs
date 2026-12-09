@@ -43,7 +43,7 @@ namespace DollShop.Core
         public RoomId? WatchedRoom { get; private set; }
         public IReadOnlyList<DisplayDoll> Slots => readOnlySlots;
         public ShiftReport? Report { get; private set; }
-        public bool CanAct => !Paused && Phase != ShiftPhase.Ended && (!CampaignMode || Progress.phase == CampaignDayPhase.Working);
+        public bool CanAct => !StoryBlocksWork && !Paused && Phase != ShiftPhase.Ended && (!CampaignMode || Progress.phase == CampaignDayPhase.Working);
         public int ActiveIncidents
         {
             get { int count = 0; foreach (var doll in slots) if (doll != null && doll.IncidentActive) count++; return count; }
@@ -120,8 +120,8 @@ namespace DollShop.Core
 
         public bool Reject()
         {
-            if (!CanAct || Room != RoomId.WORKSHOP || (Phase != ShiftPhase.Review && Phase != ShiftPhase.Repair)) return false;
-            rejected++; IssueNext(); CheckCampaignWorkCleared(); OnNotice?.Invoke("의뢰를 돌려보냈습니다. 수입은 없습니다."); OnChanged?.Invoke(); return true;
+            if (!CanAct || MandatoryOrder || Room != RoomId.WORKSHOP || (Phase != ShiftPhase.Review && Phase != ShiftPhase.Repair)) return false;
+            Story?.Rejected(Current.Id); rejected++; IssueNext(); CheckCampaignWorkCleared(); OnNotice?.Invoke("의뢰를 돌려보냈습니다. 수입은 없습니다."); OnChanged?.Invoke(); return true;
         }
 
         public bool PrepareStep(int orderId, int step)
@@ -163,6 +163,7 @@ namespace DollShop.Core
         {
             if (!CanAct || Room != RoomId.SHOWROOM || Phase != ShiftPhase.ReadyToPlace || index < 0 || index >= slots.Length) return false;
             if (slots[index] != null) { OnNotice?.Invoke("이미 인형이 놓여 있는 자리입니다."); return false; }
+            Story?.Placed(Current.Id);
             slots[index] = new DisplayDoll(Current); earned += pendingReward; pendingReward = 0; completed++;
             IssueNext(); CheckCampaignWorkCleared(); OnNotice?.Invoke("진열 완료. 수선료가 지급되었습니다."); OnChanged?.Invoke(); return true;
         }

@@ -24,6 +24,7 @@ namespace DollShop.PlayTests
             yield return null;
             SaveSystem.UseDirectory(Path.GetFullPath(Path.Combine(Application.dataPath,"../Logs/RulebookSaves",Guid.NewGuid().ToString("N")))); SaveSystem.NewGame();
             Screen.SetResolution(1920,1080,false); yield return SceneManager.LoadSceneAsync("Day01"); yield return null; yield return null;
+            yield return OpeningStoryTestDriver.Drain(GameFlowController.Instance.Shop);
         }
         [UnityTearDown] public IEnumerator Cleanup()
         { if(GameFlowController.Instance!=null)Object.Destroy(GameFlowController.Instance.gameObject); yield return null; }
@@ -71,7 +72,7 @@ namespace DollShop.PlayTests
         [UnityTest] public IEnumerator ReadingPausesAllWorkClocksAndDoesNotReleaseAnOuterStoryLock()
         {
             yield return SceneManager.LoadSceneAsync("Day03"); yield return null; yield return null;
-            var shop=GameFlowController.Instance.Shop; shop.ContinueCampaignProgress(); shop.ContinueCampaignProgress(); ReadAll(shop.Rulebook); shop.Rulebook.Confirm();
+            var shop=GameFlowController.Instance.Shop; yield return OpeningStoryTestDriver.Drain(shop); shop.ContinueCampaignProgress(); ReadAll(shop.Rulebook); shop.Rulebook.Confirm();
             var session=shop.Session; var outer=session.ClockLocks.Acquire(); float elapsed=session.Elapsed,sanity=session.Sanity,minute=session.SpecMinute;
             shop.OpenRulebook(); ReadAll(shop.Rulebook); yield return Capture("stage3-note"); session.Advance(100); yield return new WaitForSecondsRealtime(.15f);
             Assert.AreEqual(elapsed,session.Elapsed); Assert.AreEqual(sanity,session.Sanity); Assert.AreEqual(minute,session.SpecMinute);

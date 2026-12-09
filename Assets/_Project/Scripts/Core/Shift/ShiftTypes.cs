@@ -21,7 +21,7 @@ namespace DollShop.Core
         public int orderCount = 9;
         public float minimumAccuracy = 60;
         public int specDay;
-        public bool campaignMode, nonWorkDay;
+        public bool campaignMode, nonWorkDay, openingStory;
         public float specStartMinute, specMinutesPerSecond, specInitialSanity;
         public ShiftTemplate[] templates = Array.Empty<ShiftTemplate>();
 
@@ -59,6 +59,7 @@ namespace DollShop.Core
     public sealed class ShiftTemplate
     {
         public string id, name, variant, note, suspiciousNote, story;
+        public bool mandatory;
         public string[] steps;
         public RepairAction[] actions;
         public int price;

@@ -55,28 +55,16 @@ namespace DollShop.PlayTests
             Assert.IsFalse(GameFlowController.Instance.IsLoading);
         }
 
-        private static void BeginWork(NightShiftController shop)
-        {
-            Assert.AreEqual(CampaignDayPhase.Intro,shop.Session.Progress.phase);
-            shop.ContinueCampaignProgress(); Assert.AreEqual(CampaignDayPhase.Manual,shop.Session.Progress.phase);
-            shop.ContinueCampaignProgress();
-            Assert.AreEqual(CampaignDayPhase.Manual,shop.Session.Progress.phase);
-            var book=shop.Rulebook;
-            for(int i=0;i<book.PageCount;i++) { book.Scroll.verticalNormalizedPosition=0; book.Turn(1); }
-            book.Confirm(); Assert.AreEqual(CampaignDayPhase.Working,shop.Session.Progress.phase);
-            Assert.IsTrue(SaveSystem.HasDayStart);
-        }
         [UnityTest]
         public IEnumerator PrologueOrientationAndFirstWorkDayUseDifferentModes()
         {
-            var flow=GameFlowController.Instance; flow.StartNewGame(); yield return WaitForScene("Prologue");
-            GameObject.Find("StartDay01").GetComponent<Button>().onClick.Invoke(); yield return WaitForScene("Day01");
+            var flow=GameFlowController.Instance; flow.StartNewGame(); yield return WaitForScene("Day01");
             Assert.IsNull(flow.Shop.Session.Current); Assert.AreEqual(0,flow.Shop.Session.OrderCount);
-            BeginWork(flow.Shop); flow.Shop.Session.Advance(900); Assert.AreEqual(0,flow.Shop.Session.Elapsed);
-            flow.Shop.ContinueCampaignProgress(); Assert.AreEqual(CampaignDayPhase.Outro,flow.Shop.Session.Progress.phase);
-            flow.Shop.ContinueCampaignProgress(); flow.Shop.ContinueCampaignProgress();
+            yield return OpeningStoryTestDriver.BeginWork(flow.Shop); flow.Shop.Session.Advance(900); Assert.AreEqual(0,flow.Shop.Session.Elapsed);
+            yield return OpeningStoryTestDriver.Drain(flow.Shop);
             Assert.AreEqual(CampaignDayPhase.Complete,flow.Shop.Session.Progress.phase);
-            flow.AdvanceDay(); yield return WaitForScene("Day02"); BeginWork(flow.Shop);
+            flow.AdvanceDay(); yield return WaitForScene("Day02"); yield return OpeningStoryTestDriver.BeginWork(flow.Shop);
+            yield return OpeningStoryTestDriver.Drain(flow.Shop);
             var shift=flow.Shop.Session;
             while(shift.Current!=null && shift.Phase!=ShiftPhase.Ended) {
                 shift.Move(RoomId.WORKSHOP); Assert.IsTrue(shift.Accept());
@@ -84,12 +72,13 @@ namespace DollShop.PlayTests
                     if(shift.CurrentRepairAction==RepairAction.Prepare) Assert.IsTrue(shift.PrepareStep(shift.Current.Id,shift.RepairStep));
                     else Assert.IsTrue(shift.CompleteRepairStep(shift.Current.Id,shift.RepairStep,100));
                 }
+                yield return OpeningStoryTestDriver.Drain(flow.Shop);
                 shift.Move(RoomId.SHOWROOM); int slot=-1;
                 for(int i=0;i<shift.Slots.Count;i++) if(shift.Slots[i]==null || shift.Collect(i)) { slot=i; break; }
                 if(slot<0) { shift.Advance(shift.CollectionSeconds+1); Assert.IsTrue(shift.Collect(0)); slot=0; }
-                Assert.IsTrue(shift.Place(slot));
+                Assert.IsTrue(shift.Place(slot)); yield return OpeningStoryTestDriver.Drain(flow.Shop);
             }
-            Assert.AreEqual(CampaignDayPhase.Outro,shift.Progress.phase); Assert.IsFalse(shift.Report.Value.RestartRequired);
+            Assert.AreEqual(CampaignDayPhase.Complete,shift.Progress.phase); Assert.IsFalse(shift.Report.Value.RestartRequired);
             flow.Shop.ContinueCampaignProgress(); flow.Shop.ContinueCampaignProgress();
             Assert.AreEqual(shift.Report.Value.Total,GameState.Gold);
             flow.AdvanceDay(); flow.AdvanceDay(); yield return WaitForScene("Day03");
@@ -99,7 +88,7 @@ namespace DollShop.PlayTests
         public IEnumerator RetryRestoresCurrentDayStartAndContinueKeepsWorkPosition()
         {
             yield return SceneManager.LoadSceneAsync("Day07"); yield return null; yield return null;
-            var flow=GameFlowController.Instance; Assert.AreEqual(7,GameState.CurrentDay); BeginWork(flow.Shop);
+            var flow=GameFlowController.Instance; Assert.AreEqual(7,GameState.CurrentDay); yield return OpeningStoryTestDriver.BeginWork(flow.Shop);
             flow.Shop.Session.Advance(4); float elapsed=flow.Shop.Session.Elapsed;
             flow.ReturnToTitle(); yield return WaitForScene("Title"); flow.ContinueGame(); yield return WaitForScene("Day07");
             Assert.AreEqual(CampaignDayPhase.Working,flow.Shop.Session.Progress.phase);

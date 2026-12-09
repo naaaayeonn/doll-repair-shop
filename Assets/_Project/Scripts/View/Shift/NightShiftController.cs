@@ -40,7 +40,7 @@ namespace DollShop.View
         private int blackouts;
         private Coroutine inspectEntrance;
         private bool CanUseShop => Session != null && Session.CanAct && !transition && !presentationSuspended && blackouts == 0;
-        private bool HasInspectionOverlay => RulebookOpen || CampaignPresentationOpen || RequestPresentationOpen || storybook?.activeSelf == true || inspect?.activeSelf == true || cctv?.activeSelf == true || Is3DWorkbenchOpen;
+        private bool HasInspectionOverlay => OpeningStoryOpen || StoryRecordsOpen || RulebookOpen || CampaignPresentationOpen || RequestPresentationOpen || storybook?.activeSelf == true || inspect?.activeSelf == true || cctv?.activeSelf == true || Is3DWorkbenchOpen;
         private bool CanUseRoom => CanUseShop && !HasInspectionOverlay;
         private RoomId cameraRoom = RoomId.SHOWROOM;
 
@@ -53,7 +53,7 @@ namespace DollShop.View
             Session=GameFlowController.Ensure().CreateSession(config,seed);
             if(AudioService.Instance==null) gameObject.AddComponent<AudioService>();
             gameObject.AddComponent<TouchInput>();
-            Build(); BuildCampaignProgress(); BuildRulebook();
+            Build(); BuildCampaignProgress(); BuildRulebook(); BuildOpeningStory();
             Session.OnChanged+=Refresh;
             Session.OnNotice+=Notice;
             Session.OnClueEmitted+=Clue;
@@ -67,7 +67,7 @@ namespace DollShop.View
         private void Update()
         {
             if(Session==null) return;
-            Session.Advance(Time.deltaTime);
+            RefreshOpeningStory(); Session.Advance(Time.deltaTime);
             if(warningEdge!=null) warningEdge.color=new Color(.57f,.17f,.22f,Time.unscaledTime<warningUntil ? .35f+.2f*Mathf.Sin(Time.unscaledTime*9) : (1-Session.Sanity/Session.MaxSanity)*.28f);
             if (toast != null && toast.transform.parent.gameObject.activeSelf && Time.unscaledTime > toastUntil)
                 toast.transform.parent.gameObject.SetActive(false);
@@ -81,6 +81,7 @@ namespace DollShop.View
                 Session.OnFaint-=Faint; Session.OnEnded-=End;
                 Session.OnSpecEvent-=PresentSpecEvent;
             }
+            if(openingPlayer!=null)openingPlayer.Hide(); recordsClock?.Dispose(); recordsClock=null;
             CloseRulebook(); ReleaseReadingLocks();
             UnbindRepairGames();
             UnbindWorkbench();
@@ -152,7 +153,7 @@ namespace DollShop.View
             Session.PrepareStep(Session.Current.Id,Session.RepairStep);
         }
         public void Navigate(RoomId room)
-        { if(CanUseShop && !RulebookOpen && !CampaignPresentationOpen && !RequestPresentationOpen && !Is3DWorkbenchOpen && Session.Room!=room) StartCoroutine(ChangeRoom(room)); }
+        { if(CanUseShop && !OpeningStoryOpen && !StoryRecordsOpen && !RulebookOpen && !CampaignPresentationOpen && !RequestPresentationOpen && !Is3DWorkbenchOpen && Session.Room!=room) StartCoroutine(ChangeRoom(room)); }
         private IEnumerator ChangeRoom(RoomId room)
         {
             transition=true; roomFade.blocksRaycasts=false; CloseRequestPresentation(); CloseStorybook(); CloseInspect(); CloseCctv();
@@ -208,6 +209,8 @@ namespace DollShop.View
         private void SwitchCamera(RoomId room) { if(!CanUseShop || !cameraView.IsOpen) return; cameraRoom=room; cameraView.SwitchTab(room); cameraNoise.Pulse(); AudioService.Instance?.PlaySfx("room"); }
         public bool CloseTopOverlay()
         {
+            if(StoryRecordsOpen) { CloseStoryRecords(); return true; }
+            if(OpeningStoryOpen)return false;
             if(RulebookOpen) { rulebook.Dismiss(); return true; }
             if(CampaignPresentationOpen) return false; // Escape opens pause without dismissing a required progression step.
             if(!CanUseShop) return false;
@@ -225,6 +228,7 @@ namespace DollShop.View
         public void SetPresentationVisible(bool value) { if(canvasRoot!=null) canvasRoot.GetComponent<Canvas>().enabled=value; }
         public void SuspendPresentation()
         {
+            if(openingPlayer!=null)openingPlayer.Hide(); recordsClock?.Dispose(); recordsClock=null; if(storyRecords!=null)storyRecords.SetActive(false);
             CloseRulebook(); ReleaseReadingLocks();
             presentationSuspended=true;
             Session.SetPaused(true); TimeService.SetPaused(true);

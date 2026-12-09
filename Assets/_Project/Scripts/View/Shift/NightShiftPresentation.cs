@@ -20,7 +20,7 @@ namespace DollShop.View
             workshop.SetActive(Session.Room==RoomId.WORKSHOP); showroom.SetActive(Session.Room==RoomId.SHOWROOM);
             front.SetActive(Session.Room==RoomId.FRONT); bedroom.SetActive(Session.Room==RoomId.MYROOM);
             RefreshOrder(); RefreshShelves(); RefreshDeskMonitor(); RefreshStorybook();
-            RefreshInteractionAvailability(); RefreshCampaignProgress();
+            RefreshInteractionAvailability(); RefreshOpeningStory(); RefreshCampaignProgress();
             cctvButton.GetComponentInChildren<Text>().text="화면 살펴보기";
             cctvButton.image.color=ShopUi.Paper;
             if(Session.ActiveIncidents==0) warningText.text="";
@@ -39,6 +39,7 @@ namespace DollShop.View
                 orderPortrait.Refresh(order.Template.variant,false,false);
             }
             accept.interactable=Session.Phase==ShiftPhase.Review && Session.CanAct;
+            reject.gameObject.SetActive(!Session.MandatoryOrder);
             reject.interactable=(Session.Phase==ShiftPhase.Review || Session.Phase==ShiftPhase.Repair) && Session.CanAct;
             inspectButton.gameObject.SetActive(exists && (Session.Phase==ShiftPhase.Review || Session.Phase==ShiftPhase.ReadyToPlace));
             bool repairing=exists && Session.Phase==ShiftPhase.Repair;

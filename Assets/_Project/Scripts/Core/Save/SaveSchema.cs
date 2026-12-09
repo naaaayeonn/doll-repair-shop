@@ -6,7 +6,7 @@ namespace DollShop.Core
     [Serializable]
     public class SaveData
     {
-        public int          schemaVersion = 4;
+        public int          schemaVersion = 5;
         public LoopSave     loop          = new LoopSave();
         public RunSave      run           = new RunSave();
         public SettingsSave settings      = new SettingsSave();
@@ -26,6 +26,7 @@ namespace DollShop.Core
     {
         public int clearCount, runIndex = 1;
         public List<string> seenEndings = new List<string>();
+        public List<string> storyEvidenceGallery = new List<string>();
         public List<string> unlockedClues    = new List<string>();
         public int          deathCount       = 0;
         public List<string> seenCutscenes    = new List<string>();

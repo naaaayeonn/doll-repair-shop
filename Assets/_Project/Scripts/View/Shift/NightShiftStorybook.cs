@@ -61,6 +61,7 @@ namespace DollShop.View
             },ShopUi.Wood);
             ui.Button("JournalLetterTab",storybook.transform,"편지",.884f,.66f,.049f,.085f,()=>SetJournalPage(false),ShopUi.Rose);
             ui.Button("JournalRulesTab",storybook.transform,"수칙",.884f,.555f,.049f,.085f,()=>OpenRulebook(),ShopUi.Sage);
+            if(Session.Story!=null)ui.Button("JournalStoryRecords",storybook.transform,Session.Story.Database.recordsText,.884f,.34f,.049f,.085f,OpenStoryRecords);
             ui.Button("CloseJournal",storybook.transform,"접어 두기 ×",.757f,.873f,.128f,.054f,CloseStorybook);
             ui.Button("PauseJournal",storybook.transform,"Ⅱ",.701f,.873f,.04f,.054f,()=>SetPause(true));
             storybook.SetActive(false);

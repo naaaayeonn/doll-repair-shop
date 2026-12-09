@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 0
+    path: Assets/Scenes/SampleScene.unity
+    guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Boot.unity
+    guid: 9a1c2d3e4f5061728394a5b6c7d8e901
+  - enabled: 1
+    path: Assets/Scenes/Title.unity
+    guid: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+  - enabled: 1
+    path: Assets/Scenes/Tutorial.unity
+    guid: 1a2b3c4d5e6f708192a3b4c5d6e7f809
+  - enabled: 1
+    path: Assets/Scenes/Shop_Main.unity
+    guid: 2a3b4c5d6e7f8091a2b3c4d5e6f70819
+  - enabled: 1
+    path: Assets/Scenes/Prologue.unity
+    guid: f5037c3dd7226ae4e814ce012e6e2d6e
+  - enabled: 1
+    path: Assets/Scenes/Day01.unity
+    guid: 2d5b9aae21ff06a4a98f0ca89f468eb5
+  - enabled: 1
+    path: Assets/Scenes/Day02.unity
+    guid: e1462bf7f9f440f419bd721ec87c7b29
+  - enabled: 1
+    path: Assets/Scenes/Day03.unity
+    guid: 2019fce46fe43d745b8192b352205a2a
+  - enabled: 1
+    path: Assets/Scenes/Day04.unity
+    guid: 58cf40062bf5ad14992c780f9b782653
+  - enabled: 1
+    path: Assets/Scenes/Day05.unity
+    guid: 7605394d4eba2f6448d1ed014a6d4c38
+  - enabled: 1
+    path: Assets/Scenes/Day06.unity
+    guid: c3e1603762f0fe64684f7f33200ec15e
+  - enabled: 1
+    path: Assets/Scenes/Day07.unity
+    guid: 3e93a503116126242a853ab73bbb92bb
+  - enabled: 1
+    path: Assets/Scenes/Day08.unity
+    guid: 97c73d3bf3c3d014d9e82a70a1b3f660
+  - enabled: 1
+    path: Assets/Scenes/Day09.unity
+    guid: 8045e976d515f8545beb05f92414968a
+  - enabled: 1
+    path: Assets/Scenes/Day10.unity
+    guid: 8e4f200083513d34999efab1a94eb557
+  m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_UseUCBPForAssetBundles: 0

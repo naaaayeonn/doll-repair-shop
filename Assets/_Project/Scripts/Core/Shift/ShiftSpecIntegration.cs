@@ -26,7 +26,7 @@ namespace DollShop.Core
             if (Remaining <= 0 && Phase != ShiftPhase.Ended && (!CampaignMode || HasWork && config.specDay <= 7)) FinishFromSpecClock();
             OnChanged?.Invoke();
         }
-        internal void NotifySpecEvent(string id, string presentation) => OnSpecEvent?.Invoke(id, presentation);
+        internal void NotifySpecEvent(string id, string presentation) { Story?.ApplyEvent(id); OnSpecEvent?.Invoke(id,presentation); }
         internal void SetSpecSanity(float value) { Sanity = Math.Max(0, Math.Min(MaxSanity, value)); }
         internal void FinishFromSpec(bool restart) => End(restart);
         private void FinishFromSpecClock() { Spec?.Tick(dayEnd: true); if (Phase != ShiftPhase.Ended && !CampaignMode) End(false); }

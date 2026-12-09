@@ -64,6 +64,7 @@ namespace DollShop.Core
         public int ClearCount;
         public int RunIndex = 1;
         public List<string> SeenEndings = new List<string>();
+        public List<string> StoryEvidenceGallery = new List<string>();
         public int          DeathCount       = 0;
         public int          MaxDayReached    = 0;
         // 인형별 대응법 해금 (UI 힌트용)

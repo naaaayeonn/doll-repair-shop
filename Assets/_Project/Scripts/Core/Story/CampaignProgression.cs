@@ -10,6 +10,7 @@ namespace DollShop.Core
     {
         public CampaignDayPhase phase = CampaignDayPhase.Intro;
         public string scenePosition;
+        public StoryProgress story=new StoryProgress();
         public bool settlementApplied;
     }
     [Serializable] public sealed class DayStartCheckpoint
@@ -41,7 +42,7 @@ namespace DollShop.Core
         public bool CampaignMode => config.campaignMode;
         public bool HasWork => !config.nonWorkDay;
         public bool ClockLocked => ClockLocks.IsLocked || CampaignMode &&
-            (Progress.phase != CampaignDayPhase.Working || Equals(Spec?.State.campaign.Get("FLAG_STORY_LOCK", false), true));
+            (StoryBlocksWork || Progress.phase != CampaignDayPhase.Working || Equals(Spec?.State.campaign.Get("FLAG_STORY_LOCK", false), true));
         public bool CanAdvanceClock => CanAct && HasWork && !ClockLocked;
         public int Handled => completed + rejected;
 
@@ -68,6 +69,7 @@ namespace DollShop.Core
         }
         public bool FinishArrival()
         {
+            if(StoryBlocksWork)return false;
             if (!CampaignMode || Progress.phase != CampaignDayPhase.Intro) return false;
             Progress.phase = CampaignDayPhase.Manual; OnChanged?.Invoke(); return true;
         }
@@ -82,7 +84,7 @@ namespace DollShop.Core
         // Story stages 4-6 call this after their required authored events/choices, not on a timer.
         public bool CompleteAuthoredDay()
         {
-            if (!CampaignMode || Progress.phase != CampaignDayPhase.Working || Paused || ClockLocks.IsLocked ||
+            if (!CampaignMode || StoryBlocksWork || Progress.phase != CampaignDayPhase.Working || Paused || ClockLocks.IsLocked ||
                 config.specDay == 10 || config.specDay >= 2 && config.specDay <= 7) return false;
             if (config.specDay == 1 && !Equals(Spec.State.campaign.Get("FLAG_MANUAL_CONFIRMED", false), true)) return false;
             ClearCampaignWork(); return true;
@@ -98,11 +100,13 @@ namespace DollShop.Core
         }
         public bool FinishOutro()
         {
+            if(StoryBlocksWork)return false;
             if (!CampaignMode || Progress.phase != CampaignDayPhase.Outro) return false;
             Progress.phase = CampaignDayPhase.NightRecord; OnChanged?.Invoke(); return true;
         }
         public bool FinishNightRecord()
         {
+            if(StoryBlocksWork)return false;
             if (!CampaignMode || Progress.phase != CampaignDayPhase.NightRecord) return false;
             Progress.phase = CampaignDayPhase.Complete; Spec.State.campaign.Set("FLAG_STORY_LOCK", false); OnChanged?.Invoke(); return true;
         }

@@ -8,7 +8,7 @@ namespace DollShop.Core
     /// <summary>Versioned JSON saves. Title settings never replace the saved run.</summary>
     public static class SaveSystem
     {
-        private const int CurrentVersion = 4;
+        private const int CurrentVersion = 5;
         private static string directory;
         private static ShiftCheckpoint checkpoint;
         private static DayStartCheckpoint dayStart, daySevenStart, lastChoice;
@@ -35,7 +35,7 @@ namespace DollShop.Core
             var data = ReadSave();
             if (data == null) return;
             GameState.SetPersistent(new LoopPersistentData { ClearCount = data.loop.clearCount, RunIndex = data.loop.runIndex,
-                SeenEndings = data.loop.seenEndings, UnlockedClues = data.loop.unlockedClues, SeenCutscenes = data.loop.seenCutscenes,
+                SeenEndings = data.loop.seenEndings, StoryEvidenceGallery = data.loop.storyEvidenceGallery ?? new List<string>(), UnlockedClues = data.loop.unlockedClues, SeenCutscenes = data.loop.seenCutscenes,
                 UnlockedCounters = data.loop.unlockedCounters, DeathCount = data.loop.deathCount, MaxDayReached = data.loop.maxDayReached });
             GameState.RunCompleted = data.run.runCompleted; NoteSystem.LoadFrom(data.loop.unlockedClues);
         }
@@ -171,7 +171,7 @@ namespace DollShop.Core
                     float.IsNaN(data.run.sanity) || float.IsInfinity(data.run.sanity)) return null;
                 data.loop.unlockedClues ??= new List<string>(); data.loop.seenCutscenes ??= new List<string>();
                 data.loop.unlockedCounters ??= new List<string>(); data.settings = CopySettings(data.settings ?? new SettingsSave());
-                data.loop.seenEndings ??= new List<string>();
+                data.loop.seenEndings ??= new List<string>(); data.loop.storyEvidenceGallery ??= new List<string>();
                 if (data.loop.clearCount < 0 || data.loop.runIndex < 1 || data.run.campaign == null) return null;
                 // JsonUtility materializes null classes as empty objects. Presence flags distinguish absent checkpoints.
                 if (!data.hasDayStart) data.dayStart = null;
@@ -228,6 +228,7 @@ namespace DollShop.Core
             data.loop.unlockedClues = new List<string>(p.UnlockedClues);
             data.loop.seenCutscenes = new List<string>(p.SeenCutscenes);
             data.loop.unlockedCounters = new List<string>(p.UnlockedCounters);
+            data.loop.storyEvidenceGallery = new List<string>(p.StoryEvidenceGallery);
             data.loop.clearCount = p.ClearCount; data.loop.runIndex = p.RunIndex; data.loop.seenEndings = new List<string>(p.SeenEndings);
             data.run.campaign = Clone(GameState.Campaign); data.run.runCompleted = GameState.RunCompleted;
             data.loop.deathCount = p.DeathCount; data.loop.maxDayReached = p.MaxDayReached;
@@ -240,7 +241,7 @@ namespace DollShop.Core
         private static void ApplySaveData(SaveData data)
         {
             GameState.SetPersistent(new LoopPersistentData { UnlockedClues = data.loop.unlockedClues,
-                ClearCount = data.loop.clearCount, RunIndex = data.loop.runIndex, SeenEndings = data.loop.seenEndings,
+                ClearCount = data.loop.clearCount, RunIndex = data.loop.runIndex, SeenEndings = data.loop.seenEndings, StoryEvidenceGallery = data.loop.storyEvidenceGallery ?? new List<string>(),
                 DeathCount = data.loop.deathCount, SeenCutscenes = data.loop.seenCutscenes,
                 MaxDayReached = data.loop.maxDayReached, UnlockedCounters = data.loop.unlockedCounters });
             PrologueCompleted = data.run.prologueCompleted;

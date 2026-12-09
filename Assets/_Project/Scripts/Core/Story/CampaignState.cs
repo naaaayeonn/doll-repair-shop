@@ -11,6 +11,7 @@ namespace DollShop.Core
     [Serializable] public sealed class CampaignState
     {
         public List<CampaignValue> values = new List<CampaignValue>();
+        public List<StoryEvidence> evidenceRecords = new List<StoryEvidence>();
         public List<string> publishedRuleIds = new List<string>();
         public void Set(string id, object value)
         {

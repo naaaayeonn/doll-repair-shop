@@ -1,0 +1,46 @@
+{
+  "folder": "https://drive.google.com/drive/folders/1udDU3p4PFoLDtptEOXNRdUyKiMhlxvih",
+  "retrieved": "2026-10-11",
+  "files": [
+    {
+      "name": "bunny_repair.glb",
+      "id": "13Op5eOIEDe2vlFNxLELQImu0G0kBaTQ-",
+      "url": "https://drive.google.com/file/d/13Op5eOIEDe2vlFNxLELQImu0G0kBaTQ-/view",
+      "size": 4333608,
+      "modified": "2026-10-09T00:32:32.832Z",
+      "sha256": "339a056312ea9c67341de4852eaeeedd2ee1284d1fd6f334e9d5d55a1e38ba26"
+    },
+    {
+      "name": "teddy_bear_repair.glb",
+      "id": "1GJQXhonokSx4f1s5HWHWr-MTmOOy3Tsb",
+      "url": "https://drive.google.com/file/d/1GJQXhonokSx4f1s5HWHWr-MTmOOy3Tsb/view",
+      "size": 4267576,
+      "modified": "2026-10-09T00:31:25.527Z",
+      "sha256": "cc87366066ebe7cde244244dec7dc32668e7577bdd745be4ea6a1c2179b60f16"
+    },
+    {
+      "name": "frog_repair.glb",
+      "id": "11QPSpUHL5X4iRB1_8V8qjyT_8VFp6dTQ",
+      "url": "https://drive.google.com/file/d/11QPSpUHL5X4iRB1_8V8qjyT_8VFp6dTQ/view",
+      "size": 4274508,
+      "modified": "2026-10-09T00:30:57.217Z",
+      "sha256": "fb6a87e3548ddacd5dbb3715d971f80a7c367536da589986e438e39f3345e8a5"
+    },
+    {
+      "name": "squirrel_repair.glb",
+      "id": "1rEWKTruiPrkJt8oaCtnznCfbLG-P8u_2",
+      "url": "https://drive.google.com/file/d/1rEWKTruiPrkJt8oaCtnznCfbLG-P8u_2/view",
+      "size": 4812988,
+      "modified": "2026-10-09T00:32:52.279Z",
+      "sha256": "7510d9b505372b92e3b0dd877e2627cebe178388a239177a85d54c527da6caa3"
+    },
+    {
+      "name": "sheep_repair.glb",
+      "id": "1A2fBSMyV7xm-D_4KdUztTPw4z-MrsC6E",
+      "url": "https://drive.google.com/file/d/1A2fBSMyV7xm-D_4KdUztTPw4z-MrsC6E/view",
+      "size": 5656928,
+      "modified": "2026-10-09T00:33:10.805Z",
+      "sha256": "768109db6ef26160afff606a3e04a650ad09430a0477b61faf7a2bba8def3654"
+    }
+  ]
+}

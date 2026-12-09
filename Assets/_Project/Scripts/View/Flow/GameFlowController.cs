@@ -55,6 +55,7 @@ namespace DollShop.View
         }
         public ShiftSession CreateSession(ShiftConfig config, int seed)
         {
+            StoryDatabase.Load().Configure(config,DollShop.Core.Spec.GameSpecDatabase.Load());
             deathHandled = false; endingHandled = false;
             if (resumeRequested) {
                 resumeRequested = false;

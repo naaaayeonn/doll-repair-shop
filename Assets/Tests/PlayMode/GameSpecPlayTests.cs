@@ -14,9 +14,10 @@ namespace DollShop.PlayTests
             GameSpecDatabase.Load().Day(1).dollIds = sourceDayOneDolls;
             yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("Day02"); yield return null; yield return null;
             var controller=DollShop.View.GameFlowController.Instance.Shop;
-            controller.ContinueCampaignProgress(); controller.ContinueCampaignProgress();
+            yield return OpeningStoryTestDriver.Drain(controller);
+            controller.ContinueCampaignProgress();
             for(int i=0;i<controller.Rulebook.PageCount;i++) { controller.Rulebook.Scroll.verticalNormalizedPosition=0; controller.Rulebook.Turn(1); }
-            controller.Rulebook.Confirm();
+            controller.Rulebook.Confirm();yield return OpeningStoryTestDriver.Drain(controller);
             var db = GameSpecDatabase.Load();
             var shop = DollShop.View.GameFlowController.Instance.Shop;
             var day = db.Day(2);

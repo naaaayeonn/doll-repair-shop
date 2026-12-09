@@ -121,6 +121,10 @@ namespace DollShop.Core
                 int bonus = saved.penalty == 0 && saved.faints == 0 && saved.completed > 0 ? config.noAccidentBonus : 0;
                 session.Report = new ShiftReport(saved.earned, saved.penalty, bonus, saved.completed, saved.rejected, saved.faints, saved.restartRequired);
             }
+            if(config.openingStory && (session.Progress.story==null || session.Progress.story.completed==null || session.Progress.story.effects==null || session.Progress.story.nodeIndex<0 || session.Progress.story.occurrence<0))throw new ArgumentException("저장된 장면 상태가 올바르지 않습니다.");
+            if(config.openingStory && !string.IsNullOrEmpty(session.Progress.story?.activeScene)) {
+                if(session.Story.Scene==null || session.Story.Node==null)throw new ArgumentException("저장된 장면 위치가 올바르지 않습니다.");
+            }
             return session;
         }
 

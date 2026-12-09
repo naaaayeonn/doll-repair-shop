@@ -19,7 +19,7 @@ namespace DollShop.View
         }
         public void OpenRulebook(bool mandatory=false)
         {
-            if (DayNumber==10 || Session==null || Session.Paused || Is3DWorkbenchOpen ||
+            if (OpeningStoryOpen || StoryRecordsOpen || DayNumber==10 || Session==null || Session.Paused || Is3DWorkbenchOpen ||
                 (mandatory ? Session.Progress.phase!=CampaignDayPhase.Manual : !CanUseShop)) return;
             CloseStorybook(); CloseRequestPresentation(); CloseInspect(); CloseCctv();
             rulebook.Show(GameSpecDatabase.Load(),Session,DayNumber,mandatory,() => {

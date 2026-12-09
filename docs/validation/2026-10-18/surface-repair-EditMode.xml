@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="51" result="Passed" total="51" passed="51" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.5626121">
+  <test-suite type="TestSuite" id="1000" name="DollRepair_Setup" fullname="DollRepair_Setup" runstate="Runnable" testcasecount="51" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.562612" total="51" passed="51" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1062" name="DollShop.Tests.dll" fullname="D:/UnityProjects/doll-repair-shop/Library/ScriptAssemblies/DollShop.Tests.dll" runstate="Runnable" testcasecount="51" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.549980" total="51" passed="51" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="39448" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1063" name="DollShop" fullname="DollShop" runstate="Runnable" testcasecount="51" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.548666" total="51" passed="51" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1064" name="Tests" fullname="DollShop.Tests" runstate="Runnable" testcasecount="51" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.547472" total="51" passed="51" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1002" name="OrderSystemTests" fullname="DollShop.Tests.OrderSystemTests" classname="DollShop.Tests.OrderSystemTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.085972" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1012" name="PoorRepairStaysOnWorkbenchWithoutPayment" fullname="DollShop.Tests.OrderSystemTests.PoorRepairStaysOnWorkbenchWithoutPayment" classname="DollShop.Tests.OrderSystemTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.070253" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1010" name="PoorRepairStaysOnWorkbenchWithoutPayment(0.0f)" fullname="DollShop.Tests.OrderSystemTests.PoorRepairStaysOnWorkbenchWithoutPayment(0.0f)" methodname="PoorRepairStaysOnWorkbenchWithoutPayment" classname="DollShop.Tests.OrderSystemTests" runstate="Runnable" seed="248612935" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.044128" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1011" name="PoorRepairStaysOnWorkbenchWithoutPayment(59.9f)" fullname="DollShop.Tests.OrderSystemTests.PoorRepairStaysOnWorkbenchWithoutPayment(59.9f)" methodname="PoorRepairStaysOnWorkbenchWithoutPayment" classname="DollShop.Tests.OrderSystemTests" runstate="Runnable" seed="1618272001" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000248" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1009" name="RewardIsPaidOnlyAfterSuccessfulPlacement" fullname="DollShop.Tests.OrderSystemTests.RewardIsPaidOnlyAfterSuccessfulPlacement" classname="DollShop.Tests.OrderSystemTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.006004" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1003" name="RewardIsPaidOnlyAfterSuccessfulPlacement(96.0f,20.0f,72)" fullname="DollShop.Tests.OrderSystemTests.RewardIsPaidOnlyAfterSuccessfulPlacement(96.0f,20.0f,72)" methodname="RewardIsPaidOnlyAfterSuccessfulPlacement" classname="DollShop.Tests.OrderSystemTests" runstate="Runnable" seed="1668485684" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.002871" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="RewardIsPaidOnlyAfterSuccessfulPlacement(96.0f,35.0f,60)" fullname="DollShop.Tests.OrderSystemTests.RewardIsPaidOnlyAfterSuccessfulPlacement(96.0f,35.0f,60)" methodname="RewardIsPaidOnlyAfterSuccessfulPlacement" classname="DollShop.Tests.OrderSystemTests" runstate="Runnable" seed="1429046093" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000260" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="RewardIsPaidOnlyAfterSuccessfulPlacement(85.0f,20.0f,58)" fullname="DollShop.Tests.OrderSystemTests.RewardIsPaidOnlyAfterSuccessfulPlacement(85.0f,20.0f,58)" methodname="RewardIsPaidOnlyAfterSuccessfulPlacement" classname="DollShop.Tests.OrderSystemTests" runstate="Runnable" seed="1066598148" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000180" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="RewardIsPaidOnlyAfterSuccessfulPlacement(85.0f,35.0f,48)" fullname="DollShop.Tests.OrderSystemTests.RewardIsPaidOnlyAfterSuccessfulPlacement(85.0f,35.0f,48)" methodname="RewardIsPaidOnlyAfterSuccessfulPlacement" classname="DollShop.Tests.OrderSystemTests" runstate="Runnable" seed="266913709" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000139" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="RewardIsPaidOnlyAfterSuccessfulPlacement(65.0f,20.0f,48)" fullname="DollShop.Tests.OrderSystemTests.RewardIsPaidOnlyAfterSuccessfulPlacement(65.0f,20.0f,48)" methodname="RewardIsPaidOnlyAfterSuccessfulPlacement" classname="DollShop.Tests.OrderSystemTests" runstate="Runnable" seed="1341087375" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000099" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1008" name="RewardIsPaidOnlyAfterSuccessfulPlacement(65.0f,35.0f,40)" fullname="DollShop.Tests.OrderSystemTests.RewardIsPaidOnlyAfterSuccessfulPlacement(65.0f,35.0f,40)" methodname="RewardIsPaidOnlyAfterSuccessfulPlacement" classname="DollShop.Tests.OrderSystemTests" runstate="Runnable" seed="983785939" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000123" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1013" name="ShiftSessionTests" fullname="DollShop.Tests.ShiftSessionTests" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.054521" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1024" name="AbnormalRateIsDeterministicAndApproximatelyQuarter" fullname="DollShop.Tests.ShiftSessionTests.AbnormalRateIsDeterministicAndApproximatelyQuarter" methodname="AbnormalRateIsDeterministicAndApproximatelyQuarter" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="1871664331" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.019914" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="AcceptanceShockOccursOnlyOnce" fullname="DollShop.Tests.ShiftSessionTests.AcceptanceShockOccursOnlyOnce" methodname="AcceptanceShockOccursOnlyOnce" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="240202156" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.001756" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="AllFourCameraChannelsClearWhenClosed" fullname="DollShop.Tests.ShiftSessionTests.AllFourCameraChannelsClearWhenClosed" methodname="AllFourCameraChannelsClearWhenClosed" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="1190830167" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.002695" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="CctvCannotExtinguishFireOrPreventItsDeadline" fullname="DollShop.Tests.ShiftSessionTests.CctvCannotExtinguishFireOrPreventItsDeadline" methodname="CctvCannotExtinguishFireOrPreventItsDeadline" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="205523986" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.005490" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="CctvFreezesWanderingButNotClockOrSanity" fullname="DollShop.Tests.ShiftSessionTests.CctvFreezesWanderingButNotClockOrSanity" methodname="CctvFreezesWanderingButNotClockOrSanity" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="2103410095" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.002398" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="CorrectLocalResponseStopsIncident" fullname="DollShop.Tests.ShiftSessionTests.CorrectLocalResponseStopsIncident" methodname="CorrectLocalResponseStopsIncident" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="819382705" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000515" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="DoorResponseRequiresLocalUnpausedInteractionOutsideCctv" fullname="DollShop.Tests.ShiftSessionTests.DoorResponseRequiresLocalUnpausedInteractionOutsideCctv" methodname="DoorResponseRequiresLocalUnpausedInteractionOutsideCctv" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="416150347" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000877" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="DoorResponseSkipsDollsStillInShowroomAndUsesMostUrgentTarget" fullname="DollShop.Tests.ShiftSessionTests.DoorResponseSkipsDollsStillInShowroomAndUsesMostUrgentTarget" methodname="DoorResponseSkipsDollsStillInShowroomAndUsesMostUrgentTarget" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="1315462921" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.003607" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="DuplicateRepairAndPlacementCannotPayTwice" fullname="DollShop.Tests.ShiftSessionTests.DuplicateRepairAndPlacementCannotPayTwice" methodname="DuplicateRepairAndPlacementCannotPayTwice" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="686793300" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.002314" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="FaintLimitEndsOnceAndRetryHasFreshState" fullname="DollShop.Tests.ShiftSessionTests.FaintLimitEndsOnceAndRetryHasFreshState" methodname="FaintLimitEndsOnceAndRetryHasFreshState" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="1292305270" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.001111" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="InvalidAccuracyAndWrongOrderCannotChangeState" fullname="DollShop.Tests.ShiftSessionTests.InvalidAccuracyAndWrongOrderCannotChangeState" methodname="InvalidAccuracyAndWrongOrderCannotChangeState" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="497308440" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000419" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="LastOrderWaitsForTimeInsteadOfEndingEarly" fullname="DollShop.Tests.ShiftSessionTests.LastOrderWaitsForTimeInsteadOfEndingEarly" methodname="LastOrderWaitsForTimeInsteadOfEndingEarly" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="25120240" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000897" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="OrdinaryDollsAndPausedSessionsNeverAcquireVisualOddities" fullname="DollShop.Tests.ShiftSessionTests.OrdinaryDollsAndPausedSessionsNeverAcquireVisualOddities" methodname="OrdinaryDollsAndPausedSessionsNeverAcquireVisualOddities" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="1165421493" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000998" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="PauseBlocksTimeAndPlayerActions" fullname="DollShop.Tests.ShiftSessionTests.PauseBlocksTimeAndPlayerActions" methodname="PauseBlocksTimeAndPlayerActions" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="997601432" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000365" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="PreparationMustBeCompletedInOrder" fullname="DollShop.Tests.ShiftSessionTests.PreparationMustBeCompletedInOrder" methodname="PreparationMustBeCompletedInOrder" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="1461935447" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000295" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="RejectionDoesNotApplyAcceptanceShock" fullname="DollShop.Tests.ShiftSessionTests.RejectionDoesNotApplyAcceptanceShock" methodname="RejectionDoesNotApplyAcceptanceShock" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="943787739" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000237" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="SeamCannotFinishByHoldingOrTeleporting" fullname="DollShop.Tests.ShiftSessionTests.SeamCannotFinishByHoldingOrTeleporting" methodname="SeamCannotFinishByHoldingOrTeleporting" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="2119359001" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.002655" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="SeamCanResumeAndFinishOrderedCurve" fullname="DollShop.Tests.ShiftSessionTests.SeamCanResumeAndFinishOrderedCurve" methodname="SeamCanResumeAndFinishOrderedCurve" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="920286921" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000898" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="StorybookChangesRequireObservationAndResetWithNextOrder" fullname="DollShop.Tests.ShiftSessionTests.StorybookChangesRequireObservationAndResetWithNextOrder" methodname="StorybookChangesRequireObservationAndResetWithNextOrder" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="117875218" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000579" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="WrongSlotAndFullShelfKeepPendingDoll" fullname="DollShop.Tests.ShiftSessionTests.WrongSlotAndFullShelfKeepPendingDoll" methodname="WrongSlotAndFullShelfKeepPendingDoll" classname="DollShop.Tests.ShiftSessionTests" runstate="Runnable" seed="927845654" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000661" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1034" name="SmokeTest" fullname="DollShop.Tests.SmokeTest" classname="DollShop.Tests.SmokeTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.005631" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1035" name="Core_Namespace_Accessible" fullname="DollShop.Tests.SmokeTest.Core_Namespace_Accessible" methodname="Core_Namespace_Accessible" classname="DollShop.Tests.SmokeTest" runstate="Runnable" seed="1206463245" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.001265" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="GameState_InitialValues" fullname="DollShop.Tests.SmokeTest.GameState_InitialValues" methodname="GameState_InitialValues" classname="DollShop.Tests.SmokeTest" runstate="Runnable" seed="798405213" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.001472" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1037" name="W4InteractionTests" fullname="DollShop.Tests.W4InteractionTests" classname="DollShop.Tests.W4InteractionTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.023970" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1049" name="AllInteractiveScoresContributeAndPaymentOccursOnlyOnce" fullname="DollShop.Tests.W4InteractionTests.AllInteractiveScoresContributeAndPaymentOccursOnlyOnce" methodname="AllInteractiveScoresContributeAndPaymentOccursOnlyOnce" classname="DollShop.Tests.W4InteractionTests" runstate="Runnable" seed="1182821249" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.001051" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="ButtonRequiresPlacementAndContinuousHold" fullname="DollShop.Tests.W4InteractionTests.ButtonRequiresPlacementAndContinuousHold" methodname="ButtonRequiresPlacementAndContinuousHold" classname="DollShop.Tests.W4InteractionTests" runstate="Runnable" seed="1848609173" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.003196" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1043" name="CorrectCutIsIndependentOfInputSampleRate" fullname="DollShop.Tests.W4InteractionTests.CorrectCutIsIndependentOfInputSampleRate" classname="DollShop.Tests.W4InteractionTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.013425" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1040" name="CorrectCutIsIndependentOfInputSampleRate(6)" fullname="DollShop.Tests.W4InteractionTests.CorrectCutIsIndependentOfInputSampleRate(6)" methodname="CorrectCutIsIndependentOfInputSampleRate" classname="DollShop.Tests.W4InteractionTests" runstate="Runnable" seed="806157267" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.001614" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1041" name="CorrectCutIsIndependentOfInputSampleRate(12)" fullname="DollShop.Tests.W4InteractionTests.CorrectCutIsIndependentOfInputSampleRate(12)" methodname="CorrectCutIsIndependentOfInputSampleRate" classname="DollShop.Tests.W4InteractionTests" runstate="Runnable" seed="429577884" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000185" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1042" name="CorrectCutIsIndependentOfInputSampleRate(20)" fullname="DollShop.Tests.W4InteractionTests.CorrectCutIsIndependentOfInputSampleRate(20)" methodname="CorrectCutIsIndependentOfInputSampleRate" classname="DollShop.Tests.W4InteractionTests" runstate="Runnable" seed="1291351637" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000098" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1047" name="CutCannotAdvanceWhileIdleOrAfterRelease" fullname="DollShop.Tests.W4InteractionTests.CutCannotAdvanceWhileIdleOrAfterRelease" methodname="CutCannotAdvanceWhileIdleOrAfterRelease" classname="DollShop.Tests.W4InteractionTests" runstate="Runnable" seed="1220142349" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000494" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="InteractiveStepsCannotBeSkippedByPreparationOrOldCompletion" fullname="DollShop.Tests.W4InteractionTests.InteractiveStepsCannotBeSkippedByPreparationOrOldCompletion" methodname="InteractiveStepsCannotBeSkippedByPreparationOrOldCompletion" classname="DollShop.Tests.W4InteractionTests" runstate="Runnable" seed="1189726820" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000341" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1039" name="LeavingButtonStopsHoldWithoutLosingAttachment" fullname="DollShop.Tests.W4InteractionTests.LeavingButtonStopsHoldWithoutLosingAttachment" methodname="LeavingButtonStopsHoldWithoutLosingAttachment" classname="DollShop.Tests.W4InteractionTests" runstate="Runnable" seed="1330591551" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000502" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1046" name="WrongCutSpeedCannotEarnGoodQuality" fullname="DollShop.Tests.W4InteractionTests.WrongCutSpeedCannotEarnGoodQuality" classname="DollShop.Tests.W4InteractionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.002047" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1044" name="WrongCutSpeedCannotEarnGoodQuality(100,TooSlow)" fullname="DollShop.Tests.W4InteractionTests.WrongCutSpeedCannotEarnGoodQuality(100,TooSlow)" methodname="WrongCutSpeedCannotEarnGoodQuality" classname="DollShop.Tests.W4InteractionTests" runstate="Runnable" seed="1335849398" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000867" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1045" name="WrongCutSpeedCannotEarnGoodQuality(1800,TooFast)" fullname="DollShop.Tests.W4InteractionTests.WrongCutSpeedCannotEarnGoodQuality(1800,TooFast)" methodname="WrongCutSpeedCannotEarnGoodQuality" classname="DollShop.Tests.W4InteractionTests" runstate="Runnable" seed="882071249" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.000252" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1050" name="W5PersistenceTests" fullname="DollShop.Tests.W5PersistenceTests" classname="DollShop.Tests.W5PersistenceTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.374559" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1059" name="ChangedConfigAndInvalidSnapshotAreRejected" fullname="DollShop.Tests.W5PersistenceTests.ChangedConfigAndInvalidSnapshotAreRejected" methodname="ChangedConfigAndInvalidSnapshotAreRejected" classname="DollShop.Tests.W5PersistenceTests" runstate="Runnable" seed="703535731" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.070927" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1058" name="CompletedShiftReloadRetainsReport" fullname="DollShop.Tests.W5PersistenceTests.CompletedShiftReloadRetainsReport" methodname="CompletedShiftReloadRetainsReport" classname="DollShop.Tests.W5PersistenceTests" runstate="Runnable" seed="1209162969" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.029755" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1054" name="CorruptPrimaryFallsBackAndResavingPreservesValidBackup" fullname="DollShop.Tests.W5PersistenceTests.CorruptPrimaryFallsBackAndResavingPreservesValidBackup" methodname="CorruptPrimaryFallsBackAndResavingPreservesValidBackup" classname="DollShop.Tests.W5PersistenceTests" runstate="Runnable" seed="1486118516" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.076481" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1055" name="InvalidOrFutureSavesNeverResetCurrentMemory" fullname="DollShop.Tests.W5PersistenceTests.InvalidOrFutureSavesNeverResetCurrentMemory" methodname="InvalidOrFutureSavesNeverResetCurrentMemory" classname="DollShop.Tests.W5PersistenceTests" runstate="Runnable" seed="2050304583" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.022808" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1056" name="LegacySaveKeepsNotesAndRestartsOnlyShift" fullname="DollShop.Tests.W5PersistenceTests.LegacySaveKeepsNotesAndRestartsOnlyShift" methodname="LegacySaveKeepsNotesAndRestartsOnlyShift" classname="DollShop.Tests.W5PersistenceTests" runstate="Runnable" seed="1883987542" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.023543" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1060" name="ModelAndRequestCopyUpdatesPreserveAnExistingRepair" fullname="DollShop.Tests.W5PersistenceTests.ModelAndRequestCopyUpdatesPreserveAnExistingRepair" methodname="ModelAndRequestCopyUpdatesPreserveAnExistingRepair" classname="DollShop.Tests.W5PersistenceTests" runstate="Runnable" seed="210110179" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.002093" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1061" name="ModelMigrationStillRejectsChangedRepairRulesOrTemplateOrder" fullname="DollShop.Tests.W5PersistenceTests.ModelMigrationStillRejectsChangedRepairRulesOrTemplateOrder" methodname="ModelMigrationStillRejectsChangedRepairRulesOrTemplateOrder" classname="DollShop.Tests.W5PersistenceTests" runstate="Runnable" seed="962979929" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.001699" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1057" name="NotesRejectDuplicatesUnknownIdsAndPersistAcrossDeath" fullname="DollShop.Tests.W5PersistenceTests.NotesRejectDuplicatesUnknownIdsAndPersistAcrossDeath" methodname="NotesRejectDuplicatesUnknownIdsAndPersistAcrossDeath" classname="DollShop.Tests.W5PersistenceTests" runstate="Runnable" seed="770103146" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.046902" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1052" name="RandomSequenceAndObservationsSurviveJsonRoundTrip" fullname="DollShop.Tests.W5PersistenceTests.RandomSequenceAndObservationsSurviveJsonRoundTrip" methodname="RandomSequenceAndObservationsSurviveJsonRoundTrip" classname="DollShop.Tests.W5PersistenceTests" runstate="Runnable" seed="511560966" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.002594" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1053" name="SettingsDoNotOverwriteTitleSaveAndSurviveNewGame" fullname="DollShop.Tests.W5PersistenceTests.SettingsDoNotOverwriteTitleSaveAndSurviveNewGame" methodname="SettingsDoNotOverwriteTitleSaveAndSurviveNewGame" classname="DollShop.Tests.W5PersistenceTests" runstate="Runnable" seed="804047570" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.041772" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1051" name="SnapshotRestoresPendingRewardAndPaysOnlyOnce" fullname="DollShop.Tests.W5PersistenceTests.SnapshotRestoresPendingRewardAndPaysOnlyOnce" methodname="SnapshotRestoresPendingRewardAndPaysOnlyOnce" classname="DollShop.Tests.W5PersistenceTests" runstate="Runnable" seed="532787594" result="Passed" start-time="2026-10-17 03:51:49Z" end-time="2026-10-17 03:51:49Z" duration="0.049275" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/user/AppData/LocalLow/DefaultCompany/DollRepair_Setup\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

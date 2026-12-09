@@ -1,0 +1,9 @@
+﻿<Solution>
+  <Project Path="DollShop.Core.csproj" />
+  <Project Path="DollShop.Tests.csproj" />
+  <Project Path="DollShop.PlayTests.csproj" />
+  <Project Path="DollShop.View.csproj" />
+  <Project Path="DollShop.Editor.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+</Solution>

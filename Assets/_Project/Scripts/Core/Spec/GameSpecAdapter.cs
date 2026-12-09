@@ -50,7 +50,7 @@ namespace DollShop.Core.Spec
             return config;
         }
 
-        private static ShiftTemplate ApplyDoll(ShiftTemplate original, DollDef doll)
+        public static ShiftTemplate ApplyDoll(ShiftTemplate original, DollDef doll)
         {
             var template = JsonUtility.FromJson<ShiftTemplate>(JsonUtility.ToJson(original));
             template.id = doll.id; template.name = doll.displayName;

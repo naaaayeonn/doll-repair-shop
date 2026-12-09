@@ -17,7 +17,7 @@
   "slotCount": 6,
   "damagePenalty": 30,
   "noAccidentBonus": 50,
-  "orderCount": 9,
+  "orderCount": 3,
   "minimumAccuracy": 60,
   "templates": [
     {

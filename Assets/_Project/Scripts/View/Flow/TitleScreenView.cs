@@ -1,0 +1,29 @@
+using DollShop.Core;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace DollShop.View
+{
+    public sealed class TitleScreenView : MonoBehaviour
+    {
+        [SerializeField] private Button continueButton;
+        [SerializeField] private Button newGameButton;
+        [SerializeField] private Button settingsButton;
+        [SerializeField] private Button manualButton;
+        [SerializeField] private Text saveStatus;
+
+        public Button ContinueButton => continueButton;
+        public Text SaveStatus => saveStatus;
+
+        public void Bind(GameFlowController flow)
+        {
+            foreach (var button in new[] { continueButton, newGameButton, settingsButton, manualButton })
+                button.onClick.AddListener(() => AudioService.Instance?.PlaySfx("tap"));
+
+            continueButton.onClick.AddListener(flow.ContinueGame);
+            newGameButton.onClick.AddListener(flow.RequestNewGame);
+            settingsButton.onClick.AddListener(flow.OpenSettings);
+            manualButton.onClick.AddListener(() => flow.LoadScreen(SceneFlow.Screen.Tutorial));
+        }
+    }
+}

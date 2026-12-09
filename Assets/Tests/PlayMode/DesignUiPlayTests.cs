@@ -20,9 +20,10 @@ namespace DollShop.PlayTests
             Screen.SetResolution(1600,900,false);
             yield return null; yield return null;
             var controller=Object.FindFirstObjectByType<NightShiftController>();
-            controller.ContinueCampaignProgress(); controller.ContinueCampaignProgress();
+            yield return OpeningStoryTestDriver.Drain(controller);
+            controller.ContinueCampaignProgress();
             for(int i=0;i<controller.Rulebook.PageCount;i++) { controller.Rulebook.Scroll.verticalNormalizedPosition=0; controller.Rulebook.Turn(1); }
-            controller.Rulebook.Confirm();
+            controller.Rulebook.Confirm();yield return OpeningStoryTestDriver.Drain(controller);
             Assert.AreSame(DesignUiAssets.Texture(DesignUiAsset.Background),
                 GameObject.Find("CottageBackdrop").GetComponent<RawImage>().texture);
             Assert.IsNotNull(DesignUiAssets.Texture(DesignUiAsset.Background),"Designer exports must be imported for this check.");
@@ -82,9 +83,10 @@ namespace DollShop.PlayTests
             Screen.SetResolution(1600,900,false);
             yield return null; yield return null;
             var controller=Object.FindFirstObjectByType<NightShiftController>();
-            controller.ContinueCampaignProgress(); controller.ContinueCampaignProgress();
+            yield return OpeningStoryTestDriver.Drain(controller);
+            controller.ContinueCampaignProgress();
             for(int i=0;i<controller.Rulebook.PageCount;i++) { controller.Rulebook.Scroll.verticalNormalizedPosition=0; controller.Rulebook.Turn(1); }
-            controller.Rulebook.Confirm();
+            controller.Rulebook.Confirm();yield return OpeningStoryTestDriver.Drain(controller);
             // Existing minigame tests cover repair input. Here we need a completed order
             // to prove that the new shelf hitboxes still route to the correct slot.
             Assert.IsTrue(controller.Session.Accept());
@@ -94,6 +96,7 @@ namespace DollShop.PlayTests
                     Assert.IsTrue(controller.Session.PrepareStep(controller.Session.Current.Id,controller.Session.RepairStep));
                 else Assert.IsTrue(controller.Session.CompleteRepairStep(controller.Session.Current.Id,controller.Session.RepairStep,100));
             }
+            yield return OpeningStoryTestDriver.Drain(controller);
             int repairedId=controller.Session.Current.Id;
             ClickDesignButton("NavigateSHOWROOM");
             var deadline = Time.realtimeSinceStartup + 5;

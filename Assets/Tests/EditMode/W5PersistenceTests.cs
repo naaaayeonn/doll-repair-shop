@@ -77,7 +77,7 @@ namespace DollShop.Tests
             NoteSystem.Discover(DollId.RABBIT,ClueChannel.SIGHT);
             Assert.IsFalse(SaveSystem.HasSave); Assert.IsFalse(SaveSystem.Load()); Assert.AreEqual(1,NoteSystem.Unlocked.Count);
         }
-        [TestCase(1)] [TestCase(2)] [TestCase(3)]
+        [TestCase(1)] [TestCase(2)] [TestCase(3)] [TestCase(4)]
         public void LegacyProgressIsRejectedButEmbeddedSettingsRemain(int version)
         {
             Directory.CreateDirectory(directory);
