@@ -21,13 +21,14 @@ namespace DollShop.Core
         public int orderCount = 9;
         public float minimumAccuracy = 60;
         public int specDay;
+        public bool campaignMode, nonWorkDay;
         public float specStartMinute, specMinutesPerSecond, specInitialSanity;
         public ShiftTemplate[] templates = Array.Empty<ShiftTemplate>();
 
         public void Validate()
         {
             if (specDay != 0 && (specDay < 1 || specDay > 10 || float.IsNaN(specMinutesPerSecond) || float.IsInfinity(specMinutesPerSecond) ||
-                specMinutesPerSecond <= 0 || float.IsNaN(specStartMinute) || float.IsInfinity(specStartMinute) || specStartMinute < 0 ||
+                (specMinutesPerSecond < 0 || specMinutesPerSecond == 0 && !nonWorkDay) || float.IsNaN(specStartMinute) || float.IsInfinity(specStartMinute) || specStartMinute < 0 ||
                 float.IsNaN(specInitialSanity) || float.IsInfinity(specInitialSanity) || specInitialSanity < 0 || specInitialSanity > maxSanity))
                 throw new ArgumentException("명세서 날짜/시간/정신력 설정이 올바르지 않습니다.");
             foreach (float value in new[] { durationSeconds, abnormalChance, maxSanity, passiveDrainPerSecond,
@@ -35,7 +36,7 @@ namespace DollShop.Core
                 faintTimeLoss, movementSeconds, repairRecovery, wrongToolPenalty, approachShock, minimumAccuracy })
                 if (float.IsNaN(value) || float.IsInfinity(value) || value < 0)
                     throw new ArgumentException("영업 설정에는 유한한 양수 또는 0만 사용할 수 있습니다.");
-            if (durationSeconds <= 0 || maxSanity <= 0 || slotCount < 1 || orderCount < 1 ||
+            if ((!nonWorkDay && durationSeconds <= 0) || maxSanity <= 0 || slotCount < 1 || orderCount < 0 || (!nonWorkDay && orderCount < 1) ||
                 abnormalChance < 0 || abnormalChance > 1 || incidentDeadline <= 0 || incidentDelay < 0 ||
                 faintLimit < 1 || faintRestore <= 0 || templates == null || templates.Length == 0)
                 throw new ArgumentException("영업 설정이 올바르지 않습니다.");

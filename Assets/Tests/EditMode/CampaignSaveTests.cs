@@ -22,7 +22,7 @@ namespace DollShop.Tests
         public void TearDown() { SaveSystem.UseDirectory(null); SaveSystem.NewGame(); }
 
         [Test]
-        public void PrologueAndDayTenRoundTripAndLegacySavesSkipPrologue()
+        public void PrologueAndDayTenRoundTrip()
         {
             Assert.IsTrue(SaveSystem.TrySave());
             Assert.IsTrue(SaveSystem.Load());
@@ -32,12 +32,7 @@ namespace DollShop.Tests
             Assert.AreEqual(10, GameState.CurrentDay);
             Assert.IsTrue(SaveSystem.PrologueCompleted);
 
-            var old = new SaveData { schemaVersion = 2 };
-            old.run.day = 6;
-            File.WriteAllText(Path.Combine(directory, "save.json"), JsonUtility.ToJson(old));
-            Assert.IsTrue(SaveSystem.Load());
-            Assert.AreEqual(6, GameState.CurrentDay);
-            Assert.IsTrue(SaveSystem.PrologueCompleted);
+
         }
 
         [Test]

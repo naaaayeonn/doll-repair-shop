@@ -77,13 +77,18 @@ namespace DollShop.Tests
             NoteSystem.Discover(DollId.RABBIT,ClueChannel.SIGHT);
             Assert.IsFalse(SaveSystem.HasSave); Assert.IsFalse(SaveSystem.Load()); Assert.AreEqual(1,NoteSystem.Unlocked.Count);
         }
-        [Test] public void LegacySaveKeepsNotesAndRestartsOnlyShift()
+        [TestCase(1)] [TestCase(2)] [TestCase(3)]
+        public void LegacyProgressIsRejectedButEmbeddedSettingsRemain(int version)
         {
             Directory.CreateDirectory(directory);
-            var data=new SaveData { schemaVersion=1 }; data.loop.unlockedClues.Add("CLUE_BEAR_SIGHT"); data.loop.deathCount=4;
+            var data=new SaveData { schemaVersion=version }; data.loop.unlockedClues.Add("CLUE_BEAR_SIGHT"); data.loop.deathCount=4;
+            data.settings.bgm=.23f; data.settings.haptic=false;
             File.WriteAllText(Path.Combine(directory,"save.json"),JsonUtility.ToJson(data));
-            Assert.IsTrue(SaveSystem.Load()); Assert.IsFalse(SaveSystem.TryRestoreShift(config,out _));
-            Assert.IsTrue(NoteSystem.IsUnlocked("CLUE_BEAR_SIGHT")); Assert.AreEqual(4,LoopSystem.DeathCount);
+            Assert.IsFalse(SaveSystem.HasSave); Assert.IsFalse(SaveSystem.Load());
+            SaveSystem.LoadSettings(); SaveSystem.NewGame();
+            Assert.AreEqual(.23f,SaveSystem.Settings.bgm); Assert.IsFalse(SaveSystem.Settings.haptic);
+            Assert.AreEqual(1,GameState.CurrentDay); Assert.IsFalse(NoteSystem.IsUnlocked("CLUE_BEAR_SIGHT"));
+            Assert.AreEqual(0,LoopSystem.DeathCount);
         }
         [Test] public void NotesRejectDuplicatesUnknownIdsAndPersistAcrossDeath()
         {

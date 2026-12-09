@@ -84,7 +84,7 @@ namespace DollShop.View
         {
             confirmPanel = Blocker("NewGameConfirmation",new Color(.12f,.09f,.07f,.78f)); var page = Paper(confirmPanel,"ConfirmLetter");
             ui.Label("ConfirmTitle",page,"새로운 밤을 시작할까요?",.1f,.64f,.8f,.18f,32,null,TextAnchor.MiddleCenter);
-            ui.Label("ConfirmBody",page,"지금의 영업과 수집한 단서 기록이 초기화됩니다.\n소리와 진동 설정은 유지됩니다.",.1f,.39f,.8f,.21f,24,null,TextAnchor.MiddleCenter);
+            ui.Label("ConfirmBody",page,"이번 회차의 업무와 단서가 초기화됩니다.\n감상 기록과 소리·진동 설정은 유지됩니다.",.1f,.39f,.8f,.21f,24,null,TextAnchor.MiddleCenter);
             ui.Button("CancelNewGame",page,"돌아가기",.12f,.16f,.34f,.12f,()=>confirmPanel.SetActive(false));
             ui.Button("ConfirmNewGame",page,"새로 시작",.54f,.16f,.34f,.12f,StartNewGame,ShopUi.Rose);
         }

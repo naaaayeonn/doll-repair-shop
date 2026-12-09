@@ -1,0 +1,19 @@
+{
+  "introTitle": "근무 준비",
+  "introBody": "오늘의 수칙을 확인한 뒤 진행해 주세요.",
+  "arrival": "수칙 확인으로",
+  "manualTitle": "오늘까지 공개된 수칙",
+  "confirm": "확인하고 시작",
+  "orientation": "교육 마치기",
+  "orientationBody": "수칙 확인을 마쳤습니다.",
+  "outroTitle": "오늘의 업무를 마쳤습니다",
+  "outroBody": "퇴근 전 오늘의 기록을 확인합니다.",
+  "outro": "밤 기록으로",
+  "recordTitle": "밤 기록",
+  "recordBody": "오늘의 업무 결과를 저장합니다.",
+  "record": "정산 확인",
+  "endingTitle": "마지막 날",
+  "endingBody": "선택한 결말을 재생할 준비가 되었습니다.",
+  "routeRequired": "신뢰 선택을 먼저 완료해 주세요.",
+  "endingRequired": "마지막 행동을 먼저 확정해 주세요."
+}

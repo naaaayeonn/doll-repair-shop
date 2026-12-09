@@ -6,12 +6,15 @@ namespace DollShop.Core
     [Serializable]
     public class SaveData
     {
-        public int          schemaVersion = 3;
+        public int          schemaVersion = 4;
         public LoopSave     loop          = new LoopSave();
         public RunSave      run           = new RunSave();
         public SettingsSave settings      = new SettingsSave();
         public ShiftCheckpoint shift;
         public bool hasShift;
+        public DayStartCheckpoint dayStart, daySevenStart, lastChoice;
+        public bool hasDayStart, hasDaySevenStart, hasLastChoice;
+        public string choiceCheckpointId;
         public SavedScreen screen;
         public string deathCutscene;
     }
@@ -21,6 +24,8 @@ namespace DollShop.Core
     [Serializable]
     public class LoopSave
     {
+        public int clearCount, runIndex = 1;
+        public List<string> seenEndings = new List<string>();
         public List<string> unlockedClues    = new List<string>();
         public int          deathCount       = 0;
         public List<string> seenCutscenes    = new List<string>();
@@ -31,7 +36,8 @@ namespace DollShop.Core
     [Serializable]
     public class RunSave
     {
-        public bool prologueCompleted;
+        public bool prologueCompleted, runCompleted;
+        public CampaignState campaign = new CampaignState();
         public int            day          = 1;
         public int            gold         = 0;
         public float          sanity       = 100f;

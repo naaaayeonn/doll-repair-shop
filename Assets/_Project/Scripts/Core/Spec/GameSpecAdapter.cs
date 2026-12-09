@@ -11,12 +11,11 @@ namespace DollShop.Core.Spec
         {
             var data = database?.Day(day);
             if (data == null) return legacy;
-            // Stage 2 will route orientation/ending days outside the work simulation.
-            // Preserve the existing demo configuration until that scene orchestration is connected.
-            if (!data.hasWork) return legacy;
+            // Non-work days retain presentation assets but never issue an order or run a work clock.
             var config = JsonUtility.FromJson<ShiftConfig>(JsonUtility.ToJson(legacy));
+            config.campaignMode = database.campaignSpec; config.nonWorkDay = !data.hasWork;
             config.specDay = day; config.specStartMinute = data.startMinute; config.specMinutesPerSecond = data.minutesPerSecond;
-            config.durationSeconds = (data.endMinute - data.startMinute) / data.minutesPerSecond;
+            config.durationSeconds = data.hasWork ? (data.endMinute - data.startMinute) / data.minutesPerSecond : 0;
             var sanity = database.Stat("STAT_SANITY");
             config.maxSanity = sanity?.maximum ?? legacy.maxSanity;
             config.specInitialSanity = Mathf.Clamp(data.carrySanity ? carriedSanity : data.initialSanity, 0, config.maxSanity);
@@ -45,6 +44,8 @@ namespace DollShop.Core.Spec
                 }
             }
             config.templates = templates.ToArray();
+            // TBD: game_spec 6장 — work-day counts keep the existing JSON fallback until authored day data arrives.
+            if (!data.hasWork) config.orderCount = 0;
             config.Validate();
             return config;
         }

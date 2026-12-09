@@ -28,6 +28,7 @@ namespace DollShop.Core.Spec
         public SpecRuntimeState State { get; private set; } = new SpecRuntimeState();
         public EndingDef Ending => Array.Find(database.endings, e => e != null && e.active && e.id == State.endingId);
         public int Day { get; }
+        public GameSpecDatabase Database => database;
 
         public SpecSessionRuntime(ShiftSession session, GameSpecDatabase database, int day)
         {
@@ -46,6 +47,7 @@ namespace DollShop.Core.Spec
             State = JsonUtility.FromJson<SpecRuntimeState>(JsonUtility.ToJson(state));
             State.campaign = State.campaign ?? new CampaignState();
             State.ruleHistory = State.ruleHistory ?? new RuleResolutionState();
+            if (State.incident?.day == 0) State.incident = null;
             foreach (var stat in database.stats) if (stat != null && stat.active && !State.numbers.Any(n => n.id == stat.id))
                 State.numbers.Add(new SpecNumber { id = stat.id, value = stat.initialValue });
         }
@@ -64,6 +66,10 @@ namespace DollShop.Core.Spec
             var c = State.campaign.Apply(new ConditionContext());
             foreach (var stat in State.numbers) c.Set(stat.id, stat.value);
             var data = database.Day(Day);
+            if (session.CampaignMode) {
+                c.Set("STAT_MONEY", State.campaign.Get("STAT_MONEY", 0));
+                if (session.ClockLocked) c.Set("FLAG_STORY_LOCK", true);
+            }
             c.Set("STAT_SANITY", session.Sanity).Set("STAT_TIME", session.SpecMinute).Set("STAT_TIME_SPEED", session.SpecSpeed)
                 .Set("ACTION", action).Set("RULE_BROKEN", broken).Set("DAY", Day).Set("DAY_END_TIME", data?.endMinute ?? 0)
                 .Set("종료시각", data?.endMinute ?? 1080).Set("수리완료수", session.Completed).Set("클리어조건", IsClear(c));
@@ -72,7 +78,7 @@ namespace DollShop.Core.Spec
         private bool IsClear(ConditionContext context)
         {
             var day = database.Day(Day);
-            bool all = session.Completed >= session.OrderCount;
+            bool all = (session.CampaignMode ? session.Handled : session.Completed) >= session.OrderCount;
             if (day == null || day.clearCondition == "") return all;
             if (day.clearAllDolls) return all;
             // Custom clear conditions can compare these values without referring to themselves.
@@ -94,7 +100,7 @@ namespace DollShop.Core.Spec
         public void Tick(string action = "", bool dayEnd = false) => TickCore(action, dayEnd, false, null);
         private void TickCore(string action, bool dayEnd, bool reportedViolation, HashSet<string> dispatched)
         {
-            if (evaluating || State.endingId != null && State.endingId != "") return;
+            if (evaluating || session.CampaignMode && session.ClockLocked && string.IsNullOrEmpty(action) || State.endingId != null && State.endingId != "") return;
             evaluating = true;
             try
             {
@@ -126,7 +132,7 @@ namespace DollShop.Core.Spec
                 }
                 if (database.campaignSpec)
                 {
-                    var decision = SpecCampaignEvaluator.Evaluate(database, State.campaign, Context(action, broken), Day);
+                    var decision = SpecCampaignEvaluator.Evaluate(database, State.campaign, Context(action, broken), Day, session.CampaignMode && session.ClockLocked);
                     if (decision.kind == CampaignDecisionKind.RetryDay)
                     { State.endingId = decision.id; session.FinishFromSpec(true); }
                     return; // Story playback and pending endings are owned by later campaign stages.

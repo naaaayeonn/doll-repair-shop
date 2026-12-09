@@ -16,6 +16,7 @@ namespace DollShop.Core
         public SavedDisplayDoll[] slots;
         public bool restartRequired;
         public Spec.SpecRuntimeState specState;
+        public CampaignProgression progression;
     }
 
     [Serializable]
@@ -47,6 +48,7 @@ namespace DollShop.Core
             elapsed = Elapsed, sanity = Sanity, repairStartedAt = repairStartedAt, accuracySum = accuracySum,
             phase = Phase, room = Room, current = SaveOrder(Current), slots = CaptureSlots(),
             restartRequired = Report?.RestartRequired ?? false,
+            progression = JsonUtility.FromJson<CampaignProgression>(JsonUtility.ToJson(Progress)),
             specState = Spec == null ? null : JsonUtility.FromJson<DollShop.Core.Spec.SpecRuntimeState>(JsonUtility.ToJson(Spec.State))
         };
 
@@ -75,7 +77,7 @@ namespace DollShop.Core
             if (saved == null || !CompatibleConfig(config, saved.config))
                 throw new ArgumentException("수선 데이터가 변경되어 이 저장을 이어갈 수 없습니다.");
             config.Validate();
-            if (saved.slots == null || saved.slots.Length != config.slotCount || saved.issued < 1 || saved.issued > config.orderCount ||
+            if (saved.slots == null || saved.slots.Length != config.slotCount || saved.issued < (config.nonWorkDay ? 0 : 1) || saved.issued > config.orderCount ||
                 !Enum.IsDefined(typeof(ShiftPhase), saved.phase) || !Enum.IsDefined(typeof(RoomId), saved.room) ||
                 saved.repairStep < 0 || saved.completed < 0 || saved.rejected < 0 || saved.completed + saved.rejected > saved.issued ||
                 saved.faints < 0 || saved.scoredSteps < 0 || saved.pendingReward < 0 || saved.earned < 0 || saved.penalty < 0)
@@ -111,6 +113,10 @@ namespace DollShop.Core
             session.repairStartedAt = saved.repairStartedAt; session.accuracySum = saved.accuracySum;
             session.Phase = saved.phase; session.Room = saved.room;
             session.Spec?.Restore(saved.specState);
+            if (saved.progression != null) {
+                if (!Enum.IsDefined(typeof(CampaignDayPhase), saved.progression.phase)) throw new ArgumentException("저장된 하루 진행 위치가 올바르지 않습니다.");
+                session.Progress = JsonUtility.FromJson<CampaignProgression>(JsonUtility.ToJson(saved.progression));
+            }
             if (session.Phase == ShiftPhase.Ended) {
                 int bonus = saved.penalty == 0 && saved.faints == 0 && saved.completed > 0 ? config.noAccidentBonus : 0;
                 session.Report = new ShiftReport(saved.earned, saved.penalty, bonus, saved.completed, saved.rejected, saved.faints, saved.restartRequired);

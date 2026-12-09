@@ -20,6 +20,8 @@ namespace DollShop.Core
 
         public static void StartDay(int day)
         {
+            // Canonical campaign days are owned by ShiftSession/GameFlowController.
+            if (Spec.GameSpecDatabase.Load()?.campaignSpec == true) return;
             GameState.SelectDay(day);
 
             var config = _dayConfigSO?.GetDay(day);
@@ -44,6 +46,7 @@ namespace DollShop.Core
 
         public static void RequestNextDay()
         {
+            if (Spec.GameSpecDatabase.Load()?.campaignSpec == true) return;
             int nextDay = CurrentDay + 1;
             if (nextDay > GameState.LastDay)
             {
@@ -56,6 +59,7 @@ namespace DollShop.Core
 
         private static void HandleDayEnd(DayEndReason reason)
         {
+            if (Spec.GameSpecDatabase.Load()?.campaignSpec == true) return;
             switch (reason)
             {
                 case DayEndReason.COMPLETE:

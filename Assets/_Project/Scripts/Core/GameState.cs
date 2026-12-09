@@ -20,6 +20,8 @@ namespace DollShop.Core
         }
 
         // ── Run-Scoped (루프 시 초기화) ─────────────────────
+        public static CampaignState Campaign { get; internal set; } = new CampaignState();
+        public static bool RunCompleted { get; internal set; }
         public static int   CurrentDay   { get; internal set; } = 1;
         public static int   Gold         { get; internal set; } = 0;
         public static float Sanity       { get; internal set; } = 100f;
@@ -35,6 +37,9 @@ namespace DollShop.Core
 
         internal static void StartNewRun()
         {
+            if (RunCompleted) Persistent.RunIndex++;
+            RunCompleted = false; Campaign = new CampaignState();
+            Campaign.Set("META_CLEAR_COUNT", Persistent.ClearCount); Campaign.Set("RUN_INDEX", Persistent.RunIndex);
             CurrentDay  = 1;
             Gold        = 0;
             Sanity      = 100f;
@@ -56,6 +61,9 @@ namespace DollShop.Core
     {
         public List<string> UnlockedClues    = new List<string>();
         public List<string> SeenCutscenes    = new List<string>();
+        public int ClearCount;
+        public int RunIndex = 1;
+        public List<string> SeenEndings = new List<string>();
         public int          DeathCount       = 0;
         public int          MaxDayReached    = 0;
         // 인형별 대응법 해금 (UI 힌트용)

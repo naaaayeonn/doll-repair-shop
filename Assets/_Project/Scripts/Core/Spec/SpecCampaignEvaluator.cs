@@ -12,9 +12,10 @@ namespace DollShop.Core.Spec
     // Returns a decision only; scene changes, completion records and checkpoints belong to later stages.
     public static class SpecCampaignEvaluator
     {
-        public static CampaignDecision Evaluate(GameSpecDatabase database, CampaignState state, ConditionContext context, int day)
+        public static CampaignDecision Evaluate(GameSpecDatabase database, CampaignState state, ConditionContext context, int day, bool storyLocked = false)
         {
             state.Apply(context).Set("DAY", day);
+            if (storyLocked) context.Set("FLAG_STORY_LOCK", true);
             string pending = Convert.ToString(state.Get("PENDING_END", "NONE"));
             if (day == 10)
             {
@@ -28,7 +29,7 @@ namespace DollShop.Core.Spec
                     (pending == "IDENTITY_OFFER" || e.id == pending) && RuleResolution.Test(e.condition, context));
                 if (ending != null) return new CampaignDecision { kind = CampaignDecisionKind.Ending, id = ending.id };
             }
-            if (Equals(state.Get("FLAG_STORY_LOCK", false), true)) return new CampaignDecision { kind = CampaignDecisionKind.Locked };
+            if (storyLocked || Equals(state.Get("FLAG_STORY_LOCK", false), true)) return new CampaignDecision { kind = CampaignDecisionKind.Locked };
             // Common priority: fainting before timeout regardless of authored row order.
             foreach (string id in new[] { "END_INSANE", "END_TIMEOUT" })
             {

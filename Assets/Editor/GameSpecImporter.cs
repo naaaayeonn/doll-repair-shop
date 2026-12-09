@@ -11,7 +11,7 @@ namespace DollShop.Editor
 {
     public static class GameSpecImporter
     {
-        public static string SourcePath => Path.GetFullPath(Path.Combine(Application.dataPath, "../../Docs/game_spec.md"));
+        public static string SourcePath => Path.GetFullPath(Path.Combine(Application.dataPath, "../docs/spec/game_spec.md"));
         public static string DecisionsPath => Path.Combine(Path.GetDirectoryName(SourcePath), "decisions.md");
         public static string CurrentHash => Hash(File.ReadAllText(SourcePath) + "\n" + File.ReadAllText(DecisionsPath));
         public const string OutputPath = "Assets/_Project/Resources/GameSpec";
@@ -90,7 +90,7 @@ namespace DollShop.Editor
                     finally { AssetDatabase.StopAssetEditing(); }
                     AssetDatabase.SaveAssets();
                     Debug.Log($"[Game Spec] {plan.tables}개 표 → {loaded.Count}개 정의 + 개요/화면 메타데이터. TBD {plan.tbdCount}개. ID 기준 갱신 완료.", context);
-                    if (plan.tbdCount > 0) Debug.LogWarning("[Game Spec] TBD는 임시 기본값/빈값으로 보존합니다. EV_RULE 피해/시간 TBD는 0(미확정), 상세는 Docs/tbd_list.md를 확인하세요. decisions.md 보정이 우선합니다.", context);
+                    if (plan.tbdCount > 0) Debug.LogWarning("[Game Spec] TBD는 임시 기본값/빈값으로 보존합니다. EV_RULE 피해/시간 TBD는 0(미확정), 상세는 docs/spec/tbd_list.md를 확인하세요. decisions.md 보정이 우선합니다.", context);
                     return true;
                 }
             }

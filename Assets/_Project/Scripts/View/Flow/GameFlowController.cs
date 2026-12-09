@@ -28,7 +28,7 @@ namespace DollShop.View
             if (Instance != null && Instance != this) { Destroy(gameObject); return; }
             Instance = this; DontDestroyOnLoad(gameObject);
             NoteSystem.Initialize(Resources.Load<ClueTableSO>("ClueTableSO"));
-            SaveSystem.LoadSettings();
+            SaveSystem.LoadSettings(); SaveSystem.LoadProfile();
             if (AudioService.Instance == null) gameObject.AddComponent<AudioService>();
             BuildScreens(); ApplySettings();
             cutscene = gameObject.AddComponent<DeathCutscenePlayer>(); cutscene.Initialize(videoSurface);
@@ -60,9 +60,11 @@ namespace DollShop.View
                 resumeRequested = false;
                 if (SaveSystem.TryRestoreShift(config, out var restored)) return restored;
                 entryNotice = SaveSystem.LastError;
-                // Legacy saves retain their notes. Changed templates restart only the current shift.
+                // Old schemas are rejected by SaveSystem. Changed current-schema templates restart this day.
             } else SaveSystem.BeginShift();
-            return new ShiftSession(config, seed);
+            var session = new ShiftSession(config, seed);
+            session.BindCampaign(GameState.Campaign);
+            return session;
         }
         public void Attach(NightShiftController shop)
         {
@@ -128,15 +130,19 @@ namespace DollShop.View
         public void RestartShift()
         {
             if (IsLoading) return;
-            int retryDay = Shop?.Session.Spec?.Ending != null ? Shop.DayNumber : 1;
-            float? startingSanity = retryDay == Shop?.DayNumber ? Shop.Session.InitialSanity : (float?)null;
-            if (Shop?.Session.Spec?.Ending?.restartAt == "Day1") retryDay = 1;
-            if (!CanLoad(CampaignScenes.DayScene(retryDay))) return;
-            LoopSystem.RestartRun();
-            resumeRequested = false;
-            if (!SaveSystem.TryStartDay(retryDay, startingSanity)) { status.text = SaveSystem.LastError; return; }
-            LoadNamedScene(CampaignScenes.DayScene(retryDay));
+            if (Shop?.Session.CampaignMode == true)
+            {
+                if (!CanLoad(CampaignScenes.DayScene(Shop.DayNumber))) return;
+                if (!SaveSystem.TryRetryDay()) { Shop.ShowNotice(SaveSystem.LastError); return; }
+                resumeRequested = true;
+                LoadNamedScene(CampaignScenes.DayScene(Shop.DayNumber)); return;
+            }
+            if (!CanLoad(CampaignScenes.DayScene(1))) return;
+            LoopSystem.RestartRun(); resumeRequested = false;
+            if (!SaveSystem.TryStartDay(1)) { status.text = SaveSystem.LastError; return; }
+            LoadNamedScene(CampaignScenes.DayScene(1));
         }
+
         public void StartFirstDay()
         {
             if (IsLoading || !CanLoad(CampaignScenes.DayScene(1))) return;
@@ -149,6 +155,15 @@ namespace DollShop.View
         {
             if (IsLoading || Shop == null || !Shop.Session.Report.HasValue ||
                 Shop.Session.Report.Value.RestartRequired) return;
+            if (Shop.Session.CampaignMode)
+            {
+                if (Shop.Session.Progress.phase != CampaignDayPhase.Complete) return;
+                if (Shop.DayNumber == 7 && Convert.ToString(Shop.Session.Spec.State.campaign.Get("ROUTE", "NONE")) == "NONE")
+                { Shop.ShowNotice(Shop.RouteRequiredMessage); return; }
+                if (Shop.DayNumber == 9 && Convert.ToString(Shop.Session.Spec.State.campaign.Get("PENDING_END", "NONE")) == "NONE")
+                { Shop.ShowNotice(Shop.EndingRequiredMessage); return; }
+                if (!SaveCheckpoint()) return;
+            }
             if (Shop.DayNumber == GameState.LastDay) { ShowEnding(); return; }
             string scene = CampaignScenes.DayScene(Shop.DayNumber + 1);
             if (!CanLoad(scene)) return;
@@ -167,7 +182,7 @@ namespace DollShop.View
             if (Shop != null && !SaveCheckpoint()) return;
             LoadScreen(SceneFlow.Screen.Title);
         }
-        private void OnAttack(DollId doll) { if (Shop != null && !deathHandled) { SaveCheckpoint(); LoopSystem.EndRun(doll); } }
+        private void OnAttack(DollId doll) { if (Shop?.Session.CampaignMode == true) return; if (Shop != null && !deathHandled) { SaveCheckpoint(); LoopSystem.EndRun(doll); } }
         private void OnRunEnded(DollId? doll)
         {
             if (Shop == null || deathHandled || IsLoading || endingHandled) return;

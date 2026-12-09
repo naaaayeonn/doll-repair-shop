@@ -29,7 +29,8 @@ namespace DollShop.Tests
             var data = database.Day(day); data.startMinute = start; data.endMinute = end;
             data.minutesPerSecond = 1; data.anomalyPercent = 0; data.sanityDrainPerHour = 0;
             config = GameSpecAdapter.Apply(JsonUtility.FromJson<ShiftConfig>(Resources.Load<TextAsset>("W3ShiftConfig").text), database, day, 100);
-            return new ShiftSession(config, 17, database);
+            var session = new ShiftSession(config, 17, database);
+            session.FinishArrival(); session.BeginCampaignWork(); return session;
         }
         private void SetClock(ShiftSession session, float minute)
         { session.Spec.State.clockOffset = minute - config.specStartMinute; session.Spec.Tick(); }

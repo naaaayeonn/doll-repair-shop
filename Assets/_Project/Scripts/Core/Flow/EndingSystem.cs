@@ -15,6 +15,7 @@ namespace DollShop.Core
         /// <summary>Day 종료 시 탈출 조건 체크.</summary>
         internal static void CheckEscape()
         {
+            if (Spec.GameSpecDatabase.Load()?.campaignSpec == true) return;
             bool canEscape = NoteSystem.Completion >= 1f
                           && DayFlow.CurrentDay == 6
                           && GameState.OrdersDone >= 5; // Day 6 의뢰 5건
@@ -34,7 +35,7 @@ namespace DollShop.Core
         /// <summary>현관 상호작용 시 호출.</summary>
         public static bool TryEscape()
         {
-            if (!IsEscapeUnlocked) return false;
+            if (Spec.GameSpecDatabase.Load()?.campaignSpec == true || !IsEscapeUnlocked) return false;
             IsEscapeUnlocked = false;
             OnEscaped?.Invoke();
             SceneFlow.GoToEnding();

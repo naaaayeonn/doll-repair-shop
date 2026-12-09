@@ -23,7 +23,7 @@ namespace DollShop.Core
         public ShiftPhase Phase { get; private set; }
         public ShiftOrder Current { get; private set; }
         public float Elapsed { get; private set; }
-        public float Remaining => config.specDay > 0 ? Math.Max(0,
+        public float Remaining => config.nonWorkDay ? 0 : config.specDay > 0 ? Math.Max(0,
             (config.specStartMinute + config.durationSeconds * config.specMinutesPerSecond - SpecMinute) / SpecSpeed)
             : Math.Max(0, config.durationSeconds - Elapsed);
         public float Duration => config.durationSeconds;
@@ -43,7 +43,7 @@ namespace DollShop.Core
         public RoomId? WatchedRoom { get; private set; }
         public IReadOnlyList<DisplayDoll> Slots => readOnlySlots;
         public ShiftReport? Report { get; private set; }
-        public bool CanAct => !Paused && Phase != ShiftPhase.Ended;
+        public bool CanAct => !Paused && Phase != ShiftPhase.Ended && (!CampaignMode || Progress.phase == CampaignDayPhase.Working);
         public int ActiveIncidents
         {
             get { int count = 0; foreach (var doll in slots) if (doll != null && doll.IncidentActive) count++; return count; }
@@ -59,6 +59,8 @@ namespace DollShop.Core
                 Sanity = config.specInitialSanity;
                 var database = specDatabase != null ? specDatabase : DollShop.Core.Spec.GameSpecDatabase.Load();
                 if (database != null) Spec = new DollShop.Core.Spec.SpecSessionRuntime(this, database, config.specDay);
+                if (CampaignMode && config.specDay == 10) Progress.phase = CampaignDayPhase.Ending;
+                if (CampaignMode) Spec?.State.campaign.Set("FLAG_STORY_LOCK", true);
             }
         }
 
@@ -68,6 +70,7 @@ namespace DollShop.Core
             var template = config.templates[issued % config.templates.Length];
             var oddity = random.NextDouble() < config.abnormalChance ? (Oddity)random.Next(1, 7) : Oddity.None;
             Current = new ShiftOrder(++issued, template, oddity);
+            if (CampaignMode && Spec != null) { Spec.State.campaign.Set("FLAG_BEFORE_PHOTO", false); Spec.State.campaign.Set("FLAG_AFTER_PHOTO", false); }
             RepairStep = 0; accuracySum = 0; scoredSteps = 0; Phase = ShiftPhase.Review;
         }
 
@@ -75,9 +78,9 @@ namespace DollShop.Core
 
         public void Advance(float seconds)
         {
-            if (!CanAct || float.IsNaN(seconds) || float.IsInfinity(seconds) || seconds <= 0) return;
+            if (!CanAdvanceClock || float.IsNaN(seconds) || float.IsInfinity(seconds) || seconds <= 0) return;
             // Bounded steps give identical rules with uneven frame rates and prevent skipping deadlines.
-            while (seconds > 0 && CanAct)
+            while (seconds > 0 && CanAdvanceClock)
             {
                 float dt = Math.Min(.1f, seconds); seconds -= dt; Elapsed += dt;
                 Drain(config.passiveDrainPerSecond * dt * (config.specDay > 0 ? SpecSpeed / config.specMinutesPerSecond : 1));
@@ -85,7 +88,7 @@ namespace DollShop.Core
                 if (Phase == ShiftPhase.Ended) break;
                 for (int i = 0; i < slots.Length && Phase != ShiftPhase.Ended; i++) AdvanceDoll(i, dt);
                 if (Phase == ShiftPhase.Ended) break;
-                if (Remaining <= 0) { FinishFromSpecClock(); break; }
+                if (Remaining <= 0 && (!CampaignMode || config.specDay <= 7)) { FinishFromSpecClock(); break; }
                 int second = (int)Elapsed;
                 if (second != secondsShown) { secondsShown = second; OnChanged?.Invoke(); }
             }
@@ -118,7 +121,7 @@ namespace DollShop.Core
         public bool Reject()
         {
             if (!CanAct || Room != RoomId.WORKSHOP || (Phase != ShiftPhase.Review && Phase != ShiftPhase.Repair)) return false;
-            rejected++; IssueNext(); OnNotice?.Invoke("의뢰를 돌려보냈습니다. 수입은 없습니다."); OnChanged?.Invoke(); return true;
+            rejected++; IssueNext(); CheckCampaignWorkCleared(); OnNotice?.Invoke("의뢰를 돌려보냈습니다. 수입은 없습니다."); OnChanged?.Invoke(); return true;
         }
 
         public bool PrepareStep(int orderId, int step)
@@ -161,7 +164,7 @@ namespace DollShop.Core
             if (!CanAct || Room != RoomId.SHOWROOM || Phase != ShiftPhase.ReadyToPlace || index < 0 || index >= slots.Length) return false;
             if (slots[index] != null) { OnNotice?.Invoke("이미 인형이 놓여 있는 자리입니다."); return false; }
             slots[index] = new DisplayDoll(Current); earned += pendingReward; pendingReward = 0; completed++;
-            IssueNext(); OnNotice?.Invoke("진열 완료. 수선료가 지급되었습니다."); OnChanged?.Invoke(); return true;
+            IssueNext(); CheckCampaignWorkCleared(); OnNotice?.Invoke("진열 완료. 수선료가 지급되었습니다."); OnChanged?.Invoke(); return true;
         }
 
         public bool Collect(int index)
@@ -277,6 +280,7 @@ namespace DollShop.Core
             if (Sanity > 0 || fainting || Phase == ShiftPhase.Ended) return;
             Spec?.Tick();
             if (Phase == ShiftPhase.Ended || Sanity > 0) return;
+            if (CampaignMode) return; // Campaign failure has one owner: SpecCampaignEvaluator.
             fainting = true; Faints++; OnFaint?.Invoke(Faints);
             if (Faints >= config.faintLimit) End(true);
             else

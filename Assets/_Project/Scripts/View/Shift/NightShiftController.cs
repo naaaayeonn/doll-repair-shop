@@ -40,7 +40,7 @@ namespace DollShop.View
         private int blackouts;
         private Coroutine inspectEntrance;
         private bool CanUseShop => Session != null && Session.CanAct && !transition && !presentationSuspended && blackouts == 0;
-        private bool HasInspectionOverlay => RequestPresentationOpen || storybook?.activeSelf == true || inspect?.activeSelf == true || cctv?.activeSelf == true || Is3DWorkbenchOpen;
+        private bool HasInspectionOverlay => CampaignPresentationOpen || RequestPresentationOpen || storybook?.activeSelf == true || inspect?.activeSelf == true || cctv?.activeSelf == true || Is3DWorkbenchOpen;
         private bool CanUseRoom => CanUseShop && !HasInspectionOverlay;
         private RoomId cameraRoom = RoomId.SHOWROOM;
 
@@ -53,7 +53,7 @@ namespace DollShop.View
             Session=GameFlowController.Ensure().CreateSession(config,seed);
             if(AudioService.Instance==null) gameObject.AddComponent<AudioService>();
             gameObject.AddComponent<TouchInput>();
-            Build();
+            Build(); BuildCampaignProgress();
             Session.OnChanged+=Refresh;
             Session.OnNotice+=Notice;
             Session.OnClueEmitted+=Clue;
@@ -116,6 +116,8 @@ namespace DollShop.View
         }
         private void End(ShiftReport report)
         {
+            if (Session.CampaignMode && !report.RestartRequired && Session.Progress.phase != CampaignDayPhase.Complete) { RefreshCampaignProgress(); return; }
+            Session.SettleCampaignMoney();
             CloseWorkbench(); CloseRequestPresentation(); CloseStorybook(); CloseInspect(); CloseCctv(); StopRepairGames();
             result.SetActive(true); result.transform.SetAsLastSibling();
             string endingName = Session.Spec?.Ending?.displayName;
@@ -149,7 +151,7 @@ namespace DollShop.View
             Session.PrepareStep(Session.Current.Id,Session.RepairStep);
         }
         public void Navigate(RoomId room)
-        { if(CanUseShop && !RequestPresentationOpen && !Is3DWorkbenchOpen && Session.Room!=room) StartCoroutine(ChangeRoom(room)); }
+        { if(CanUseShop && !CampaignPresentationOpen && !RequestPresentationOpen && !Is3DWorkbenchOpen && Session.Room!=room) StartCoroutine(ChangeRoom(room)); }
         private IEnumerator ChangeRoom(RoomId room)
         {
             transition=true; roomFade.blocksRaycasts=false; CloseRequestPresentation(); CloseStorybook(); CloseInspect(); CloseCctv();
@@ -205,6 +207,7 @@ namespace DollShop.View
         private void SwitchCamera(RoomId room) { if(!CanUseShop || !cameraView.IsOpen) return; cameraRoom=room; cameraView.SwitchTab(room); cameraNoise.Pulse(); AudioService.Instance?.PlaySfx("room"); }
         public bool CloseTopOverlay()
         {
+            if(CampaignPresentationOpen) return false; // Escape opens pause without dismissing a required progression step.
             if(!CanUseShop) return false;
             if(Is3DWorkbenchOpen) { CloseWorkbench(); return true; }
             if(RequestPresentationOpen) { CloseRequestPresentation(); return true; }

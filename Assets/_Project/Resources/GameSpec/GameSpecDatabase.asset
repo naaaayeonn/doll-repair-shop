@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57d22dc521fbc654187d5524ce25dfcf, type: 3}
   m_Name: GameSpecDatabase
   m_EditorClassIdentifier: DollShop.Core::DollShop.Core.Spec.GameSpecDatabase
-  sourceHash: 84b6a8b25de8d0995a2240a04d4eb8eaa48d91f57afb4614caa8f3f7ca83fe7e
+  sourceHash: 4d66280a300a7420279b8d7605d5fd49958d0f98114e53d93cb583eb99bf9950
   campaignSpec: 1
   flags:
   - chapter: 4
