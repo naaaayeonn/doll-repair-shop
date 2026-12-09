@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using System.Collections.Generic;
 using DollShop.Core;
@@ -14,8 +15,8 @@ namespace DollShop.View
         private CanvasGroup controls;
         private CanvasGroup zoomControls;
         private Button closeButton, pauseButton;
-        private Text clockLabel, feedbackLabel;
-        private Text taskLabel, instructionLabel, progressLabel;
+        private TextMeshProUGUI clockLabel, feedbackLabel;
+        private TextMeshProUGUI taskLabel, instructionLabel, progressLabel;
         private Image progressFill;
         private SurfaceRepairInteraction surface;
         private SurfaceRepairInteraction.State suspendedState;
@@ -56,9 +57,9 @@ namespace DollShop.View
             taskLabel = ui.Label("WorkbenchHeading", transform, "인형 수선 작업대", .035f, .90f, .23f, .07f, 29, ShopUi.Paper);
             clockLabel = ui.Label("WorkbenchClock", transform, "", .28f, .90f, .13f, .07f, 20, ShopUi.Paper);
             feedbackLabel = ui.Label("WorkbenchFeedback", transform, "", .43f, .885f, .28f, .10f, 18, ShopUi.Paper);
-            feedbackLabel.resizeTextForBestFit = true;
-            feedbackLabel.resizeTextMinSize = 14;
-            feedbackLabel.resizeTextMaxSize = 18;
+            feedbackLabel.enableAutoSizing = true;
+            feedbackLabel.fontSizeMin = 14;
+            feedbackLabel.fontSizeMax = 18;
             instructionLabel = ui.Label("WorkbenchSubtitle", transform, "의뢰를 접수하고 준비하면 인형 표면을 직접 수선할 수 있습니다.", .035f, .85f, .94f, .045f, 18, ShopUi.Paper);
             closeButton = ui.Button("Close3DWorkbench", transform, "수선실로  ×", .81f, .9f, .16f, .07f, () => {
                 if (inputEnabled && !repairDragActive) Close();

@@ -1,3 +1,4 @@
+using TMPro;
 using System.IO;
 using DollShop.View;
 using UnityEditor;
@@ -33,7 +34,7 @@ namespace DollShop.Editor
             var viewport=ui.Panel("RulebookViewport",paper.transform,.09f,.28f,.82f,.43f,new Color(0,0,0,0));
             viewport.raycastTarget=true; viewport.gameObject.AddComponent<RectMask2D>();
             var body=ui.Label("RulebookBody",viewport.transform,"",0,0,1,1,30,ShopUi.Ink,TextAnchor.UpperLeft);
-            body.supportRichText=false; body.lineSpacing=1.35f; body.verticalOverflow=VerticalWrapMode.Overflow;
+            body.richText=false; body.lineSpacing=35f; body.overflowMode=TextOverflowModes.Overflow;
             body.rectTransform.anchorMin=new Vector2(0,1); body.rectTransform.anchorMax=Vector2.one; body.rectTransform.pivot=new Vector2(.5f,1);
             body.rectTransform.sizeDelta=new Vector2(0,360);
             var scroll=viewport.gameObject.AddComponent<ScrollRect>(); scroll.viewport=viewport.rectTransform; scroll.content=body.rectTransform;

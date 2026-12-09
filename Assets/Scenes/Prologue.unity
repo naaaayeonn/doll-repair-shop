@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 212513406}
   - component: {fileID: 212513408}
   - component: {fileID: 212513407}
+  - component: {fileID: 960179694597613}
   m_Layer: 0
   m_Name: PrologueTitle
   m_TagString: Untagged
@@ -178,8 +179,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uC57C\uAC04 \uADFC\uBB34 \uC218\uCE59"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 47c5293502b482a4db67682a02ec6ca8, type: 2}
-  m_sharedMaterial: {fileID: 6564617507996690651, guid: 47c5293502b482a4db67682a02ec6ca8, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6a575dd5f22779807a5392eb2707dfd7, type: 2}
+  m_sharedMaterial: {fileID: 6564617507996690651, guid: 6a575dd5f22779807a5392eb2707dfd7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -706,6 +707,7 @@ GameObject:
   - component: {fileID: 1832017959}
   - component: {fileID: 1832017961}
   - component: {fileID: 1832017960}
+  - component: {fileID: 922758151878590}
   m_Layer: 0
   m_Name: Caption
   m_TagString: Untagged
@@ -754,8 +756,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uD0C0\uC774\uD2C0\uB85C"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 47c5293502b482a4db67682a02ec6ca8, type: 2}
-  m_sharedMaterial: {fileID: 6564617507996690651, guid: 47c5293502b482a4db67682a02ec6ca8, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6a575dd5f22779807a5392eb2707dfd7, type: 2}
+  m_sharedMaterial: {fileID: 6564617507996690651, guid: 6a575dd5f22779807a5392eb2707dfd7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -843,6 +845,7 @@ GameObject:
   - component: {fileID: 1891266551}
   - component: {fileID: 1891266553}
   - component: {fileID: 1891266552}
+  - component: {fileID: 702633908080899}
   m_Layer: 0
   m_Name: Caption
   m_TagString: Untagged
@@ -891,8 +894,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "1\uC77C\uCC28 \uC2DC\uC791"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 47c5293502b482a4db67682a02ec6ca8, type: 2}
-  m_sharedMaterial: {fileID: 6564617507996690651, guid: 47c5293502b482a4db67682a02ec6ca8, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6a575dd5f22779807a5392eb2707dfd7, type: 2}
+  m_sharedMaterial: {fileID: 6564617507996690651, guid: 6a575dd5f22779807a5392eb2707dfd7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -980,6 +983,7 @@ GameObject:
   - component: {fileID: 2069724468}
   - component: {fileID: 2069724470}
   - component: {fileID: 2069724469}
+  - component: {fileID: 742887660205434}
   m_Layer: 0
   m_Name: PrologueBody
   m_TagString: Untagged
@@ -1037,8 +1041,8 @@ MonoBehaviour:
     \uD6C4 \uC774\uC5B4\uD558\uAE30\uB294 \uD604\uC7AC \uC218\uC120 \uB2E8\uACC4\uBD80\uD130
     \uC7AC\uAC1C\uB429\uB2C8\uB2E4."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 47c5293502b482a4db67682a02ec6ca8, type: 2}
-  m_sharedMaterial: {fileID: 6564617507996690651, guid: 47c5293502b482a4db67682a02ec6ca8, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6a575dd5f22779807a5392eb2707dfd7, type: 2}
+  m_sharedMaterial: {fileID: 6564617507996690651, guid: 6a575dd5f22779807a5392eb2707dfd7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1195,3 +1199,55 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 705553740}
+--- !u!114 &960179694597613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 212513405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c021b41b323ee29dbc275423cdc65ecd, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: DollShop.View::DollShop.View.FontRole
+  role: 0
+--- !u!114 &922758151878590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1832017958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c021b41b323ee29dbc275423cdc65ecd, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: DollShop.View::DollShop.View.FontRole
+  role: 0
+--- !u!114 &702633908080899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1891266550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c021b41b323ee29dbc275423cdc65ecd, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: DollShop.View::DollShop.View.FontRole
+  role: 0
+--- !u!114 &742887660205434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2069724467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c021b41b323ee29dbc275423cdc65ecd, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: DollShop.View::DollShop.View.FontRole
+  role: 0

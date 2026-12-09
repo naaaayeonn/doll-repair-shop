@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -233,8 +234,8 @@ namespace DollShop.PlayTests
             shop.ShowNotice("작업 중에도 경고음에 귀 기울이세요.");
             yield return null;
             Assert.AreEqual("작업 중에도 경고음에 귀 기울이세요.",
-                GameObject.Find("WorkbenchFeedback").GetComponent<Text>().text);
-            Assert.IsNotEmpty(GameObject.Find("WorkbenchClock").GetComponent<Text>().text);
+                GameObject.Find("WorkbenchFeedback").GetComponent<TextMeshProUGUI>().text);
+            Assert.IsNotEmpty(GameObject.Find("WorkbenchClock").GetComponent<TextMeshProUGUI>().text);
             Assert.Greater(GameObject.Find("SanityVignette").transform.GetSiblingIndex(), panel.transform.GetSiblingIndex());
             panel.Toolbox.Toggle();
             yield return CaptureWorkbench("closed-toolbox");

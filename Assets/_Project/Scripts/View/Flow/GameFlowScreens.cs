@@ -1,3 +1,4 @@
+using TMPro;
 using DollShop.Core;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,7 +13,7 @@ namespace DollShop.View
         private Transform canvasRoot;
         private RectTransform safe;
         private GameObject titlePanel, manualPanel, settingsPanel, confirmPanel, deathPanel, deathResult, endingPanel;
-        private Text status, deathText, endingText, hapticText, bgmText, sfxText, settingsStatus;
+        private TextMeshProUGUI status, deathText, endingText, hapticText, bgmText, sfxText, settingsStatus;
         private Button continueButton, skipButton;
         private Slider bgmSlider, sfxSlider;
         private RawImage videoSurface;
@@ -97,7 +98,7 @@ namespace DollShop.View
             sfxText = ui.Label("SfxValue",page,"효과음",.1f,.42f,.8f,.07f,23);
             sfxSlider = VolumeSlider("SfxSlider",page,.32f);
             var haptic = ui.Button("HapticToggle",page,"",.1f,.18f,.8f,.09f,()=>{draftHaptic=!draftHaptic; PreviewSettings(); if(draftHaptic) Haptics.Medium();});
-            hapticText = haptic.GetComponentInChildren<Text>();
+            hapticText = haptic.GetComponentInChildren<TextMeshProUGUI>();
             ui.Button("CloseSettings",page,"설정 저장 · 돌아가기",.22f,.055f,.56f,.08f,CloseSettings,ShopUi.Sage);
             settingsStatus=ui.Label("SettingsStatus",settingsPanel.transform,"",.2f,.025f,.6f,.06f,18,ShopUi.Paper,TextAnchor.MiddleCenter);
             bgmSlider.onValueChanged.AddListener(_=>PreviewSettings());
@@ -155,7 +156,7 @@ namespace DollShop.View
         private void BuildEnding()
         {
             endingPanel=Blocker("EndingScreen",ShopUi.Paper);
-            ui.Label("EndingTitle",endingPanel.transform,"수선이 끝난 아침",.15f,.69f,.7f,.14f,48,null,TextAnchor.MiddleCenter);
+            ui.Label("EndingTitle",endingPanel.transform,"수선이 끝난 아침",.15f,.69f,.7f,.14f,48,null,TextAnchor.MiddleCenter, FontRoleKind.Hand);
             endingText=ui.Label("EndingText",endingPanel.transform,"",.15f,.33f,.7f,.31f,27,null,TextAnchor.MiddleCenter);
             ui.Button("EndingToTitle",endingPanel.transform,"타이틀로 돌아가기",.34f,.16f,.32f,.09f,ReturnToTitle,ShopUi.Sage);
         }

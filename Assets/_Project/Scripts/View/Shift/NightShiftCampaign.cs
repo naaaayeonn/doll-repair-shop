@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using DollShop.Core;
 using DollShop.Core.Spec;
@@ -14,7 +15,7 @@ namespace DollShop.View
     public sealed partial class NightShiftController
     {
         private GameObject campaignPanel;
-        private Text campaignTitle, campaignBody, campaignCaption;
+        private TextMeshProUGUI campaignTitle, campaignBody, campaignCaption;
         private Button campaignContinue;
         private CampaignFlowText campaignText;
         public bool CampaignPresentationOpen => campaignPanel != null && campaignPanel.activeSelf;
@@ -36,7 +37,7 @@ namespace DollShop.View
             scroll.viewport = viewport.rectTransform; scroll.content = content; scroll.horizontal = false;
             scroll.movementType = ScrollRect.MovementType.Clamped;
             campaignContinue = ui.Button("Continue",campaignPanel.transform,"",.3f,.08f,.4f,.085f,ContinueCampaignProgress);
-            campaignCaption = campaignContinue.GetComponentInChildren<Text>();
+            campaignCaption = campaignContinue.GetComponentInChildren<TextMeshProUGUI>();
             RefreshCampaignProgress();
         }
         private void RefreshCampaignProgress()
@@ -48,6 +49,8 @@ namespace DollShop.View
             campaignPanel.SetActive(visible);
             if (!visible) return;
             if (!RulebookOpen) campaignPanel.transform.SetAsLastSibling(); campaignContinue.gameObject.SetActive(true);
+            FontRole.Assign(campaignTitle, phase is CampaignDayPhase.Intro or CampaignDayPhase.Working or CampaignDayPhase.Complete
+                ? FontRoleKind.Hand : FontRoleKind.Body);
             switch (phase)
             {
                 case CampaignDayPhase.Intro:

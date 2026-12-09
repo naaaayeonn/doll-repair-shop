@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
@@ -13,8 +14,6 @@ namespace DollShop.View
         public static readonly Color Sage = new Color(.63f,.71f,.49f);
         public static readonly Color Wood = new Color(.55f,.36f,.26f);
         private static Sprite softPanel;
-        public readonly Font Font;
-        public ShopUi() { Font=Resources.Load<Font>("Fonts/NotoSansKR-Regular") ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); }
         public static RectTransform Rect(string name,Transform parent,Vector2 min,Vector2 max)
         {
             var rect=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();
@@ -58,13 +57,27 @@ namespace DollShop.View
             }
             return image;
         }
-        public Text Label(string name,Transform parent,string value,float x,float y,float w,float h,int size=22,Color? color=null,TextAnchor align=TextAnchor.MiddleLeft)
+        public TextMeshProUGUI Label(string name,Transform parent,string value,float x,float y,float w,float h,int size=22,Color? color=null,TextAnchor align=TextAnchor.MiddleLeft, FontRoleKind role=FontRoleKind.Body)
         {
-            var rect=Box(name,parent,x,y,w,h); var text=rect.gameObject.AddComponent<Text>(); text.font=Font;
-            text.text=value; text.fontSize=size; text.color=color??Ink; text.alignment=align; text.raycastTarget=false;
-            text.horizontalOverflow=HorizontalWrapMode.Wrap; text.verticalOverflow=VerticalWrapMode.Truncate; text.supportRichText=true;
+            var rect=Box(name,parent,x,y,w,h); var text=rect.gameObject.AddComponent<TextMeshProUGUI>();
+            FontRole.Assign(text, role);
+            text.text=value; text.fontSize=size; text.color=color??Ink; text.alignment=Alignment(align); text.raycastTarget=false;
+            text.textWrappingMode=TextWrappingModes.Normal; text.overflowMode=TextOverflowModes.Truncate; text.richText=true;
             return text;
         }
+        private static TextAlignmentOptions Alignment(TextAnchor anchor) => anchor switch
+        {
+            TextAnchor.UpperLeft => TextAlignmentOptions.TopLeft,
+            TextAnchor.UpperCenter => TextAlignmentOptions.Top,
+            TextAnchor.UpperRight => TextAlignmentOptions.TopRight,
+            TextAnchor.MiddleLeft => TextAlignmentOptions.Left,
+            TextAnchor.MiddleCenter => TextAlignmentOptions.Center,
+            TextAnchor.MiddleRight => TextAlignmentOptions.Right,
+            TextAnchor.LowerLeft => TextAlignmentOptions.BottomLeft,
+            TextAnchor.LowerCenter => TextAlignmentOptions.Bottom,
+            _ => TextAlignmentOptions.BottomRight
+        };
+
         public Button Button(string name,Transform parent,string label,float x,float y,float w,float h,UnityAction action,Color? color=null)
         {
             var image=Panel(name,parent,x,y,w,h,color??Paper,true); image.raycastTarget=true;

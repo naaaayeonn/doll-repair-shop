@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,7 +11,7 @@ namespace DollShop.View
         public Transform VisualRoot { get; private set; }
         public float Progress { get; private set; }
         public event Action<float> OnProgress;
-        private Text caption;
+        private TextMeshProUGUI caption;
         private RectTransform fill;
         public void Initialize(ShopUi ui)
         {

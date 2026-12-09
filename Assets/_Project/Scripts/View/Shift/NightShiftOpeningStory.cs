@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,7 +13,7 @@ namespace DollShop.View
         private StorySequencePlayer openingPlayer;
         private GameObject storyRecords;
         private Transform recordList;
-        private Text recordTitle,recordBody,recordMeta,recordBeforeLabel,recordAfterLabel;
+        private TextMeshProUGUI recordTitle,recordBody,recordMeta,recordBeforeLabel,recordAfterLabel;
         private Image recordArtwork,recordAfterArtwork;
         private Button recordRecapture;
         private IDisposable recordsClock;

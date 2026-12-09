@@ -1,3 +1,4 @@
+using TMPro;
 using DollShop.Core;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,7 +8,7 @@ namespace DollShop.View
     public sealed partial class NightShiftController
     {
         private GameObject storybook, storyPage, rulesPage, unlistedBox, cluePage;
-        private Text storyTitle, storyText, letterText, journalNumber, journalSteps;
+        private TextMeshProUGUI storyTitle, storyText, letterText, journalNumber, journalSteps;
         private DollPortrait orderPortrait, journalPortrait;
         private DollPortrait[] deskDolls;
         private DollPortrait[] deskShelfDolls;
@@ -140,7 +141,7 @@ namespace DollShop.View
             }
             ui.Panel("PowerLight",monitor.transform,.049f,.045f,.024f,.032f,ShopUi.Sage,true);
             cctvButton=ui.Button("OpenCctv",monitor.transform,"화면 살펴보기",.33f,.017f,.60f,.067f,OpenCctv,ShopUi.Paper);
-            cctvButton.GetComponentInChildren<Text>().fontSize=12;
+            cctvButton.GetComponentInChildren<TextMeshProUGUI>().fontSize=12;
             for(int i=0;i<3;i++) {
                 var loose=ui.Panel("LooseButton"+i,parent,.667f+i*.027f,.19f,.018f,.028f,i==1?ShopUi.Sage:ShopUi.Rose,true);
                 ui.Label("ButtonHoles",loose.transform,"∷",0,0,1,1,14,ShopUi.Ink,TextAnchor.MiddleCenter);

@@ -1,3 +1,4 @@
+using TMPro;
 using DollShop.Core;
 using UnityEngine;
 using UnityEngine.UI;
@@ -46,7 +47,7 @@ namespace DollShop.View
             if (!available) workbench.Close();
             workbenchButton.gameObject.SetActive(available);
             workbenchButton.interactable = available && CanUseRoom;
-            workbenchButton.GetComponentInChildren<Text>().text =
+            workbenchButton.GetComponentInChildren<TextMeshProUGUI>().text =
                 Session.Phase == ShiftPhase.Repair && Session.CurrentRepairAction != RepairAction.Prepare
                     ? "3D 수선 이어하기" : "3D 작업대";
             workbench.SetInputEnabled(CanUseShop && Is3DWorkbenchOpen);

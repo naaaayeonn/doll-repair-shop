@@ -1,3 +1,4 @@
+using TMPro;
 using DollShop.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -101,7 +102,7 @@ namespace DollShop.View
             ui.Panel("Wall",parent,0,0,1,1,new Color(.75f,.63f,.46f));
             ui.Label("RoomName",parent,"02   진열실",.025f,.88f,.35f,.09f,25,ShopUi.Ink);
             ui.Label("ShelfInstructions",parent,"빈 칸을 눌러 배치  ·  인수 대기 후 클릭해 반환",.34f,.88f,.62f,.09f,19,ShopUi.Ink,TextAnchor.MiddleRight);
-            shelfButtons=new Button[6]; responseButtons=new Button[6]; shelfText=new Text[6]; shelfPortrait=new DollPortrait[6];
+            shelfButtons=new Button[6]; responseButtons=new Button[6]; shelfText=new TextMeshProUGUI[6]; shelfPortrait=new DollPortrait[6];
             for(int i=0;i<6;i++)
             {
                 int index=i; float x=.035f+(i%3)*.314f, y=i<3?.495f:.14f;

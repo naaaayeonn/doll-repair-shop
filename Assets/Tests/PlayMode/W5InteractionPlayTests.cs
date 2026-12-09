@@ -1,3 +1,4 @@
+using TMPro;
 using System.Collections;
 using DollShop.Core;
 using DollShop.View;
@@ -131,7 +132,7 @@ namespace DollShop.PlayTests
             Button("Accept").onClick.Invoke(); Button("Prepare").onClick.Invoke();
             GameFlowController.Instance.Shop.Workbench.Close();
             Button("OpenJournal").onClick.Invoke();
-            string expected=GameObject.Find("JournalChecklist").GetComponent<Text>().text;
+            string expected=GameObject.Find("JournalChecklist").GetComponent<TextMeshProUGUI>().text;
             StringAssert.Contains("✓  낡은 실 제거",expected);
             StringAssert.Contains("→  새 실로 봉합",expected);
             Button("PauseJournal").onClick.Invoke(); Button("SaveToTitle").onClick.Invoke();
@@ -139,7 +140,7 @@ namespace DollShop.PlayTests
             yield return WaitForScene("Day01");
             GameFlowController.Instance.Shop.Workbench.Close();
             Button("OpenJournal").onClick.Invoke();
-            Assert.AreEqual(expected,GameObject.Find("JournalChecklist").GetComponent<Text>().text);
+            Assert.AreEqual(expected,GameObject.Find("JournalChecklist").GetComponent<TextMeshProUGUI>().text);
             LogAssert.NoUnexpectedReceived();
         }
 
@@ -162,7 +163,7 @@ namespace DollShop.PlayTests
             GameFlowController.Instance.ContinueGame(); yield return WaitForScene("Day01");
             session=GameFlowController.Instance.Shop.Session; int money=session.Money;
             for(int i=0;i<2;i++) {
-                StringAssert.Contains("눌러서 반환",GameObject.Find("ShelfCell_"+i).transform.Find("State").GetComponent<Text>().text);
+                StringAssert.Contains("눌러서 반환",GameObject.Find("ShelfCell_"+i).transform.Find("State").GetComponent<TextMeshProUGUI>().text);
                 Button("ShelfSlot_"+i).onClick.Invoke(); Assert.IsNull(session.Slots[i]);
                 Button("ShelfSlot_"+i).onClick.Invoke(); Assert.AreEqual(money,session.Money);
             }

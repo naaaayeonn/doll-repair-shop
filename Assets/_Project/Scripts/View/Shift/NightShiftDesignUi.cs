@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -42,7 +43,7 @@ namespace DollShop.View
         {
             var icon = DesignUiAssets.Art(button.transform, "DesignTool", asset, .02f, .09f, .20f, .82f);
             if (icon == null) return;
-            var caption = button.GetComponentInChildren<Text>();
+            var caption = button.GetComponentInChildren<TextMeshProUGUI>();
             SetDesignRect(caption.rectTransform, .24f, .04f, .73f, .92f);
         }
 
@@ -62,7 +63,7 @@ namespace DollShop.View
             var aspect = rect.gameObject.AddComponent<AspectRatioFitter>();
             aspect.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
             aspect.aspectRatio = texture.width * graphic.uvRect.width / (texture.height * graphic.uvRect.height);
-            button.GetComponentInChildren<Text>().enabled = false;
+            button.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
             button.GetComponent<Image>().color = new Color(.34f, .23f, .19f, .65f);
         }
 

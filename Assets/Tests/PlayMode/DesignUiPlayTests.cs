@@ -1,3 +1,4 @@
+using TMPro;
 using System.Collections;
 using System.Collections.Generic;
 using DollShop.Core;
@@ -28,12 +29,12 @@ namespace DollShop.PlayTests
                 GameObject.Find("CottageBackdrop").GetComponent<RawImage>().texture);
             Assert.IsNotNull(DesignUiAssets.Texture(DesignUiAsset.Background),"Designer exports must be imported for this check.");
 
-            string previousClock=GameObject.Find("Clock").GetComponent<Text>().text;
-            string previousSanity=GameObject.Find("Sanity").GetComponent<Text>().text;
+            string previousClock=GameObject.Find("Clock").GetComponent<TextMeshProUGUI>().text;
+            string previousSanity=GameObject.Find("Sanity").GetComponent<TextMeshProUGUI>().text;
             controller.Session.Advance(30);
-            Assert.AreNotEqual(previousClock,GameObject.Find("Clock").GetComponent<Text>().text,
+            Assert.AreNotEqual(previousClock,GameObject.Find("Clock").GetComponent<TextMeshProUGUI>().text,
                 "The date artwork must retain the live game clock.");
-            Assert.AreNotEqual(previousSanity,GameObject.Find("Sanity").GetComponent<Text>().text,
+            Assert.AreNotEqual(previousSanity,GameObject.Find("Sanity").GetComponent<TextMeshProUGUI>().text,
                 "The sanity artwork must retain the live game value.");
             AssertDesignHudMatches(controller.Session);
             yield return Capture("design-ui-workshop");
@@ -136,12 +137,12 @@ namespace DollShop.PlayTests
         private static void AssertDesignHudMatches(ShiftSession session)
         {
             Canvas.ForceUpdateCanvases();
-            StringAssert.Contains($"{session.Money:N0} ₩",GameObject.Find("Money").GetComponent<Text>().text);
-            StringAssert.Contains($"{session.Sanity:0} / {session.MaxSanity:0}",GameObject.Find("Sanity").GetComponent<Text>().text);
-            StringAssert.Contains("2일차",GameObject.Find("Clock").GetComponent<Text>().text);
+            StringAssert.Contains($"{session.Money:N0} ₩",GameObject.Find("Money").GetComponent<TextMeshProUGUI>().text);
+            StringAssert.Contains($"{session.Sanity:0} / {session.MaxSanity:0}",GameObject.Find("Sanity").GetComponent<TextMeshProUGUI>().text);
+            StringAssert.Contains("2일차",GameObject.Find("Clock").GetComponent<TextMeshProUGUI>().text);
             foreach(string name in new[]{"Clock","Sanity","Money"})
             {
-                var label=GameObject.Find(name).GetComponent<Text>();
+                var label=GameObject.Find(name).GetComponent<TextMeshProUGUI>();
                 Assert.IsTrue(label.isActiveAndEnabled,name+" must remain visible above the artwork.");
                 Assert.Greater(label.color.a,0);
                 Assert.Greater(label.canvasRenderer.GetMesh().vertexCount,0,name+" must fit its text rectangle.");

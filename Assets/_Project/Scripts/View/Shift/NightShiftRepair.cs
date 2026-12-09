@@ -1,3 +1,4 @@
+using TMPro;
 using DollShop.Core;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,7 +9,7 @@ namespace DollShop.View
     {
         private ButtonMinigame buttonRepair;
         private CutMinigame cutRepair;
-        private Text repairHeader, repairInstruction, repairReadout;
+        private TextMeshProUGUI repairHeader, repairInstruction, repairReadout;
         private Image repairFill;
         private Button[] repairTools;
         private RepairAction selectedRepairTool;
@@ -39,7 +40,7 @@ namespace DollShop.View
             {
                 var action=(RepairAction)(i+1);
                 repairTools[i]=ui.Button("RepairTool"+action,rim.transform,labels[i],.025f+i*.324f,.023f,.303f,.067f,()=>SelectRepairTool(action));
-                repairTools[i].GetComponentInChildren<Text>().fontSize=16;
+                repairTools[i].GetComponentInChildren<TextMeshProUGUI>().fontSize=16;
             }
             // Retain these inactive controls for the existing art bindings only.
             // Shop_Main repair results are submitted exclusively by the 3D surface.
@@ -59,7 +60,7 @@ namespace DollShop.View
             bool working=order!=null && Session.Phase==ShiftPhase.Repair;
             bool interactive=working && Session.CurrentRepairAction!=RepairAction.Prepare;
             prepare.gameObject.SetActive(working && !interactive);
-            if(working && !interactive) prepare.GetComponentInChildren<Text>().text=order.Template.steps[Session.RepairStep]+"  →";
+            if(working && !interactive) prepare.GetComponentInChildren<TextMeshProUGUI>().text=order.Template.steps[Session.RepairStep]+"  →";
             seamPanel.SetActive(false);
             if(!interactive)
             {

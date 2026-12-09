@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using System.Collections;
 using DollShop.Core;
@@ -21,8 +22,8 @@ namespace DollShop.View
         private RectTransform safe, roomRoot;
         private CanvasGroup roomFade;
         private GameObject workshop, showroom, front, bedroom, cctv, inspect, pause, result, seamPanel;
-        private Text money, clock, sanity, orders, noteTitle, noteBody, steps, hint, progress, toast, warningText, reportText, cctvStatus;
-        private Text[] shelfText;
+        private TextMeshProUGUI money, clock, sanity, orders, noteTitle, noteBody, steps, hint, progress, toast, warningText, reportText, cctvStatus;
+        private TextMeshProUGUI[] shelfText;
         private Button accept, reject, prepare, inspectButton, cctvButton;
         private Button[] shelfButtons, responseButtons, toolButtons;
         private DollPortrait portrait;
@@ -130,7 +131,7 @@ namespace DollShop.View
             if (next != null)
             {
                 next.gameObject.SetActive(!report.RestartRequired);
-                next.GetComponentInChildren<Text>().text = DayNumber < GameState.LastDay ? "다음 날로" : "10일차 완료";
+                next.GetComponentInChildren<TextMeshProUGUI>().text = DayNumber < GameState.LastDay ? "다음 날로" : "10일차 완료";
             }
             GameFlowController.Instance?.SaveCheckpoint();
             if (Session.Spec?.Ending?.kind == "엔딩") GameFlowController.Instance?.ShowEnding();

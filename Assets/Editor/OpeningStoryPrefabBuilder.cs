@@ -20,7 +20,7 @@ namespace DollShop.Editor
             var art=ui.Panel("StoryArtwork",panel.transform,0,.36f,1,.64f,Color.white);
             var dialog=ui.Panel("StoryDialog",panel.transform,.025f,.025f,.95f,.32f,Color.white,true);
             var speaker=ui.Label("StorySpeaker",dialog.transform,"",.025f,.80f,.60f,.15f,25,Color.black);
-            var body=ui.Label("StoryBody",dialog.transform,"",.025f,.15f,.64f,.62f,28,Color.black,TextAnchor.UpperLeft);body.supportRichText=false;
+            var body=ui.Label("StoryBody",dialog.transform,"",.025f,.15f,.64f,.62f,28,Color.black,TextAnchor.UpperLeft);body.richText=false;
             var next=ui.Button("StoryNext",dialog.transform,"",.72f,.13f,.25f,.22f,null,Color.white);
             var choices=new Button[2];for(int i=0;i<2;i++)choices[i]=ui.Button("StoryChoice"+i,dialog.transform,"",.69f,.50f-i*.30f,.29f,.24f,null,Color.white);
             var records=ui.Button("StoryRecords",panel.transform,"",.87f,.92f,.10f,.055f,null,Color.white);

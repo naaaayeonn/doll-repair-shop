@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,10 +25,10 @@ namespace DollShop.View
         private const float AnimationSeconds = .24f;
         private static readonly Color SelectedColor = new Color(.80f, .87f, .67f);
         private readonly Button[] toolButtons = new Button[3];
-        private readonly Text[] selectionMarks = new Text[3];
+        private readonly TextMeshProUGUI[] selectionMarks = new TextMeshProUGUI[3];
         private Button toggleButton;
-        private Text toggleCaption;
-        private Text selectionCaption;
+        private TextMeshProUGUI toggleCaption;
+        private TextMeshProUGUI selectionCaption;
         private RectTransform drawer;
         private RectTransform lid;
         private CanvasGroup drawerGroup;
@@ -75,7 +76,7 @@ namespace DollShop.View
                 .04f, .795f, .92f, .065f, 18, ShopUi.Paper, TextAnchor.MiddleCenter);
             toggleButton = ui.Button("ToolboxToggle", transform, "도구상자 열기",
                 .08f, .875f, .84f, .105f, ToggleFromButton, ShopUi.Paper);
-            toggleCaption = toggleButton.GetComponentInChildren<Text>();
+            toggleCaption = toggleButton.GetComponentInChildren<TextMeshProUGUI>();
             var captionRect = toggleCaption.rectTransform;
             captionRect.anchorMin = new Vector2(.28f, .04f);
             captionRect.anchorMax = new Vector2(.96f, .96f);
@@ -97,7 +98,7 @@ namespace DollShop.View
             UnityEngine.Events.UnityAction onClick)
         {
             var button = ui.Button(name, drawer, caption, .065f, y, .87f, .285f, onClick);
-            var label = button.GetComponentInChildren<Text>();
+            var label = button.GetComponentInChildren<TextMeshProUGUI>();
             label.rectTransform.anchorMin = new Vector2(.43f, .27f);
             label.rectTransform.anchorMax = new Vector2(.95f, .88f);
             label.fontSize = 20;

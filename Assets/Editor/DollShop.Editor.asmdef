@@ -1,7 +1,7 @@
 {
     "name": "DollShop.Editor",
     "rootNamespace": "DollShop.Editor",
-    "references": ["DollShop.Core", "DollShop.View", "Unity.ugui"],
+    "references": ["Unity.TextMeshPro", "DollShop.Core", "DollShop.View", "Unity.ugui"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

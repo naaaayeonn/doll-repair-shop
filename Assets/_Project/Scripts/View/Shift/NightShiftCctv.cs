@@ -1,3 +1,4 @@
+using TMPro;
 using DollShop.Core;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,7 +8,7 @@ namespace DollShop.View
     public sealed partial class NightShiftController
     {
         private CctvRoomFeed surveillance;
-        private Text cameraStamp, cameraRoomLabel;
+        private TextMeshProUGUI cameraStamp, cameraRoomLabel;
         private Button showroomChannel, frontChannel, workshopChannel, bedroomChannel;
         private GameObject illustratedFeed;
         private RawImage illustratedBackdrop;

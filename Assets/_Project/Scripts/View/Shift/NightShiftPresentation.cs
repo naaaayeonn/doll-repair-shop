@@ -1,3 +1,4 @@
+using TMPro;
 using DollShop.Core;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,7 +22,7 @@ namespace DollShop.View
             front.SetActive(Session.Room==RoomId.FRONT); bedroom.SetActive(Session.Room==RoomId.MYROOM);
             RefreshOrder(); RefreshShelves(); RefreshDeskMonitor(); RefreshStorybook();
             RefreshInteractionAvailability(); RefreshOpeningStory(); RefreshCampaignProgress();
-            cctvButton.GetComponentInChildren<Text>().text="화면 살펴보기";
+            cctvButton.GetComponentInChildren<TextMeshProUGUI>().text="화면 살펴보기";
             cctvButton.image.color=ShopUi.Paper;
             if(Session.ActiveIncidents==0) warningText.text="";
             AudioService.Instance?.SetTension(Mathf.Clamp01((1-Session.Sanity/Session.MaxSanity)*.6f+Session.ActiveIncidents*.25f));

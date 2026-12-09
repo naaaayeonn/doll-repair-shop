@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using DollShop.Core;
 using UnityEngine;
@@ -8,14 +9,14 @@ namespace DollShop.View
     public sealed class StorySequencePlayer : MonoBehaviour
     {
         [SerializeField] private Image artwork;
-        [SerializeField] private Text speaker, body;
+        [SerializeField] private TextMeshProUGUI speaker, body;
         [SerializeField] private Button next, records;
         [SerializeField] private Button[] choices;
         private StorySequenceRuntime runtime;
         private Action changed, openRecords;
         private string key;
         public Image Artwork => artwork;
-        public void Configure(Image artwork,Text speaker,Text body,Button next,Button records,Button[] choices)
+        public void Configure(Image artwork,TextMeshProUGUI speaker,TextMeshProUGUI body,Button next,Button records,Button[] choices)
         { this.artwork=artwork;this.speaker=speaker;this.body=body;this.next=next;this.records=records;this.choices=choices; }
         private void Awake()
         {
@@ -29,15 +30,15 @@ namespace DollShop.View
             string current=runtime.Scene.id+":"+node.id;
             if(!gameObject.activeSelf || key!=current)transform.SetAsLastSibling();
             gameObject.SetActive(true);key=current;
-            speaker.text=node.speaker;body.text=node.text;body.supportRichText=false;
+            speaker.text=node.speaker;body.text=node.text;body.richText=false;
             artwork.sprite=string.IsNullOrEmpty(node.artId)?null:Resources.Load<Sprite>("StoryArt/"+node.artId);
             artwork.color=Color.white; // Missing delivery deliberately stays a blank white image.
-            next.GetComponentInChildren<Text>().text=runtime.Database.nextText;
-            records.GetComponentInChildren<Text>().text=runtime.Database.recordsText;
+            next.GetComponentInChildren<TextMeshProUGUI>().text=runtime.Database.nextText;
+            records.GetComponentInChildren<TextMeshProUGUI>().text=runtime.Database.recordsText;
             next.gameObject.SetActive(node.choices.Length==0);next.interactable=!paused;
             for(int i=0;i<choices.Length;i++) {
                 choices[i].gameObject.SetActive(i<node.choices.Length);choices[i].interactable=!paused;
-                if(i<node.choices.Length)choices[i].GetComponentInChildren<Text>().text=node.choices[i].text;
+                if(i<node.choices.Length)choices[i].GetComponentInChildren<TextMeshProUGUI>().text=node.choices[i].text;
             }
         }
         public void Hide() => gameObject.SetActive(false);

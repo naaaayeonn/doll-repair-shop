@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -95,8 +96,8 @@ namespace DollShop.PlayTests
                 book.Turn(1); book.Turn(1); book.Turn(-2); Assert.IsFalse(book.CanConfirm,"Unread long text must block confirmation even after visiting every page.");
                 book.Scroll.verticalNormalizedPosition=0; book.Turn(1); book.Turn(-1); Assert.IsTrue(book.AllRead);
                 yield return Capture("stage3-long-rule");
-                var text=GameObject.Find("RulebookBody").GetComponent<Text>(); Assert.IsFalse(text.supportRichText);
-                Assert.Greater(text.preferredHeight,book.Scroll.viewport.rect.height); Assert.Greater(text.cachedTextGenerator.characterCount,1);
+                var text=GameObject.Find("RulebookBody").GetComponent<TextMeshProUGUI>(); Assert.IsFalse(text.richText);
+                Assert.Greater(text.preferredHeight,book.Scroll.viewport.rect.height); text.ForceMeshUpdate(); Assert.Greater(text.textInfo.characterCount,1);
                 Assert.Greater(book.Scroll.viewport.rect.width,400,"Layout width is measured in the 1920x1080 reference canvas, independently of the Editor Game view zoom.");
                 Assert.IsTrue(book.CanConfirm);
             } finally { rule.text=original; }

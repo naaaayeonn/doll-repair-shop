@@ -50,7 +50,7 @@ namespace DollShop.View
             button.image.color = Color.clear;
             var outline = button.GetComponent<Outline>();
             if (outline != null) outline.enabled = false;
-            button.GetComponentInChildren<Text>().enabled = false;
+            button.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
         }
 
         private void ApplyWorkshopReference()
@@ -65,7 +65,7 @@ namespace DollShop.View
             var read = paper.Find("ReadRequest").GetComponent<Button>();
             read.transform.SetParent(parent, false);
             SetReferenceRect(read.transform, 283, 802, 305, 44);
-            read.GetComponentInChildren<Text>().text = "본문 바로 읽기";
+            read.GetComponentInChildren<TextMeshProUGUI>().text = "본문 바로 읽기";
             var bookButton = ui.Button("OpenBookNote", board, "", 0, 0, 1, 1, OpenBookNote);
             MakeHitArea(bookButton);
             paper.gameObject.SetActive(false);
@@ -93,7 +93,7 @@ namespace DollShop.View
                     20, Color.white, TextAnchor.MiddleCenter);
             }
             SetDesignRect((RectTransform)cctvButton.transform, .30f, .14f, .42f, .105f);
-            cctvButton.GetComponentInChildren<Text>().fontSize = 20;
+            cctvButton.GetComponentInChildren<TextMeshProUGUI>().fontSize = 20;
 
             SetReferenceRect(portrait.transform, 783, 385, 370, 468);
             SetReferenceRect(inspectButton.transform, 783, 385, 370, 468);
@@ -125,7 +125,7 @@ namespace DollShop.View
             calm.Find("SanityTrack").gameObject.SetActive(false);
             sanityFill.GetComponent<Outline>().enabled = false;
             SetDesignRect(sanity.rectTransform, .21f, .24f, .71f, .51f);
-            sanity.alignment = TextAnchor.MiddleCenter;
+            sanity.alignment = TextAlignmentOptions.Center;
             sanity.fontSize = 20;
             sanity.transform.SetAsLastSibling();
 
@@ -138,7 +138,7 @@ namespace DollShop.View
             var menu = safe.Find("Pause").GetComponent<Button>();
             SetReferenceRect(menu.transform, 50, 157, 87, 85);
             UseReferenceSprite(menu.image, "Menu");
-            menu.GetComponentInChildren<Text>().enabled = false;
+            menu.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
 
             SetReferenceRect(safe.Find("DayCard"), 40, 970, 200, 80);
             SetReferenceRect(safe.Find("LedgerCard"), 1648, 945, 220, 52);
@@ -157,10 +157,9 @@ namespace DollShop.View
             veil.raycastTarget = true;
             requestClipboard = veil.gameObject;
             var board = ReferenceArt(veil.transform, "RequestClipboard", 505, 67, 866, 919);
-            var font = Resources.Load<TMP_FontAsset>("Fonts/BookNoteKorean");
-            requestTitle = RequestText(board.transform, "RequestTitle", font, .12f, .74f, .80f, .11f, 46);
+            requestTitle = RequestText(board.transform, "RequestTitle", .12f, .74f, .80f, .11f, 46);
             requestTitle.alignment = TextAlignmentOptions.Center;
-            requestBody = RequestText(board.transform, "RequestBody", font, .16f, .26f, .72f, .45f, 31);
+            requestBody = RequestText(board.transform, "RequestBody", .16f, .26f, .72f, .45f, 31);
             requestBody.verticalAlignment = VerticalAlignmentOptions.Top;
             requestAccept = ui.Button("RequestAccept", board.transform, "의뢰 접수", .16f, .13f, .33f, .077f,
                 () => { CloseRequestPresentation(); Accept(); }, ShopUi.Sage);
@@ -170,11 +169,11 @@ namespace DollShop.View
             requestClipboard.SetActive(false);
         }
 
-        private static TMP_Text RequestText(Transform parent, string name, TMP_FontAsset font,
+        private static TMP_Text RequestText(Transform parent, string name,
             float x, float y, float width, float height, int size)
         {
             var label = ShopUi.Box(name, parent, x, y, width, height).gameObject.AddComponent<TextMeshProUGUI>();
-            label.font = font;
+            FontRole.Assign(label, FontRoleKind.Body);
             label.fontSize = size;
             label.fontSizeMin = 18;
             label.fontSizeMax = size;

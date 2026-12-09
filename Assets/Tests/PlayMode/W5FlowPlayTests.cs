@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using System.Collections;
 using System.IO;
@@ -88,11 +89,11 @@ namespace DollShop.PlayTests
             Button("OpenJournal").onClick.Invoke(); Button("JournalCluesTab").onClick.Invoke();
             float elapsed=GameFlowController.Instance.Shop.Session.Elapsed; yield return new WaitForSecondsRealtime(.1f);
             Assert.Greater(GameFlowController.Instance.Shop.Session.Elapsed,elapsed);
-            var records=GameObject.Find("CluePage").GetComponentsInChildren<Text>();
+            var records=GameObject.Find("CluePage").GetComponentsInChildren<TextMeshProUGUI>();
             string text=string.Join("\n",Array.ConvertAll(records,t=>t.text));
             StringAssert.Contains("진열장 천이 반듯하게",text); StringAssert.Contains("아직 기록하지 못한 이야기",text);
             yield return Capture("notebook",true);
-            Button("NextDoll").onClick.Invoke(); StringAssert.Contains("문어",GameObject.Find("ClueDoll").GetComponent<Text>().text);
+            Button("NextDoll").onClick.Invoke(); StringAssert.Contains("문어",GameObject.Find("ClueDoll").GetComponent<TextMeshProUGUI>().text);
             Button("JournalRulesTab").onClick.Invoke(); Assert.IsNull(GameObject.Find("CluePage"));
             Button("CloseJournal").onClick.Invoke(); LogAssert.NoUnexpectedReceived();
         }

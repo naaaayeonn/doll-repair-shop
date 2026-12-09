@@ -1,3 +1,4 @@
+using TMPro;
 using DollShop.Core;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,8 +10,8 @@ namespace DollShop.View
         private readonly DollId[] dolls = { DollId.RABBIT, DollId.OCTOPUS, DollId.BEAR };
         private readonly string[] names = { "토끼 인형", "문어 인형", "곰 인형" };
         private readonly string[] channels = { "눈으로 본 것", "귀로 들은 것", "남겨진 흔적" };
-        private Text heading, completion;
-        private readonly Text[] records = new Text[3];
+        private TextMeshProUGUI heading, completion;
+        private readonly TextMeshProUGUI[] records = new TextMeshProUGUI[3];
         private readonly Image[] cards = new Image[3];
         private int page;
         public void Initialize(ShopUi ui)

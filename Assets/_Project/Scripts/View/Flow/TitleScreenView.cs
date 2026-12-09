@@ -1,3 +1,4 @@
+using TMPro;
 using DollShop.Core;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,10 +11,10 @@ namespace DollShop.View
         [SerializeField] private Button newGameButton;
         [SerializeField] private Button settingsButton;
         [SerializeField] private Button manualButton;
-        [SerializeField] private Text saveStatus;
+        [SerializeField] private TextMeshProUGUI saveStatus;
 
         public Button ContinueButton => continueButton;
-        public Text SaveStatus => saveStatus;
+        public TextMeshProUGUI SaveStatus => saveStatus;
 
         public void Bind(GameFlowController flow)
         {

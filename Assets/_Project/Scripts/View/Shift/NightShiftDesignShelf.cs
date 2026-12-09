@@ -1,3 +1,4 @@
+using TMPro;
 using DollShop.Core;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,7 +20,7 @@ namespace DollShop.View
             var stage = ShopUi.Box("DesignShelfStage", parent, 0, 0, 1, 1);
 
             shelfButtons=new Button[6]; responseButtons=new Button[6];
-            shelfText=new Text[6]; shelfPortrait=new DollPortrait[6];
+            shelfText=new TextMeshProUGUI[6]; shelfPortrait=new DollPortrait[6];
             for(int i=0;i<6;i++)
             {
                 int index=i;
@@ -41,7 +42,7 @@ namespace DollShop.View
                     14,ShopUi.Paper,TextAnchor.MiddleCenter);
                 responseButtons[i]=ui.Button("Respond_"+i,cell,"대응",.72f,.22f,.26f,.34f,
                     ()=>Respond(index),ShopUi.Rose);
-                responseButtons[i].GetComponentInChildren<Text>().fontSize=16;
+                responseButtons[i].GetComponentInChildren<TextMeshProUGUI>().fontSize=16;
             }
 
             toolButtons=new Button[3];
