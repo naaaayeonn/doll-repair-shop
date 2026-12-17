@@ -47,7 +47,7 @@ namespace DollShop.View
         {
             if (campaignPanel == null) return;
             var phase = Session.Progress.phase;
-            bool visible = !OpeningStoryOpen && !StoryRecordsOpen && !RulebookOpen && (phase != CampaignDayPhase.Working && phase != CampaignDayPhase.Complete || !Session.HasWork);
+            bool visible = !OpeningStoryOpen && !StoryRecordsOpen && !RulebookOpen && phase != CampaignDayPhase.Complete && (phase != CampaignDayPhase.Working || !Session.HasWork);
             if (Session.Report?.RestartRequired == true) visible = false;
             campaignPanel.SetActive(visible);
             if (!visible) return;
@@ -55,7 +55,7 @@ namespace DollShop.View
             bool showDayCard = dayCardArt.sprite != null && phase is CampaignDayPhase.Intro or CampaignDayPhase.Working;
             dayCardArt.enabled = showDayCard;
             campaignTitle.color = showDayCard ? ShopUi.Ink : ShopUi.Paper;
-            FontRole.Assign(campaignTitle, phase is CampaignDayPhase.Intro or CampaignDayPhase.Working or CampaignDayPhase.Complete
+            FontRole.Assign(campaignTitle, phase is CampaignDayPhase.Intro or CampaignDayPhase.Working or CampaignDayPhase.Ending
                 ? FontRoleKind.Hand : FontRoleKind.Body);
             switch (phase)
             {
@@ -71,7 +71,7 @@ namespace DollShop.View
                     campaignTitle.text = campaignText.outroTitle; campaignBody.text = campaignText.outroBody; campaignCaption.text = campaignText.outro; break;
                 case CampaignDayPhase.NightRecord:
                     campaignTitle.text = campaignText.recordTitle; campaignBody.text = campaignText.recordBody; campaignCaption.text = campaignText.record; break;
-                default:
+                case CampaignDayPhase.Ending:
                     campaignTitle.text = campaignText.endingTitle; campaignBody.text = campaignText.endingBody; campaignContinue.gameObject.SetActive(false); break;
             }
             var rect = campaignBody.transform.parent.GetComponent<RectTransform>();
